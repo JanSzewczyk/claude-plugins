@@ -9,6 +9,48 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [2.2.1 nextjs] — 2026-11-30
+
+### Changed
+
+- Array types in `performance-optimization` examples are written as `Array<T>`, matching `typescript-rules`.
+
+## [1.8.1 react] — 2026-11-30
+
+### Changed
+
+- Array types in `accessibility-audit` examples are written as `Array<T>`, matching `typescript-rules`.
+
+## [1.7.2 typescript] — 2026-11-30
+
+### Changed
+
+- Array types in `builder-factory` and `unit-testing` examples are written as `Array<T>`, matching `typescript-rules`.
+
+## [1.0.9 design] — 2026-11-30
+
+### Changed
+
+- Array types in `implement-design` component props and the `tailwind-css-4` `cn` helper are written as `Array<T>`, matching `typescript-rules`.
+
+## [4.5.2 plugin-dev] — 2026-11-30
+
+### Changed
+
+- Array types in the `mod-creator` testing example are written as `Array<T>`, matching `typescript-rules`.
+
+## [1.0.9 product-management] — 2026-11-30
+
+### Changed
+
+- Array types in the `prd-spec` API example are written as `Array<T>`, matching `typescript-rules`.
+
+## [1.7.2 skill-dev] — 2026-11-30
+
+### Changed
+
+- Array types in the `workflow-creator` API reference are written as `Array<T>`, matching `typescript-rules`.
+
 ## [2.2.0 nextjs] — 2026-11-30
 
 ### Added

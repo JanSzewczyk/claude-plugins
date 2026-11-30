@@ -3,7 +3,7 @@
   "name": "nextjs",
   "displayName": "Next.js",
   "description": "Next.js full-stack development — a task flow and developer, tester and reviewer agents for the App Router, knowledge skills by topic (nextjs-rules for routing, architecture and errors; server actions, LogLayer logging, T3 Env), app infrastructure setup, route handler tests, feature scaffolding, performance optimization and Lighthouse audits.",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "author": {
     "name": "Szum Tech Team",
     "email": "szum.tech@gmail.com",
