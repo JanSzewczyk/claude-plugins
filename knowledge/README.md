@@ -16,12 +16,12 @@ knowledge/
   _template-guide.md        what it copies for a guide
   knowledge.config.json     vocabulary for `applies` and size budgets
   targets.json              which skills receive which notes, and how they are rendered
-  <domain>/principles/      decisions that hold in every language and framework
-  <domain>/<library>/       decisions about one library
-  <domain>/<library>/principles/
-  <domain>/<library>/<framework>/
-  <domain>/<concept>/<language>/<library>/
-  <domain>/<language>/guides/   long-form explanations of a choice (see "Guides")
+  MAP.md                    generated: the tree, the targets and the agents that preload them
+  principles/<concern>/     decisions that hold in every language and framework
+  <language>/<concern>/     decisions about the language itself (typescript/errors/)
+  <language>/<library>/     decisions about one library in that language (typescript/loglayer/)
+  <language>/<framework>/…  the same, one level down for each framework (typescript/react/nextjs/routing/)
+  …/guides/                 long-form explanations of a choice (see "Guides")
 ```
 
 ## Before you write a note
@@ -45,21 +45,29 @@ Answer these in order. Stop at the first "no".
 ## Where the file goes
 
 The path is the id, and the folder carries the type: a `principles` segment makes a principle.
-Folders go from the general to the specific, and only as deep as the note needs.
+Folders go from the broadest technology to the narrowest, then name the concern, and only as deep
+as the note needs (D29). Each level holds only what is true at that level: a rule that needs React
+goes under `typescript/react/`, one that also needs Next.js under `typescript/react/nextjs/`. Every
+language, framework or library the path names must be in `applies`; `validate` checks it.
 
 | Note | Path |
 | --- | --- |
-| Principle for all testing | `testing/principles/query-like-a-user.md` |
-| Principle about one library | `testing/storybook/principles/use-csf-next-factories.md` |
-| Principle only some targets receive | `testing/strategy/principles/cover-use-cases-not-lines.md` |
-| Rule for one library | `testing/storybook/portal-content-via-screen.md` |
-| Rule for one library in one framework | `testing/storybook/react/story-file-setup.md` |
-| Rule for one library in one language | `testing/builders/python/factory-boy/overrides-and-traits.md` |
+| Principle for all testing | `principles/testing/query-like-a-user.md` |
+| Principle about one library | `principles/testing/storybook/use-csf-next-factories.md` |
+| Principle only some targets receive | `principles/testing/strategy/cover-use-cases-not-lines.md` |
+| Rule about the language | `typescript/errors/return-an-error-data-tuple-from-every-fallible-function.md` |
+| Rule for one library | `typescript/storybook/portal-content-via-screen.md` |
+| Rule for one library in one framework | `typescript/react/storybook/story-file-setup.md` |
+| Rule for one framework, by concern | `typescript/react/nextjs/server-actions/check-auth-inside-every-server-action.md` |
+| Rule for one library in another language | `python/factory-boy/overrides-and-traits.md` |
+
+To move a note or a folder, use `move` (below), never `mv`: the id is referenced from other notes
+and from `targets.json`.
 
 ## Create it
 
 ```bash
-node plugins/knowledge-dev/skills/knowledge-author/scripts/knowledge.mjs new testing/storybook/<slug>
+node plugins/knowledge-dev/skills/knowledge-author/scripts/knowledge.mjs new typescript/storybook/<slug>
 ```
 
 `new` copies `_template.md` and fills `applies` from the folder names it recognises. Every
@@ -133,7 +141,7 @@ has its own sections, in this order:
 
 Keep it under about 150 lines. The Decision repeats what the rules say, so a rule that changes
 means rereading the guide. Exercises, reading lists and anything else only a person learns from
-stay out: the model does not use them (D13). Scaffold one with `new <domain>/<...>/guides/<slug>`.
+stay out: the model does not use them (D13). Scaffold one with `new <technology>/<...>/guides/<slug>`.
 
 ## What the model receives
 

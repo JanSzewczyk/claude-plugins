@@ -925,21 +925,22 @@ async function probe(url, fetchImpl) {
 const under = (id, prefix) => id === prefix || id.startsWith(`${prefix}/`);
 
 // What one glob becomes. A glob inside the moved folder moves with it; a broader glob that matched
-// moved notes keeps its other notes and gains the new location.
-function moveGlob(glob, from, to, movedIds) {
+// moved notes gains the new location, and is dropped once no note that stays behind matches it.
+function moveGlob(glob, from, to, movedIds, stayingIds) {
   if (under(glob, from)) return [to + glob.slice(from.length)];
   const regex = globToRegExp(glob);
   if (!movedIds.some((id) => regex.test(id))) return [glob];
-  return [glob, movedIds.length === 1 && movedIds[0] === from ? to : `${to}/**`];
+  const added = movedIds.length === 1 && movedIds[0] === from ? to : `${to}/**`;
+  return stayingIds.some((id) => regex.test(id)) ? [glob, added] : [added];
 }
 
-const moveGlobs = (globs, from, to, movedIds) => [...new Set(globs.flatMap((g) => moveGlob(g, from, to, movedIds)))];
+const moveGlobs = (globs, from, to, movedIds, stayingIds) => [...new Set(globs.flatMap((g) => moveGlob(g, from, to, movedIds, stayingIds)))];
 
 // Rewrites the include/exclude arrays in place in the JSON text, keeping each one's layout.
-function rewriteTargetsText(text, from, to, movedIds) {
+function rewriteTargetsText(text, from, to, movedIds, stayingIds) {
   return text.replace(/("(?:include|exclude)":\s*)(\[[^\]]*\])/g, (whole, key, array) => {
     const globs = JSON.parse(array);
-    const next = moveGlobs(globs, from, to, movedIds);
+    const next = moveGlobs(globs, from, to, movedIds, stayingIds);
     if (next.join("\n") === globs.join("\n")) return whole;
     const multiline = array.match(/\n(\s*)"/);
     if (!multiline) return `${key}[${next.map((g) => JSON.stringify(g)).join(", ")}]`;
@@ -959,7 +960,7 @@ function rewriteIds(text, renamed) {
 export function move(root, from, to) {
   const strip = (p) => String(p ?? "").replace(/^knowledge\//, "").replace(/\.md$/, "").replace(/\/+$/, "");
   [from, to] = [strip(from), strip(to)];
-  if (!from || !to) throw new KnowledgeError("move needs a source and a destination, e.g. move logging/typescript/loglayer typescript/loglayer");
+  if (!from || !to) throw new KnowledgeError("move needs a source and a destination, e.g. move typescript/loglayer typescript/react/nextjs/logging");
   const bad = to.split("/").find((s) => !KEBAB.test(s));
   if (bad) throw new KnowledgeError(`path segment "${bad}" is not lowercase kebab-case`);
   if (under(to, from)) throw new KnowledgeError(`cannot move ${from} into itself (${to})`);
@@ -970,6 +971,7 @@ export function move(root, from, to) {
   if (!moving.length) throw new KnowledgeError(`no note is ${from} or under it`, { hint: "give a note id or a folder under knowledge/, without .md" });
   const renamed = new Map(moving.map((n) => [n.id, to + n.id.slice(from.length)]));
   const movedIds = [...renamed.keys()];
+  const stayingIds = notes.map((n) => n.id).filter((id) => !renamed.has(id));
 
   const existing = new Set(notes.map((n) => n.id));
   for (const [oldId, newId] of renamed) {
@@ -983,8 +985,8 @@ export function move(root, from, to) {
   const before = loadTargets(root);
   const after = before.map((t) => ({
     ...t,
-    ...(t.include ? { include: moveGlobs(t.include, from, to, movedIds) } : {}),
-    ...(t.exclude ? { exclude: moveGlobs(t.exclude, from, to, movedIds) } : {}),
+    ...(t.include ? { include: moveGlobs(t.include, from, to, movedIds, stayingIds) } : {}),
+    ...(t.exclude ? { exclude: moveGlobs(t.exclude, from, to, movedIds, stayingIds) } : {}),
   }));
   const movedNotes = notes.map((n) => (renamed.has(n.id) ? { ...n, id: renamed.get(n.id) } : n));
   const drift = [];
@@ -1001,7 +1003,7 @@ export function move(root, from, to) {
       hint: "narrow or widen the globs in targets.json first, or move a smaller folder",
     });
   }
-  const newTargetsText = targetsText === null ? null : rewriteTargetsText(targetsText, from, to, movedIds);
+  const newTargetsText = targetsText === null ? null : rewriteTargetsText(targetsText, from, to, movedIds, stayingIds);
   if (newTargetsText !== null && JSON.stringify(JSON.parse(newTargetsText).targets) !== JSON.stringify(after)) {
     throw new KnowledgeError("could not rewrite targets.json without changing its other content", { file: "knowledge/targets.json", hint: "move the globs by hand, then run move again" });
   }
@@ -1031,7 +1033,7 @@ export function move(root, from, to) {
 // ------------------------------------------------------------------ new
 
 export function scaffold(root, id) {
-  if (!id) throw new KnowledgeError("new needs a path, e.g. testing/storybook/portal-content-via-screen");
+  if (!id) throw new KnowledgeError("new needs a path, e.g. typescript/storybook/portal-content-via-screen");
   const bad = id.split("/").find((s) => !KEBAB.test(s));
   if (bad) throw new KnowledgeError(`path segment "${bad}" is not lowercase kebab-case`);
   const file = join(root, "knowledge", `${id}.md`);

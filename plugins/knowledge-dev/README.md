@@ -31,7 +31,7 @@ The skill works on a checkout of this repository, not on an installed copy: it r
 
 ```bash
 /knowledge-author extract plugins/react/skills/create-stories
-/knowledge-author new testing/storybook/<slug>
+/knowledge-author new typescript/storybook/<slug>
 /knowledge-author build
 /knowledge-author check
 /knowledge-author lint

@@ -82,7 +82,7 @@ A choice with options, costs and exit criteria (an architecture, a migration pat
 one decision. Write it as a guide (D27):
 
 1. Write the rules and principles first: one note per verdict, as above.
-2. `new <domain>/<...>/guides/<slug> --about "<the choice>"`, then fill `## Decision`, `## Options`,
+2. `new <technology>/<...>/guides/<slug> --about "<the choice>"`, then fill `## Decision`, `## Options`,
    `## Layouts` (optional) and `## Evolution`, and list the notes from step 1 in `decides`.
 3. Keep the Decision short enough to stand alone, and the whole guide under about 150 lines.
    Leave learning material (exercises, reading lists) out: the model does not use it.

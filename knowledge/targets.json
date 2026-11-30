@@ -4,20 +4,20 @@
     {
       "kind": "skill-index",
       "skill": "plugins/react/skills/create-stories",
-      "include": ["testing/principles/**", "testing/testing-library/**", "testing/storybook/**", "testing/builders/principles/**"],
-      "exclude": ["testing/testing-library/react/**", "testing/principles/assert-the-resulting-state-not-the-calls-made", "testing/principles/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "testing/principles/name-a-test-after-the-behaviour-and-its-outcome", "testing/principles/keep-control-flow-out-of-tests"],
+      "include": ["principles/testing/*", "typescript/testing-library/**", "typescript/react/testing-library/**", "typescript/storybook/**", "typescript/vue/storybook/**", "typescript/react/storybook/**", "principles/testing/storybook/**", "principles/testing/builders/**"],
+      "exclude": ["typescript/react/testing-library/**", "principles/testing/assert-the-resulting-state-not-the-calls-made", "principles/testing/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "principles/testing/name-a-test-after-the-behaviour-and-its-outcome", "principles/testing/keep-control-flow-out-of-tests"],
       "where": { "languages": ["typescript"], "frameworks": ["react"] }
     },
     {
       "kind": "skill-index",
       "skill": "plugins/typescript/skills/builder-factory",
-      "include": ["testing/builders/**"],
+      "include": ["python/factory-boy/**", "typescript/mimicry-js/**", "principles/testing/builders/**"],
       "where": { "languages": ["typescript"] }
     },
     {
       "kind": "skill-index",
       "skill": "plugins/typescript/skills/unit-testing",
-      "include": ["testing/principles/**", "testing/strategy/**", "testing/builders/**"],
+      "include": ["principles/testing/*", "principles/testing/strategy/**", "python/factory-boy/**", "typescript/mimicry-js/**", "principles/testing/builders/**"],
       "where": { "languages": ["typescript"] }
     },
     {
@@ -26,8 +26,8 @@
       "title": "Storybook rules",
       "description": "Rules for writing Storybook stories and interaction tests for React components in CSF Next: how to query, awaiting interactions, when to use .test() or play, portals, mocks, naming and file setup. Use when writing, fixing or reviewing a .stories.tsx file. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules to every story file you write or review. The first section is always in force; open a rule from the table when the task touches it.",
-      "include": ["testing/principles/**", "testing/testing-library/**", "testing/storybook/**"],
-      "exclude": ["testing/testing-library/react/**", "testing/principles/assert-the-resulting-state-not-the-calls-made", "testing/principles/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "testing/principles/name-a-test-after-the-behaviour-and-its-outcome", "testing/principles/keep-control-flow-out-of-tests"],
+      "include": ["principles/testing/*", "typescript/testing-library/**", "typescript/react/testing-library/**", "typescript/storybook/**", "typescript/vue/storybook/**", "typescript/react/storybook/**", "principles/testing/storybook/**"],
+      "exclude": ["typescript/react/testing-library/**", "principles/testing/assert-the-resulting-state-not-the-calls-made", "principles/testing/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "principles/testing/name-a-test-after-the-behaviour-and-its-outcome", "principles/testing/keep-control-flow-out-of-tests"],
       "where": { "languages": ["typescript"], "frameworks": ["react"] },
       "inline": "high",
       "profile": "lean"
@@ -38,8 +38,8 @@
       "title": "Component test rules (React Testing Library)",
       "description": "Rules for testing React components with React Testing Library, Vitest and MSW, and for deciding what to test at which layer: rendering, queries, user-event, jest-dom, waitFor, act warnings, mocking the network, flat test files, custom hooks, coverage. Use when writing, fixing or reviewing a *.test.tsx component test or planning a test strategy. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules to every component test you write or review, and to every test strategy you plan. Examples from shared notes may query through Storybook's `canvas`; in React Testing Library use `screen`. For story files, use the Storybook rules instead.",
-      "include": ["testing/principles/**", "testing/strategy/**", "testing/testing-library/**", "testing/msw/**", "testing/vitest/**"],
-      "exclude": ["testing/principles/assert-the-resulting-state-not-the-calls-made", "testing/principles/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "testing/principles/name-a-test-after-the-behaviour-and-its-outcome", "testing/principles/keep-control-flow-out-of-tests"],
+      "include": ["principles/testing/*", "principles/testing/strategy/**", "typescript/testing-library/**", "typescript/react/testing-library/**", "typescript/msw/**", "typescript/vitest/**"],
+      "exclude": ["principles/testing/assert-the-resulting-state-not-the-calls-made", "principles/testing/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "principles/testing/name-a-test-after-the-behaviour-and-its-outcome", "principles/testing/keep-control-flow-out-of-tests"],
       "where": { "languages": ["typescript"], "frameworks": ["react"] },
       "inline": "high",
       "profile": "compact"
@@ -50,7 +50,7 @@
       "title": "Test data builder rules (TypeScript, mimicry-js)",
       "description": "Rules for building test data in TypeScript with mimicry-js builders: explicit values for everything a test asserts on, .one() and .many() with overrides and traits, generator placement, fixed() for functions, resetting state. Use when creating or using a builder in a test or story. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules whenever you create or use a builder in a TypeScript test or story.",
-      "include": ["testing/builders/**"],
+      "include": ["python/factory-boy/**", "typescript/mimicry-js/**", "principles/testing/builders/**"],
       "where": { "languages": ["typescript"] },
       "inline": "high"
     },
@@ -60,7 +60,7 @@
       "title": "Test data factory rules (Python, factory_boy)",
       "description": "Rules for building test data in Python with factory_boy: explicit values for everything a test asserts on, keyword overrides and Traits, build() versus create(), resetting sequences. Use when creating or using a factory in a Python test. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules whenever you create or use a factory in a Python test.",
-      "include": ["testing/builders/**"],
+      "include": ["python/factory-boy/**", "typescript/mimicry-js/**", "principles/testing/builders/**"],
       "where": { "languages": ["python"] },
       "inline": "high"
     },
@@ -70,7 +70,7 @@
       "title": "Python rules",
       "description": "Team conventions for Python code (latest stable release only): docstrings and library documentation, modern typing syntax and mypy strict, exceptions, logging configured at the entry point, asyncio TaskGroup and cancellation, race-safe database writes, t-string and secret-handling security. Use when writing, fixing or reviewing Python code. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules to every Python file you write or review. The first section is always in force; open a rule from the table when the task touches it. Tooling, CI and the project layout are in `python-project-rules`.",
-      "include": ["style/python/**", "typing/python/**", "errors/python/**", "logging/python/**", "concurrency/python/**", "security/python/never-*", "security/python/redact-*", "documentation/python/**", "documentation/principles/**", "logging/principles/**"],
+      "include": ["python/style/**", "python/typing/**", "python/errors/**", "python/logging/**", "python/structlog/**", "python/concurrency/**", "python/asyncio/**", "python/security/never-*", "python/security/redact-*", "python/documentation/**", "principles/documentation/**", "principles/logging/**"],
       "where": { "languages": ["python"] },
       "inline": "high",
       "profile": "lean"
@@ -81,7 +81,7 @@
       "title": "Python project rules",
       "description": "Team conventions for setting up and maintaining a Python project: the latest stable Python, src layout, uv commands, dev dependency groups and a committed lockfile, Ruff for format and lint, a GitHub Actions workflow with uv, a Makefile check target, dependency audit and trusted publishing. Use when creating a Python project, or editing pyproject.toml, CI or tooling. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules when you create a Python project or change its tooling: pyproject.toml, uv, Ruff, CI, the Makefile and publishing. The first section is always in force; open a rule from the table when the task touches it.",
-      "include": ["tooling/python/**", "configuration/python/**", "security/python/audit-*", "security/python/install-*", "security/python/publish-*"],
+      "include": ["python/tooling/**", "python/uv/**", "python/ruff/**", "python/fastapi/configuration/**", "python/configuration/guides/**", "python/pydantic-settings/**", "python/security/audit-*", "python/security/install-*", "python/security/publish-*"],
       "where": { "languages": ["python"] },
       "inline": "high",
       "profile": "lean"
@@ -92,7 +92,7 @@
       "title": "FastAPI rules",
       "description": "Team conventions for structuring, documenting, versioning and testing a FastAPI web API: domain packages, thin routes, services and domain rules, ports, OpenAPI generated from code, response models and error responses, Problem Details errors with 409 versus 422 and a type per error, the 405 Allow header, operation ids, docs exposure, Spectral and oasdiff in CI, Schemathesis, dependency overrides. Use when writing, fixing or reviewing a FastAPI route, service, model or API test, or when starting a new FastAPI service (also load python-rules, python-project-rules and pytest-rules for it). Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules to every FastAPI endpoint, service, Pydantic model and API test you write or review. The first section is always in force; open a rule from the table when the task touches it. A new service also needs `python-rules` (logging at the entry point, typing), `python-project-rules` (tooling, CI) and `pytest-rules` (tests): load all three before you write code.",
-      "include": ["api/python/**", "architecture/principles/**", "architecture/python/**"],
+      "include": ["python/api/**", "python/fastapi/api/**", "principles/architecture/**", "python/architecture/**", "python/fastapi/architecture/**"],
       "where": { "languages": ["python"] },
       "inline": "high",
       "profile": "lean"
@@ -104,20 +104,21 @@
       "description": "Team conventions for Python tests with pytest: suite layout by domain, test names, public interfaces, state over interactions, contract-tested fakes, flaky tests, strict markers, plain assert, expected exceptions, fixture scope, mocking at boundaries, time-machine, testcontainers, pytest-asyncio, Hypothesis, coverage, random order and timeouts. Use when writing, fixing or reviewing a pytest test or test configuration. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules to every Python test you write or review. The first section is always in force; open a rule from the table when the task touches it.",
       "include": [
-        "testing/python/**",
-        "testing/principles/every-test-must-be-able-to-fail",
-        "testing/principles/keep-the-unit-under-test-real",
-        "testing/principles/tests-pass-alone-in-any-order",
-        "testing/principles/derive-expected-values-from-the-input",
-        "testing/principles/avoid-hasty-test-abstractions",
-        "testing/principles/fix-the-cause-of-a-flaky-test-instead-of-rerunning-it",
-        "testing/principles/assert-the-resulting-state-not-the-calls-made",
-        "testing/principles/replace-an-unrunnable-dependency-with-a-contract-tested-fake",
-        "testing/principles/name-a-test-after-the-behaviour-and-its-outcome",
-        "testing/principles/keep-control-flow-out-of-tests",
-        "testing/strategy/principles/mock-only-what-you-cannot-run",
-        "testing/strategy/principles/reproduce-a-bug-with-a-failing-test-first",
-        "testing/strategy/principles/choose-tests-by-what-hurts-most"
+        "python/testing/guides/**",
+        "python/pytest/**",
+        "principles/testing/every-test-must-be-able-to-fail",
+        "principles/testing/keep-the-unit-under-test-real",
+        "principles/testing/tests-pass-alone-in-any-order",
+        "principles/testing/derive-expected-values-from-the-input",
+        "principles/testing/avoid-hasty-test-abstractions",
+        "principles/testing/fix-the-cause-of-a-flaky-test-instead-of-rerunning-it",
+        "principles/testing/assert-the-resulting-state-not-the-calls-made",
+        "principles/testing/replace-an-unrunnable-dependency-with-a-contract-tested-fake",
+        "principles/testing/name-a-test-after-the-behaviour-and-its-outcome",
+        "principles/testing/keep-control-flow-out-of-tests",
+        "principles/testing/strategy/mock-only-what-you-cannot-run",
+        "principles/testing/strategy/reproduce-a-bug-with-a-failing-test-first",
+        "principles/testing/strategy/choose-tests-by-what-hurts-most"
       ],
       "where": { "languages": ["python"] },
       "inline": "high",
@@ -126,57 +127,57 @@
     {
       "kind": "skill-index",
       "skill": "plugins/plugin-dev/skills/marketplace-creator",
-      "include": ["plugin-authoring/claude-code/*", "plugin-authoring/claude-code/marketplace/**", "reporting/**"]
+      "include": ["claude-code/*", "claude-code/marketplace/**", "principles/reporting/**"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/plugin-dev/skills/plugin-creator",
-      "include": ["plugin-authoring/claude-code/*", "plugin-authoring/claude-code/components/**", "plugin-authoring/claude-code/evals/**", "reporting/**"]
+      "include": ["claude-code/*", "claude-code/components/**", "claude-code/evals/**", "principles/reporting/**"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/plugin-dev/skills/plugin-release",
-      "include": ["plugin-authoring/claude-code/*"]
+      "include": ["claude-code/*"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/plugin-dev/skills/plugin-setup",
-      "include": ["plugin-authoring/claude-code/*"]
+      "include": ["claude-code/*"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/plugin-dev/skills/mod-creator",
-      "include": ["reporting/**"]
+      "include": ["principles/reporting/**"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/skill-dev/skills/skill-audit",
-      "include": ["reporting/**"]
+      "include": ["principles/reporting/**"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/react/skills/accessibility-audit",
-      "include": ["reporting/**"]
+      "include": ["principles/reporting/**"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/nextjs/skills/lighthouse-audit",
-      "include": ["reporting/**"]
+      "include": ["principles/reporting/**"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/typescript/skills/coverage-gaps",
-      "include": ["reporting/**"]
+      "include": ["principles/reporting/**"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/typescript/skills/dead-code",
-      "include": ["reporting/**"]
+      "include": ["principles/reporting/**"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/python/skills/api-architecture-rules",
-      "include": ["architecture/principles/**", "architecture/python/**"],
+      "include": ["principles/architecture/**", "python/architecture/**", "python/fastapi/architecture/**"],
       "where": { "languages": ["python"] },
       "guides": ["Decision", "Options", "Layouts", "Evolution"]
     },
@@ -186,7 +187,7 @@
       "title": "TypeScript rules",
       "description": "Team conventions for TypeScript code: named functions with the function keyword, inline arrow callbacks, Array<T>, method signatures in object types, closed string sets as const objects instead of enums, unknown instead of any, the ~/ import alias, JSDoc comments that explain only a non-obvious why, and error handling: [error, data] Result tuples, the ServiceError template, API client functions, retries and timeouts. Use when writing, fixing or reviewing TypeScript or TSX. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules to every TypeScript file you write or review. React rules are in `react-rules`, Next.js rules in `nextjs-rules`. The first section is always in force; open a rule from the table when the task touches it.",
-      "include": ["style/typescript/*", "typing/typescript/*", "documentation/typescript/**", "documentation/principles/**", "errors/typescript/*", "errors/typescript/guides/*", "errors/principles/**"],
+      "include": ["typescript/style/*", "typescript/typing/*", "typescript/documentation/**", "principles/documentation/**", "typescript/errors/*", "typescript/errors/guides/*", "principles/errors/**"],
       "where": { "languages": ["typescript"] },
       "inline": "high",
       "profile": "lean",
@@ -198,7 +199,7 @@
       "title": "React rules",
       "description": "Team conventions for React components and hooks (React 19): namespace import, ternary conditional rendering, stable list keys, no manual memoization under the React Compiler and its four exceptions, hooks at the top level, one context per file, hooks folder, a stories file for every component. Use when writing, fixing or reviewing a React component or hook. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules to every React component and hook you write or review. TypeScript style is in `typescript-rules`; server and client component boundaries in Next.js are in `nextjs-rules`. The first section is always in force; open a rule from the table when the task touches it.",
-      "include": ["style/typescript/react/**", "architecture/typescript/react/**"],
+      "include": ["typescript/react/style/**", "typescript/react/architecture/**"],
       "where": { "languages": ["typescript"], "frameworks": ["react"] },
       "inline": "high",
       "profile": "lean",
@@ -211,14 +212,14 @@
       "description": "Team conventions for Next.js App Router apps: Server Components and the client boundary, page and layout data loading, feature folders and layer order, server actions (auth, Zod validation, result types), interrupts, error boundaries and route handler errors, LogLayer logging, T3 Env validation. Use when writing, fixing or reviewing a page, layout, route handler, server action or service. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules to every Next.js file you write or review. TypeScript style and error handling ([error, data] tuples, ServiceError) are in `typescript-rules`, React in `react-rules`. The first section is always in force; open a rule from the table when the task touches it. Procedures to set up env validation, logging, the ServiceError class or toasts are in `setup-app-infrastructure`.",
       "include": [
-        "routing/typescript/nextjs/**",
-        "architecture/typescript/nextjs/**",
-        "api/typescript/nextjs/**",
+        "typescript/react/nextjs/routing/**",
+        "typescript/react/nextjs/architecture/**",
+        "typescript/react/nextjs/server-actions/**",
         "typescript/zod/derive-types-and-variant-schemas-from-one-zod-schema",
-        "errors/typescript/nextjs/**",
-        "logging/typescript/**",
-        "logging/principles/**",
-        "configuration/typescript/**"
+        "typescript/react/nextjs/errors/**",
+        "typescript/loglayer/**",
+        "principles/logging/**",
+        "typescript/t3-env/**"
       ],
       "where": { "languages": ["typescript"] },
       "inline": "critical",
@@ -231,7 +232,7 @@
       "paths": ["**/*.ts", "**/*.tsx"],
       "title": "TypeScript Style",
       "intro": "Conventions for writing TypeScript in this project. React-specific rules live in `react.md`.",
-      "include": ["style/typescript/*", "typing/typescript/*", "documentation/typescript/**", "documentation/principles/**"],
+      "include": ["typescript/style/*", "typescript/typing/*", "typescript/documentation/**", "principles/documentation/**"],
       "where": { "languages": ["typescript"] },
       "profile": "compact"
     },
@@ -241,7 +242,7 @@
       "paths": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
       "title": "React Style",
       "intro": "Conventions for writing React components and hooks in this project. General TypeScript rules live in `typescript.md`.",
-      "include": ["style/typescript/react/**", "architecture/typescript/react/**"],
+      "include": ["typescript/react/style/**", "typescript/react/architecture/**"],
       "where": { "languages": ["typescript"], "frameworks": ["react"] },
       "guides": ["Decision", "Options", "Evolution"],
       "profile": "compact"
@@ -252,7 +253,7 @@
       "paths": ["**/app/**/*.ts", "**/app/**/*.tsx"],
       "title": "Next.js App Router — Page and Layout Patterns",
       "intro": "Rules for creating `page.tsx` and `layout.tsx` files with the App Router and React Server Components.",
-      "include": ["routing/typescript/nextjs/**"],
+      "include": ["typescript/react/nextjs/routing/**"],
       "where": { "languages": ["typescript"] },
       "guides": ["Decision", "Options"],
       "profile": "lean"
@@ -263,7 +264,7 @@
       "paths": ["**/features/**/*.ts", "**/features/**/*.tsx"],
       "title": "Feature Architecture",
       "intro": "How a feature domain is laid out under `features/<domain>/`, which layer may import which, and the server and client boundary.",
-      "include": ["architecture/typescript/nextjs/**"],
+      "include": ["typescript/react/nextjs/architecture/**"],
       "where": { "languages": ["typescript"] },
       "guides": ["Decision", "Layouts"],
       "profile": "compact",
@@ -275,7 +276,7 @@
       "paths": ["**/server/**/*.ts", "**/actions/**/*.ts", "**/*.action.ts", "**/*.form.tsx"],
       "title": "Server Actions",
       "intro": "How a server action is written: auth first, validation, the shared result type, revalidation, and how forms call it.",
-      "include": ["api/typescript/nextjs/**", "typescript/zod/derive-types-and-variant-schemas-from-one-zod-schema"],
+      "include": ["typescript/react/nextjs/server-actions/**", "typescript/zod/derive-types-and-variant-schemas-from-one-zod-schema"],
       "where": { "languages": ["typescript"] },
       "profile": "compact",
       "maxLines": 450
@@ -286,7 +287,7 @@
       "paths": ["**/server/**/*.ts", "**/services/**/*.ts", "**/app/**/error.tsx", "**/app/**/global-error.tsx", "**/app/api/**/*.ts"],
       "title": "Error Handling",
       "intro": "How errors travel between layers as `[error, data]` tuples with ServiceError codes, and how Next.js interrupts, error boundaries and route handlers answer them.",
-      "include": ["errors/typescript/**", "errors/principles/**"],
+      "include": ["typescript/errors/**", "typescript/react/nextjs/errors/**", "principles/errors/**"],
       "where": { "languages": ["typescript"] },
       "profile": "compact",
       "maxLines": 450
@@ -297,7 +298,7 @@
       "paths": ["**/server/**/*.ts", "**/lib/**/*.ts", "**/app/**/*.ts", "**/app/**/*.tsx", "**/proxy.ts"],
       "title": "Logging",
       "intro": "How a Next.js app logs through LogLayer: module loggers, constant messages, errors, levels, redaction and the request id.",
-      "include": ["logging/typescript/**", "logging/principles/**"],
+      "include": ["typescript/loglayer/**", "principles/logging/**"],
       "where": { "languages": ["typescript"] },
       "profile": "compact"
     },
@@ -307,21 +308,21 @@
       "paths": ["**/env/**/*.ts", "**/env.ts", "**/.env.example", "**/next.config.ts"],
       "title": "Environment Variables",
       "intro": "How a Next.js app reads its environment through T3 Env: server and client schemas, public variables, defaults and tests.",
-      "include": ["configuration/typescript/**"],
+      "include": ["typescript/t3-env/**"],
       "where": { "languages": ["typescript"] },
       "profile": "compact"
     },
     {
       "kind": "skill-index",
       "skill": "plugins/react/skills/react-19-compiler",
-      "include": ["style/typescript/react/leave-memoization-to-the-react-compiler", "style/typescript/react/fail-lint-on-react-compiler-diagnostics", "style/typescript/react/call-hooks-only-at-the-top-level", "style/typescript/react/guides/react-compiler-adoption"],
+      "include": ["typescript/react/style/leave-memoization-to-the-react-compiler", "typescript/react/style/fail-lint-on-react-compiler-diagnostics", "typescript/react/style/call-hooks-only-at-the-top-level", "typescript/react/style/guides/react-compiler-adoption"],
       "where": { "languages": ["typescript"], "frameworks": ["react"] },
       "guides": ["Decision", "Options", "Evolution"]
     },
     {
       "kind": "skill-index",
       "skill": "plugins/nextjs/skills/devlogs",
-      "include": ["logging/typescript/**", "logging/principles/**"],
+      "include": ["typescript/loglayer/**", "principles/logging/**"],
       "where": { "languages": ["typescript"] }
     }
   ]
