@@ -2,7 +2,7 @@
 title: Let an empty or missing optional variable fall back to a default declared in the schema
 summary: emptyStringAsUndefined: true in both env files and .default() on optional variables; never env.X || "...".
 impact: medium
-applies: [typescript, nextjs, t3-env, zod]
+applies: [typescript, react, nextjs, t3-env, zod]
 sources: [https://env.t3.gg/docs/customization, https://zod.dev/api]
 ---
 

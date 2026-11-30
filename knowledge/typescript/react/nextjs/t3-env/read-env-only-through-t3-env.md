@@ -2,7 +2,7 @@
 title: Read environment variables only through the T3 Env object, never through process.env
 summary: Every variable is declared in createEnv and read as env.NAME; process.env appears only inside data/env/*.ts.
 impact: high
-applies: [typescript, nextjs, t3-env]
+applies: [typescript, react, nextjs, t3-env]
 sources: [https://env.t3.gg/docs/nextjs, https://nextjs.org/docs/app/guides/environment-variables]
 ---
 

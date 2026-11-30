@@ -2,7 +2,7 @@
 title: Never put a secret in a NEXT_PUBLIC_ variable or in the client schema
 summary: NEXT_PUBLIC_ values are inlined into the browser bundle; only publishable keys, public URLs and analytics ids go there.
 impact: critical
-applies: [typescript, nextjs, t3-env]
+applies: [typescript, react, nextjs, t3-env]
 sources: [https://nextjs.org/docs/app/guides/environment-variables, https://env.t3.gg/docs/nextjs]
 ---
 

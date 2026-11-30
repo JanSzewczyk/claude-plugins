@@ -2,7 +2,7 @@
 title: Split env by side: data/env/server.ts for server code, data/env/client.ts for client code
 summary: Server code imports ~/data/env/server, "use client" files ~/data/env/client; the client file maps each variable.
 impact: high
-applies: [typescript, nextjs, t3-env, zod]
+applies: [typescript, react, nextjs, t3-env, zod]
 sources: [https://env.t3.gg/docs/nextjs, https://nextjs.org/docs/app/guides/environment-variables]
 ---
 
