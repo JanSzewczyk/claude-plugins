@@ -1,6 +1,6 @@
 ---
 name: database-architect
-version: 1.2.1
+version: 1.2.2
 lastUpdated: 2026-11-30
 author: Szum Tech Team
 related-agents: [nextjs-developer, code-reviewer, library-updater]

@@ -118,7 +118,7 @@
       "homepage": "https://github.com/JanSzewczyk/claude-plugins",
       "license": "MIT",
       "dependencies": [
-        { "name": "nextjs", "version": "^2.0.0" },
+        { "name": "nextjs", "version": "^2.2.0" },
         { "name": "typescript", "version": "^1.4.0" }
       ]
     },
