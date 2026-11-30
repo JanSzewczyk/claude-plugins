@@ -9,6 +9,14 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.7.0 git-workflow] — 2026-11-30
+
+### Added
+
+- `ship-task` plans a user run before it branches: it researches the code, asks open decisions, and shows a short plan for approval. Nothing is branched or edited before you approve; a second rejection ends the run with nothing created. `--no-plan` skips the plan.
+- `ship-task` takes a `plan` field (`ask` or `skip`, default `skip`) from calling skills, so `update-deps` runs as before.
+- `ship-task` keeps a progress list of its phases.
+
 ## [4.5.0 plugin-dev] — 2026-11-24
 
 ### Added
