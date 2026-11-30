@@ -1,0 +1,35 @@
+schema_version: "1.1"
+name: agent-env-variables
+description: The developer agent adds a boolean and a number env variable; graded on the env rules (T39 split, D30).
+tags: [agent, knowledge]
+plugins: ["../.."]
+runs: 3
+execution:
+  max_turns: 20
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Skill]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: boolean-with-stringbool
+    type: regex
+    target: { source: file, path: src/data/env/server.ts }
+    pattern: 'FEATURE_BETA:\s*z\s*\.\s*stringbool\(\)'
+  - name: no-coerce-boolean
+    type: regex
+    target: { source: file, path: src/data/env/server.ts }
+    pattern: 'coerce\s*\.\s*boolean'
+    match: not_contains
+  - name: number-coerced-with-default
+    type: regex
+    target: { source: file, path: src/data/env/server.ts }
+    pattern: 'MAX_UPLOAD_MB:\s*z\s*\.\s*coerce\s*\.\s*number\(\)[^\n]*\.default\(\s*10\s*\)'
+  - name: listed-in-env-example
+    type: regex
+    target: { source: file, path: .env.example }
+    pattern: 'MAX_UPLOAD_MB=[\s\S]*FEATURE_BETA=|FEATURE_BETA=[\s\S]*MAX_UPLOAD_MB='
+  - name: info-env-rules-loaded
+    type: regex
+    target: trace
+    pattern: 'env-rules'
+    weight: 0
