@@ -149,6 +149,14 @@ stay out: the model does not use them (D13). Scaffold one with `new <domain>/<..
 | `maxLines` | Line budget for a generated knowledge skill, which agents preload whole, or for a rules file | 300 (rules file: 400) |
 | `guides` | Sections of each guide the target receives. `Decision` is always rendered like a rule; any others go to `references/guides/<id>.md` and the entry names that file | `["Decision"]` |
 
+## The map
+
+`"map": true` at the top of `targets.json` makes `build` write `knowledge/MAP.md` (D29): the folder
+tree with note counts, every target with the size of what it loads, the agents whose `skills:` preload
+it, and a Mermaid graph of folder → target → agent. Read it before you add a target or change what an
+agent preloads. It is generated: `check` fails when a note, a target or an agent's `skills:` changed
+without a rebuild.
+
 ## Keep it true
 
 - Never edit a generated file (`references/rules.md`, `references/rules/*`, the block between
@@ -167,5 +175,9 @@ stay out: the model does not use them (D13). Scaffold one with `new <domain>/<..
 | `build` | Write every target in `targets.json` |
 | `check` | Rebuild in memory and fail if anything on disk differs. CI runs this |
 | `coverage` | List principles whose `expects` has no implementation yet |
+| `lint` | Warnings `validate` cannot give: orphans, near-duplicates, budgets |
+| `similar <text>`, `neighbors` | The notes closest to a sentence, or to each changed note |
+| `move <from> <to>` | Move a note or a folder; rewrites `implements`, `decides`, quoted ids and `targets.json` globs, and refuses if a target would gain or lose a note |
+| `map` | Print the map that `build` writes to `MAP.md` |
 
 Every command takes `--root <dir>` (default: the current directory) pointing at the repo root.

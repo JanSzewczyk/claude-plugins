@@ -40,6 +40,7 @@ Storybook skill; it has since become `create-stories`.
 - [D26 Semantic review is a read-only agent fed by a lexical shortlist](#d26-semantic-review-is-a-read-only-agent-fed-by-a-lexical-shortlist)
 - [D27 Guides: the long form, beside the one-decision notes](#d27-guides-the-long-form-beside-the-one-decision-notes)
 - [D28 Rules files for .claude/rules are a third rendering](#d28-rules-files-for-clauderules-are-a-third-rendering)
+- [D29 Folders by technology, then concern; a generated map](#d29-folders-by-technology-then-concern-a-generated-map)
 - [Open questions](#open-questions)
 
 ## D1 Plain files, not RAG
@@ -140,6 +141,9 @@ list can still be resolved into languages, frameworks and libraries.
 
 **Rejected.** Three separate keys (`languages`, `frameworks`, `libraries`): more keys, same
 information.
+
+**Superseded in part 2026-11-30** by [D29](#d29-folders-by-technology-then-concern-a-generated-map): the
+folder order is now technology first, then concern. `applies` and its vocabulary stay as decided here.
 
 ## D7 Every frontmatter key has a consumer
 
@@ -579,6 +583,52 @@ match monorepos.
 **Revisit when** projects need their own `paths` for the same rules, or a rules file outgrows its
 budget at every profile (then split it by `paths`).
 
+## D29 Folders by technology, then concern; a generated map
+
+**Decision.** Folders go from the broadest technology to the narrowest, then name the concern:
+`typescript/errors/`, `typescript/loglayer/`, `typescript/react/style/`,
+`typescript/react/nextjs/server-actions/`, `python/fastapi/api/`, `claude-code/marketplace/`.
+Each level holds only what is true at that level: a TypeScript rule lives in `typescript/`, a rule
+that needs React in `typescript/react/`, one that needs Next.js in `typescript/react/nextjs/`.
+Libraries are folders at the level of the stack they need (`typescript/loglayer/`,
+`typescript/react/testing-library/`). Decisions that hold in every language live under
+`principles/<concern>/`. There is no `javascript/` level until a note applies to JavaScript and
+not to TypeScript. Three checks keep it honest:
+
+- `validate` fails a note whose path names a language, framework or library that its `applies`
+  does not list.
+- `move <from> <to>` moves a note or a folder, rewrites `implements`, `decides`, ids quoted in
+  note bodies and the globs in `targets.json`, and refuses to write anything if a target would
+  gain or lose a note.
+- With `"map": true` in `targets.json`, `build` writes `knowledge/MAP.md`: the folder tree with
+  note counts, every target with the size of what it loads, the agents that preload each skill
+  (read from `skills:` in `plugins/*/agents/*.md`) and a Mermaid graph of folder → target → agent.
+  `check` keeps it current, so an agent preload change without a rebuild fails CI.
+
+**Why.** The unit an agent pays for is the preloaded skill, and a skill is cut by technology
+(`nextjs-rules`, `python-rules`), while the old folders were cut by concern
+(`errors/typescript/nextjs/`, `logging/typescript/loglayer/`). `nextjs-rules` needed seven globs
+across five domains and `python-rules` ten, so neither the folder nor the target showed what a skill
+holds. With the technology first, a target is one or two globs and the folder tree reads like the
+list of skills. Splitting a large skill by topic, which the 2026-11-30 research recommends
+(Synapsidian dossier "How Claude Code agents load knowledge on demand": the preload is the cost, a
+`nextjs-developer` starts at about 41k tokens), becomes a glob per concern folder. The map makes the
+cost visible: before it, nobody could see that `database-architect` preloads `nextjs-rules`.
+
+**Rejected.** A virtual technology view over the old folders (computed from `applies`): no churn, but
+folders and skills would still disagree, and every new target would keep needing many globs. A
+`javascript/` root now: no note targets JavaScript alone, and D6 keeps folders only as deep as a note
+needs. `layout: per-rule` as part of the same change: D14 measured one file per note at the same
+score for about 2.5 times the turns, and the 2026-11-30 runs never opened `references/` at all, so
+there is nothing to save yet.
+
+**Cost.** One move of every note: the ids in stamps, `implements` and `decides` change, so every
+generated file is rewritten once and every receiving plugin needs a version bump. The note order
+inside an impact group follows the new ids. A Next.js note now also lists `react` in `applies`.
+
+**Revisit when** a JavaScript-only note appears (add the language and a `javascript/` level), or a
+library spans stacks so often that its folder sits at the wrong level.
+
 ## Open questions
 
 Verified neither in the PoC nor in the docs. Settle before relying on them:
@@ -587,8 +637,9 @@ Verified neither in the PoC nor in the docs. Settle before relying on them:
   `plugin:skill`?~~ Settled 2026-11-16 for plugins loaded together: yes. `nextjs:code-reviewer` named
   `typescript-rules`, `react-rules`, `component-test-rules` and `storybook-rules` from the `typescript`
   and `react` plugins by bare name, and a live run listed their headings.
-- Does `skills:` really load a generated knowledge skill in a live session? The A/B simulated the
-  preload with an appended system prompt.
+- ~~Does `skills:` really load a generated knowledge skill in a live session? The A/B simulated the
+  preload with an appended system prompt.~~ Settled 2026-11-30: yes. A live `nextjs-developer` run
+  had all six preloaded skills in context, about 91k characters, before its first tool call.
 - Can an agent that preloads a knowledge skill open the `references/rules.md` its injected SKILL.md
   links to? D11 and D15 assume the medium and low rules are one file away; if the relative link does
   not resolve for a preloaded skill, those rules never reach the agent.

@@ -2,7 +2,7 @@
 name: knowledge-author
 description: Write, extract and maintain knowledge notes, the one-decision-per-file rules in the marketplace's knowledge/ folder that skills and agents receive as generated renderings, and evolve the format and build behind them. Use when the user wants to add a rule or convention, write a guide that explains a choice, turn an existing SKILL.md or agent into notes, change or retire a rule, rebuild and check the generated files, or change how notes are written or rendered ("add a rule that…", "extract the rules from this skill", "this convention changed", "knowledge build", "why does check fail", "why is the knowledge base built this way"). Works on the repo checkout, not on an installed plugin.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
-argument-hint: "[extract <skill-dir> | new <path> | build | check | lint]"
+argument-hint: "[extract <skill-dir> | new <path> | move <from> <to> | build | check | lint | map]"
 ---
 
 # Knowledge author
@@ -25,6 +25,9 @@ the evidence, what was rejected, and when to revisit it. The ones people ask abo
 - The model gets no frontmatter and one `references/rules.md` per skill: copied frontmatter was a
   quarter of the tokens, and eleven files cost ten extra reads and turns for the same result
   (D13, D14).
+- Folders go technology first, then concern (`typescript/react/nextjs/server-actions/`), and a
+  folder that names a technology must agree with `applies`; `MAP.md` shows where every note goes
+  and what each agent preloads (D29).
 - A guide (`guides/` folder) is the long form for a choice with options and costs; targets ask for the sections they need (D27).
 - Agents get knowledge passively, through preloaded `user-invocable: false` skills (D15).
 - Why and the Incorrect examples stay: the A/B found no gain from cutting them, and the only misses
@@ -103,6 +106,14 @@ Merge their reports, fix every duplicate and contradiction (merge, change the Ru
 re-run `validate`, `build`, `check`. Where two reviewers disagree, or a fix would reverse an
 existing note, ask the user. For more than about eight notes, batch eight at a time. Skip the review
 only for a typo-level edit, and say so (D26).
+
+## Move or reorganise notes
+
+Never move a note with `mv` or `git mv`: its id is its path, and `implements`, `decides`, ids quoted
+in other notes and the `targets.json` globs point at it. Run `move <from> <to>` with a note id or a
+folder. It rewrites all of them and refuses when a target would gain or lose a note; then widen or
+narrow the globs in `targets.json` and run it again. Finish with `build` and `check`, and read the
+new `MAP.md`.
 
 ## Change or retire a rule
 

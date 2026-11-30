@@ -1,4 +1,5 @@
 {
+  "map": true,
   "targets": [
     {
       "kind": "skill-index",
@@ -213,6 +214,7 @@
         "routing/typescript/nextjs/**",
         "architecture/typescript/nextjs/**",
         "api/typescript/nextjs/**",
+        "typescript/zod/derive-types-and-variant-schemas-from-one-zod-schema",
         "errors/typescript/nextjs/**",
         "logging/typescript/**",
         "logging/principles/**",
@@ -273,7 +275,7 @@
       "paths": ["**/server/**/*.ts", "**/actions/**/*.ts", "**/*.action.ts", "**/*.form.tsx"],
       "title": "Server Actions",
       "intro": "How a server action is written: auth first, validation, the shared result type, revalidation, and how forms call it.",
-      "include": ["api/typescript/nextjs/**"],
+      "include": ["api/typescript/nextjs/**", "typescript/zod/derive-types-and-variant-schemas-from-one-zod-schema"],
       "where": { "languages": ["typescript"] },
       "profile": "compact",
       "maxLines": 450
