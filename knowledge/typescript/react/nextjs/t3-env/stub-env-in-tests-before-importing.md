@@ -2,7 +2,7 @@
 title: In tests, skip env validation in setup and stub variables with vi.stubEnv before import
 summary: SKIP_ENV_VALIDATION in the Vitest setup; vi.stubEnv, vi.resetModules, then a dynamic import; never set process.env.
 impact: medium
-applies: [typescript, nextjs, t3-env, vitest]
+applies: [typescript, react, nextjs, t3-env, vitest]
 sources: [https://vitest.dev/api/vi.html, https://env.t3.gg/docs/nextjs]
 ---
 

@@ -9,6 +9,18 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [2.2.2 nextjs] — 2026-11-30
+
+### Changed
+
+- `env-rules` is built from the T3 Env notes at their new knowledge path `typescript/react/nextjs/t3-env/`; each rule now lists `react` among the technologies it applies to. The rules are unchanged.
+
+## [1.3.2 shared-rules] — 2026-11-30
+
+### Changed
+
+- `nextjs-env.md` is rebuilt after the T3 Env notes moved to `typescript/react/nextjs/t3-env/`; each rule now lists `react` among the technologies it applies to. The rules are unchanged; projects that synced the file see it as an update.
+
 ## [2.2.1 nextjs] — 2026-11-30
 
 ### Changed

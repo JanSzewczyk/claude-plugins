@@ -2,7 +2,7 @@
 title: Convert numbers and booleans in the env schema, never with z.coerce.boolean
 summary: z.coerce.number() for numbers, z.stringbool() for flags; code reads typed values.
 impact: high
-applies: [typescript, nextjs, t3-env, zod]
+applies: [typescript, react, nextjs, t3-env, zod]
 sources: [https://zod.dev/api, https://env.t3.gg/docs/nextjs]
 ---
 

@@ -247,7 +247,7 @@
       "title": "Environment variable rules (T3 Env)",
       "description": "Team conventions for environment variables in a Next.js app with T3 Env: separate server and client schemas, NEXT_PUBLIC_ only for public values, coerced booleans and numbers, defaults, no process.env outside the env module, env in tests. Use when adding, reading or reviewing an environment variable or the env module. Background knowledge that agents preload or load on demand; not a command.",
       "intro": "Apply these rules whenever a task adds, reads or changes an environment variable. The first section is always in force; open a rule from the table when the task touches it. Setting the env module up is in `setup-app-infrastructure`.",
-      "include": ["typescript/t3-env/**"],
+      "include": ["typescript/react/nextjs/t3-env/**"],
       "where": { "languages": ["typescript"] },
       "inline": "high",
       "profile": "lean",
@@ -335,7 +335,7 @@
       "paths": ["**/env/**/*.ts", "**/env.ts", "**/.env.example", "**/next.config.ts"],
       "title": "Environment Variables",
       "intro": "How a Next.js app reads its environment through T3 Env: server and client schemas, public variables, defaults and tests.",
-      "include": ["typescript/t3-env/**"],
+      "include": ["typescript/react/nextjs/t3-env/**"],
       "where": { "languages": ["typescript"] },
       "profile": "compact"
     },

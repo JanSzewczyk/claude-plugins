@@ -2,7 +2,7 @@
 title: List every schema variable in a committed .env.example with a placeholder value
 summary: Adding a variable to data/env/*.ts adds it to .env.example too; real values live in the git-ignored .env.local.
 impact: medium
-applies: [typescript, nextjs, t3-env]
+applies: [typescript, react, nextjs, t3-env]
 sources: [https://nextjs.org/docs/app/guides/environment-variables, https://12factor.net/config]
 ---
 
