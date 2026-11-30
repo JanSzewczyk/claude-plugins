@@ -1,6 +1,6 @@
 # Cookie toasts
 
-Rules for when to set a toast cookie: `nextjs-rules` (toast and action notes). Needs the env module
+Rules for when to set a toast cookie: `nextjs-server-action-rules` (toast and action notes). Needs the env module
 (`toast.cookie.ts` reads `env.NODE_ENV`). Paths are relative to the source root.
 
 ## Install

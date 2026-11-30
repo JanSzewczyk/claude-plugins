@@ -8,7 +8,8 @@ argument-hint: "[env | logging | errors | actions | toast | all]"
 # Set up app infrastructure
 
 Installs the shared modules a Next.js app needs before features are written. This skill holds
-the steps and the copy-in files; how to use what it installs is in `nextjs-rules` (rules: nextjs-rules).
+the steps and the copy-in files; how to use what it installs is in `env-rules`, `loglayer-rules`, `nextjs-server-action-rules` and
+`nextjs-rules`.
 
 | Argument | Module | Already present when | Reference |
 | --- | --- | --- | --- |
@@ -50,6 +51,6 @@ Copy-in files are in `assets/`: `action-types.ts`, `service-error.ts`, `with-ret
 
 ## Do not
 
-- Restate or reinterpret the rules in project files; link to `nextjs-rules` when a comment needs one.
+- Restate or reinterpret the rules in project files; link to the rules skill when a comment needs one.
 - Add variables, loggers or error codes the project does not need yet.
-- Edit generated files of `nextjs-rules`.
+- Edit generated files of `nextjs-rules`, `nextjs-server-action-rules`, `loglayer-rules` or `env-rules`.

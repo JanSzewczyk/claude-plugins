@@ -2,7 +2,7 @@
   "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
   "name": "nextjs",
   "displayName": "Next.js",
-  "description": "Next.js full-stack development — a task flow and developer, tester and reviewer agents for the App Router, the nextjs-rules knowledge skill (routing, feature architecture, server actions, errors, logging, env), app infrastructure setup, route handler tests, feature scaffolding, performance optimization and Lighthouse audits.",
+  "description": "Next.js full-stack development — a task flow and developer, tester and reviewer agents for the App Router, knowledge skills by topic (nextjs-rules for routing, architecture and errors; server actions, LogLayer logging, T3 Env), app infrastructure setup, route handler tests, feature scaffolding, performance optimization and Lighthouse audits.",
   "version": "2.1.0",
   "author": {
     "name": "Szum Tech Team",

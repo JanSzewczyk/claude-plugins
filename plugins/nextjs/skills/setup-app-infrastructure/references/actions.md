@@ -1,6 +1,6 @@
 # Server action result types
 
-Rules for writing actions: `nextjs-rules` (server action notes). This module installs only the shared result
+Rules for writing actions: `nextjs-server-action-rules`. This module installs only the shared result
 contract and the form packages. Paths are relative to the source root.
 
 ## Install
@@ -28,7 +28,7 @@ Zod 4 uses `z.flattenError(parsed.error).fieldErrors`; on Zod 3 it is `parsed.er
 import type { ActionResponse } from "~/lib/action-types";
 
 export async function createBudget(input: BudgetInput): ActionResponse<Budget> {
-  // authenticate, authorize, validate, mutate, revalidate, return: see nextjs-rules
+  // authenticate, authorize, validate, mutate, revalidate, return: see nextjs-server-action-rules
 }
 ```
 

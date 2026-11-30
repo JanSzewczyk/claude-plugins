@@ -1,6 +1,6 @@
 # Logging (LogLayer + Pino)
 
-Rules: `nextjs-rules` (logging notes). Needs the env module (`LOG_LEVEL`, `NODE_ENV` from `~/data/env/server`).
+Rules: `loglayer-rules`. Needs the env module (`LOG_LEVEL`, `NODE_ENV` from `~/data/env/server`).
 Paths are relative to the source root.
 
 | Package | Role |

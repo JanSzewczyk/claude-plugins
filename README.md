@@ -119,7 +119,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**python**](./plugins/python/) | Python — developer, API-architect, tester and reviewer agents, API architecture guide, team conventions (Ruff, uv, typing, errors, logging, documentation, asyncio, security), pytest and FastAPI rules, and factory_boy test data rules | 4 | 8 | [README](./plugins/python/README.md) |
 | [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook interaction tests, accessibility audits | 2 | 6 | [README](./plugins/react/README.md) |
 | [**design**](./plugins/design/) | Design system & styling — Szum-Tech design system, Tailwind CSS v4, design porting | — | 4 | [README](./plugins/design/README.md) |
-| [**nextjs**](./plugins/nextjs/) | Next.js App Router — SDD task flow with developer, tester and reviewer agents, nextjs-rules, app setup, API tests, performance and Lighthouse audits | 4 | 8 | [README](./plugins/nextjs/README.md) |
+| [**nextjs**](./plugins/nextjs/) | Next.js App Router — SDD task flow with developer, tester and reviewer agents, Next.js rules by topic, app setup, API tests, performance and Lighthouse audits | 4 | 11 | [README](./plugins/nextjs/README.md) |
 | [**firebase**](./plugins/firebase/) | Firebase Firestore, database architecture, migrations | 1 | 2 | [README](./plugins/firebase/README.md) |
 | [**code-quality**](./plugins/code-quality/) | Repository maintenance — README generation, template-repository sync, dependency updates across ecosystems | — | 3 | [README](./plugins/code-quality/README.md) |
 | [**product-management**](./plugins/product-management/) | PRD/TDD orchestration, agent coordination | 1 | 1 | [README](./plugins/product-management/README.md) |
@@ -154,7 +154,7 @@ Earlier versions grouped plugins by domain. Agents and skills keep their names; 
 | `testing:storybook-tester`, `create-stories`, `storybook-rules`, `accessibility-audit` | `react:…` |
 | `testing:testing-strategist`, `api-test` | `nextjs:nextjs-tester`, `nextjs:api-test` |
 | `nextjs:nextjs-backend-engineer`, `nextjs:testing-strategist` | `nextjs:nextjs-developer`, `nextjs:nextjs-tester` |
-| `nextjs:server-actions`, `error-handling`, `structured-logging`, `t3-env-validation`, `toast-notifications` | the `nextjs:nextjs-rules` knowledge skill and `nextjs:setup-app-infrastructure` |
+| `nextjs:server-actions`, `error-handling`, `structured-logging`, `t3-env-validation`, `toast-notifications` | the `nextjs:nextjs-server-action-rules`, `nextjs:nextjs-rules`, `nextjs:loglayer-rules` and `nextjs:env-rules` knowledge skills and `nextjs:setup-app-infrastructure` |
 | `testing:builder-rules-py` | `python:builder-rules` |
 | `code-quality:code-reviewer`, `performance-analyzer`, `performance-optimization` | `nextjs:…` |
 | `code-quality:library-updater`, `dead-code` | `typescript:…` |
@@ -286,7 +286,7 @@ What are you doing?
 │
 ├── Server actions / API routes / database ops
 │   └── Agent: nextjs-developer (nextjs)
-│       Skills: nextjs-rules (preloaded), setup-app-infrastructure
+│       Skills: nextjs-rules, nextjs-server-action-rules (preloaded), loglayer-rules, env-rules (on demand), setup-app-infrastructure
 │
 ├── Scaffolding a new feature / domain / module
 │   └── Skill: generate-feature-package (nextjs)
@@ -419,7 +419,7 @@ claude-plugins/
     ├── nextjs/                    # Next.js full-stack development
     │   ├── .claude-plugin/plugin.json
     │   ├── agents/                # nextjs-developer, nextjs-tester, code-reviewer, performance-analyzer
-    │   └── skills/                # 8 skills (run-nextjs-task, setup-app-infrastructure, generated nextjs-rules, api-test, lighthouse-audit, …)
+    │   └── skills/                # 11 skills (run-nextjs-task, setup-app-infrastructure, generated nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules, api-test, …)
     ├── firebase/                  # Firebase & database architecture
     │   ├── .claude-plugin/plugin.json
     │   ├── agents/                # database-architect

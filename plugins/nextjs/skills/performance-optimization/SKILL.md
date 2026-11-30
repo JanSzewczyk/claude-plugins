@@ -160,4 +160,4 @@ Performance Issue?
 
 - `react-19-compiler` - React Compiler optimization guidance
 - `firebase-firestore` - Database query patterns
-- `nextjs-rules` - Logging and error-handling conventions
+- `nextjs-rules` and `loglayer-rules` - error-handling and logging conventions

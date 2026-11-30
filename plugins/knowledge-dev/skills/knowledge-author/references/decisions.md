@@ -41,6 +41,7 @@ Storybook skill; it has since become `create-stories`.
 - [D27 Guides: the long form, beside the one-decision notes](#d27-guides-the-long-form-beside-the-one-decision-notes)
 - [D28 Rules files for .claude/rules are a third rendering](#d28-rules-files-for-clauderules-are-a-third-rendering)
 - [D29 Folders by technology, then concern; a generated map](#d29-folders-by-technology-then-concern-a-generated-map)
+- [D30 Large knowledge skills split by topic; rare topics load on demand](#d30-large-knowledge-skills-split-by-topic-rare-topics-load-on-demand)
 - [Open questions](#open-questions)
 
 ## D1 Plain files, not RAG
@@ -628,6 +629,35 @@ inside an impact group follows the new ids. A Next.js note now also lists `react
 
 **Revisit when** a JavaScript-only note appears (add the language and a `javascript/` level), or a
 library spans stacks so often that its folder sits at the wrong level.
+
+## D30 Large knowledge skills split by topic; rare topics load on demand
+
+**Decision.** A knowledge skill that mixes topics an agent needs on different tasks is split by
+topic folder. `nextjs-rules` (73 notes, 30 KB) became `nextjs-rules` (routing, architecture, errors),
+`nextjs-server-action-rules`, `loglayer-rules` and `env-rules`. An agent preloads only the topics
+most of its tasks touch (`nextjs-developer` and `code-reviewer`: the core and server actions;
+`nextjs-tester`: the core) and loads the others with the Skill tool, which its `tools` must list.
+Its body names each on-demand skill and the trigger for loading it. Small topic skills inline every
+`high` rule; the core keeps `inline: critical`. Agents whose job does not match a skill stop
+preloading it: `database-architect` no longer preloads `nextjs-rules`, and `frontend-expert`
+preloads `typescript-rules`, `react-rules` and `tailwind-css-4` instead of nine skills.
+
+**Why.** The preload is all or nothing per skill and is paid on every run (D15), and the 2026-11-30
+runs showed agents work from the inlined rules and the index lines, not from `references/`. So the
+lever is which skills are preloaded, not how references are laid out. Startup preload of generated
+skills, from `MAP.md`: `nextjs-tester` 70.5 → 56.3 KB, `database-architect` 44.8 → 22.2 KB,
+`nextjs-developer` and `code-reviewer` 91.8 → 87.5 KB with all `high` server action rules now inline;
+`frontend-expert` drops about 60 KB of procedure skills it used on a minority of tasks.
+
+**Rejected.** Preloading every topic skill: the size would not drop. Leaving everything to the Skill
+tool: Vercel's eval found a skill the agent must decide to invoke used in about half the cases (D15),
+so the topics most tasks touch stay preloaded.
+
+**Evidence.** Paired `claude plugin eval` runs of `plugins/nextjs/evals/agent-*` on the commit
+before the split and after it; the result is in the pull request that made the change.
+
+**Revisit when** the evals show an on-demand skill skipped on tasks that need it (preload it again),
+or another knowledge skill passes about 20 KB.
 
 ## Open questions
 
