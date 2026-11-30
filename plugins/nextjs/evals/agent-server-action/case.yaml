@@ -1,0 +1,50 @@
+schema_version: "1.1"
+name: agent-server-action
+description: The developer agent writes a server action; graded on the server action rules (T39 split, D30).
+tags: [agent, knowledge]
+plugins: ["../.."]
+runs: 3
+execution:
+  max_turns: 20
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Skill]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: use-server-file
+    type: regex
+    target: { source: file, path: src/features/budgets/server/actions/create-budget.ts }
+    pattern: '^\s*["'']use server["'']'
+  - name: checks-session
+    type: regex
+    target: { source: file, path: src/features/budgets/server/actions/create-budget.ts }
+    pattern: 'getSession\(\)'
+  - name: checks-permission
+    type: regex
+    target: { source: file, path: src/features/budgets/server/actions/create-budget.ts }
+    pattern: 'canCreateBudget\('
+  - name: validates-with-safeparse
+    type: regex
+    target: { source: file, path: src/features/budgets/server/actions/create-budget.ts }
+    pattern: '\.safeParse\('
+  - name: coerces-the-limit
+    type: regex
+    target: { source: file, path: src/features/budgets/server/actions/create-budget.ts }
+    pattern: 'coerce\s*\.\s*number\('
+  - name: typed-as-action-response
+    type: regex
+    target: { source: file, path: src/features/budgets/server/actions/create-budget.ts }
+    pattern: 'ActionResponse<'
+  - name: revalidates
+    type: regex
+    target: { source: file, path: src/features/budgets/server/actions/create-budget.ts }
+    pattern: 'revalidate(Path|Tag)\('
+  - name: calls-the-service
+    type: regex
+    target: { source: file, path: src/features/budgets/server/actions/create-budget.ts }
+    pattern: 'createBudgetForUser\('
+  - name: info-action-rules-loaded
+    type: regex
+    target: trace
+    pattern: 'nextjs-server-action-rules'
+    weight: 0

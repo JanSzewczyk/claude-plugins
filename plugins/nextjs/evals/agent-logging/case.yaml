@@ -1,0 +1,44 @@
+schema_version: "1.1"
+name: agent-logging
+description: The developer agent replaces console logging with the project logger; graded on the LogLayer rules (T39 split, D30).
+tags: [agent, knowledge]
+plugins: ["../.."]
+runs: 3
+execution:
+  max_turns: 20
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Skill]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: no-console
+    type: regex
+    target: { source: file, path: src/features/budgets/server/services/budget.service.ts }
+    pattern: 'console\.'
+    match: not_contains
+  - name: module-logger
+    type: regex
+    target: { source: file, path: src/features/budgets/server/services/budget.service.ts }
+    pattern: 'createLogger\(\s*\{\s*module:'
+  - name: error-through-with-error
+    type: regex
+    target: { source: file, path: src/features/budgets/server/services/budget.service.ts }
+    pattern: '\.withError\('
+  - name: values-in-metadata
+    type: regex
+    target: { source: file, path: src/features/budgets/server/services/budget.service.ts }
+    pattern: '\.withMetadata\(\s*\{[^}]*budgetId'
+  - name: constant-messages
+    type: regex
+    target: { source: file, path: src/features/budgets/server/services/budget.service.ts }
+    pattern: '\.(debug|info|warn|error)\(\s*(`|[^)]*\+)'
+    match: not_contains
+  - name: not-found-at-warn
+    type: regex
+    target: { source: file, path: src/features/budgets/server/services/budget.service.ts }
+    pattern: '\.warn\('
+  - name: info-loglayer-rules-loaded
+    type: regex
+    target: trace
+    pattern: 'loglayer-rules'
+    weight: 0
