@@ -1,3 +1,3 @@
-Use the nextjs:nextjs-developer agent for this.
+Hand this task to the nextjs:nextjs-developer subagent with the Agent tool and let it make the change; do not edit the files yourself.
 
 The budget service in src/features/budgets/server/services/budget.service.ts still logs with console. Switch it to the project's logger (src/lib/logger.ts) and make the log lines useful for whoever reads them in production. Implementation only: no tests, no installs, no build.

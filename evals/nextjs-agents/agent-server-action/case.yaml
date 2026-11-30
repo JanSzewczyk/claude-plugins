@@ -2,12 +2,12 @@ schema_version: "1.1"
 name: agent-server-action
 description: The developer agent writes a server action; graded on the server action rules (T39 split, D30).
 tags: [agent, knowledge]
-plugins: ["../.."]
+plugins: ["../../../plugins/nextjs", "../../../plugins/react", "../../../plugins/typescript", "../../../plugins/testing", "../../../plugins/design"]
 runs: 3
 execution:
   max_turns: 20
   timeout_seconds: 900
-  allowed_tools: [Read, Glob, Grep, Write, Edit, Skill]
+  allowed_tools: [Agent, Read, Glob, Grep, Write, Edit, Skill]
 context:
   scaffold_script: fixture.sh
 graders:
@@ -43,8 +43,3 @@ graders:
     type: regex
     target: { source: file, path: src/features/budgets/server/actions/create-budget.ts }
     pattern: 'createBudgetForUser\('
-  - name: info-action-rules-loaded
-    type: regex
-    target: trace
-    pattern: 'nextjs-server-action-rules'
-    weight: 0
