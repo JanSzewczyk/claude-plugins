@@ -106,7 +106,7 @@ export async function getBudgetById(
  */
 export async function getBudgetsByUserId(
   userId: string,
-): Promise<Result<Budget[]>> {
+): Promise<Result<Array<Budget>>> {
   if (!userId?.trim()) {
     const error = ServiceError.validation("Invalid userId provided", RESOURCE);
     logger.warn({ errorCode: error.code }, "Validation failed");
@@ -146,9 +146,7 @@ export async function getBudgetsByUserId(
 export async function getBudgetsPaginated(
   userId: string,
   options: { limit?: number; startAfter?: string } = {},
-): Promise<
-  [null, { budgets: Budget[]; hasMore: boolean }] | [ServiceError, null]
-> {
+): Promise<Result<{ budgets: Array<Budget>; hasMore: boolean }>> {
   const { limit = 10, startAfter } = options;
 
   if (!userId?.trim()) {
@@ -470,7 +468,7 @@ export async function deleteUserBudgets(
  */
 export async function createBudgetsBatch(
   budgets: Array<Omit<CreateBudgetDto, "createdAt" | "updatedAt">>,
-): Promise<Result<Budget[]>> {
+): Promise<Result<Array<Budget>>> {
   if (budgets.length === 0) {
     return [null, []];
   }
@@ -484,7 +482,7 @@ export async function createBudgetsBatch(
 
   try {
     const batch = db.batch();
-    const results: Budget[] = [];
+    const results: Array<Budget> = [];
 
     for (const data of budgets) {
       const docRef = db.collection(COLLECTION).doc();
@@ -526,7 +524,7 @@ export async function createBudgetsBatch(
 export async function getActiveBudgetsByUser(
   userId: string,
   options: { limit?: number } = {},
-): Promise<Result<Budget[]>> {
+): Promise<Result<Array<Budget>>> {
   const { limit = 20 } = options;
 
   try {
@@ -566,7 +564,7 @@ const EXPENSE_SUBCOLLECTION = "expenses";
  */
 export async function getExpensesByBudget(
   budgetId: string,
-): Promise<Result<Expense[]>> {
+): Promise<Result<Array<Expense>>> {
   if (!budgetId?.trim()) {
     return [ServiceError.validation("Invalid budgetId"), null];
   }

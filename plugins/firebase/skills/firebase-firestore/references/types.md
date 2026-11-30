@@ -284,8 +284,8 @@ export type CategoryItem = {
 export type CategoryBase = {
   userId: string;
   name: string;
-  items: CategoryItem[]; // Array of objects
-  tags: string[]; // Array of primitives
+  items: Array<CategoryItem>; // Array of objects
+  tags: Array<string>; // Array of primitives
 };
 
 // Arrays are preserved as-is in all type variants
@@ -355,7 +355,7 @@ export function timestampToDate(
  * Creates a transform function for a given type
  */
 export function createTransform<T>(
-  dateFields: string[] = [],
+  dateFields: Array<string> = [],
 ): (docId: string, data: FirebaseFirestore.DocumentData) => T {
   return (docId: string, data: FirebaseFirestore.DocumentData): T => {
     const result: Record<string, unknown> = {

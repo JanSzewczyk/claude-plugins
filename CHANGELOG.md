@@ -40,6 +40,7 @@ newest three versions of each plugin.
 ### Changed
 
 - `firebase-firestore` no longer ships its own `ServiceError`; it maps Firestore error codes onto the project's `ServiceError` template, and its queries return `Result<T>`.
+- `firebase-firestore` and `db-migration` examples write array types as `Array<T>`, matching `typescript-rules`.
 
 ## [1.7.0 git-workflow] — 2026-11-30
 
