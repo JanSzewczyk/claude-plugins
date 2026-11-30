@@ -27,5 +27,5 @@ const budget = await db.budget.create({ data: { ...parsed.data, ownerId: session
 
 ```ts
 const [error, budget] = await createBudgetForUser(session.userId, parsed.data); // limit checked inside
-if (error) return { success: false, error: error.code === "validation" ? error.message : "Could not create the budget" };
+if (error) return { success: false, error: error.code === ServiceErrorCode.VALIDATION ? error.message : "Could not create the budget" };
 ```

@@ -14,7 +14,7 @@ Firebase Firestore database patterns, data migrations, and database architecture
 
 | Skill                  | Invoke with           | Description                                                                                     |
 | ---------------------- | --------------------- | ----------------------------------------------------------------------------------------------- |
-| **firebase-firestore** | `/firebase-firestore` | Firestore query patterns, type lifecycle, tuple error handling `[Error, Data]`, config, seeding |
+| **firebase-firestore** | `/firebase-firestore` | Firestore query patterns, type lifecycle, Firestore error codes mapped onto ServiceError, config, seeding |
 | **db-migration**       | `/db-migration`       | Migration scripts — lazy, batch, dual-write strategies, rollback plans                          |
 
 ## Installation

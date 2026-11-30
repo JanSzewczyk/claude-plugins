@@ -1,9 +1,7 @@
 import { createLogger } from "~/lib/logger";
-import type { ServiceError } from "~/lib/service-error";
+import type { Result, ServiceError } from "~/lib/service-error";
 
 const log = createLogger({ module: "retry" });
-
-type Result<T> = [ServiceError, null] | [null, T];
 
 type RetryOptions = {
   /** Total attempts, first call included. */
@@ -19,17 +17,17 @@ const DEFAULTS: RetryOptions = { maxAttempts: 3, baseDelayMs: 500, maxDelayMs: 1
  * Re-runs a tuple-returning call while it fails with an error flagged isRetryable.
  * Wrap only reads and writes that carry an idempotency key generated outside `fn`.
  */
-export async function withRetry<T>(
-  fn: () => Promise<Result<T>>,
+export async function withRetry<T, E extends ServiceError<string> = ServiceError>(
+  fn: () => Promise<Result<T, E>>,
   context: { operation: string } & Record<string, unknown>,
   options: Partial<RetryOptions> = {}
-): Promise<Result<T>> {
+): Promise<Result<T, E>> {
   const { maxAttempts, baseDelayMs, maxDelayMs, jitter } = { ...DEFAULTS, ...options };
 
   for (let attempt = 1; ; attempt++) {
-    const [error, data] = await fn();
-    if (!error) return [null, data];
-    if (!error.isRetryable || attempt >= maxAttempts) return [error, null];
+    const result = await fn();
+    const [error] = result;
+    if (!error || !error.isRetryable || attempt >= maxAttempts) return result;
 
     const backoff = Math.min(baseDelayMs * 2 ** (attempt - 1), maxDelayMs);
     const wait = error.retryAfterMs !== undefined ? Math.min(error.retryAfterMs, maxDelayMs) : backoff;

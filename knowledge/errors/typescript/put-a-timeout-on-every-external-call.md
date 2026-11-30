@@ -8,22 +8,22 @@ sources: [https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_s
 
 ## Rule
 
-Give every `fetch` and every SDK call that accepts a `signal` an `AbortSignal.timeout(ms)` sized to what the caller can wait. Map the resulting `TimeoutError` or `AbortError` to the `timeout` ServiceError code.
+Give every `fetch` and every SDK call that accepts a `signal` an `AbortSignal.timeout(ms)` sized to what the caller can wait. Map the resulting `TimeoutError` to the retryable `timeout` ServiceError code; an `AbortError` comes from another signal the caller aborted, so it is a cancellation and is never retried.
 
 ## Why
 
-`fetch` has no default deadline, so one upstream that stops answering holds the request, its server action and the user's pending form until the platform kills the function.
+`fetch` has no default deadline, so one upstream that stops answering holds the request, its caller and the user who waits on it until the platform kills the function.
 
 ## Incorrect
 
 ```ts
-const response = await fetch(`${env.RATES_API_URL}/rates`);
+const response = await fetch(`${API_URL}/rates`);
 ```
 
 ## Correct
 
 ```ts
-const response = await fetch(`${env.RATES_API_URL}/rates`, { signal: AbortSignal.timeout(5_000) });
+const response = await fetch(`${API_URL}/rates`, { signal: AbortSignal.timeout(5_000) });
 ```
 
 ## Exceptions

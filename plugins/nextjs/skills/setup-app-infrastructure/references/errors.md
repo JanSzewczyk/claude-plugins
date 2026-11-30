@@ -1,13 +1,13 @@
 # Errors: ServiceError, retry helper, error boundary
 
-Rules: `nextjs-rules` (error, retry and logging notes). Needs the logging module (`with-retry.ts` logs
+Rules: `typescript-rules` (error tuples, the ServiceError template, retries) and `nextjs-rules` (interrupts, error boundary, logging). Needs the logging module (`with-retry.ts` logs
 through `createLogger`). Paths are relative to the source root.
 
 ## Files
 
 | Copy | To | Holds |
 | --- | --- | --- |
-| `assets/service-error.ts` | `lib/service-error.ts` | `ServiceError` class, factories, `categorizeServiceError` skeleton |
+| `assets/service-error.ts` | `lib/service-error.ts` | `ServiceError` template, factories, `Result<T, E>`, `categorizeServiceError` skeleton |
 | `assets/with-retry.ts` | `lib/with-retry.ts` | `withRetry` for tuple-returning calls: 3 attempts, 500 ms base, 10 s cap, jitter |
 
 Both import with `~/` (`~/lib/logger`, `~/lib/service-error`); change those lines if the files go elsewhere.
@@ -16,7 +16,7 @@ Both import with `~/` (`~/lib/logger`, `~/lib/service-error`); change those line
 
 | Member | Meaning |
 | --- | --- |
-| `code` | One of: `validation`, `not-found`, `already-exists`, `permission-denied`, `data-corruption`, `unavailable`, `timeout`, `rate-limited`, `external-api`, `internal` |
+| `code` | A `ServiceErrorCode` value (`as const` object): `validation`, `not-found`, `already-exists`, `permission-denied`, `data-corruption`, `unavailable`, `timeout`, `rate-limited`, `external-api`, `internal` |
 | `message` | Text written for the user; build it only in the factories and constructor |
 | `isRetryable` | `true` for `unavailable`, `timeout`, `rate-limited`, `external-api` |
 | `isNotFound`, `isAlreadyExists`, `isPermissionDenied` | Derived from `code` |
@@ -24,32 +24,54 @@ Both import with `~/` (`~/lib/logger`, `~/lib/service-error`); change those line
 
 Factories: `validation(message)`, `notFound(resource)`, `alreadyExists(resource)`, `permissionDenied(resource?)`,
 `dataCorruption(resource)`, `internal(resource, cause?)`. Anything else:
-`new ServiceError("external-api", "Payment service unavailable", true, { cause })`.
+`new ServiceError(ServiceErrorCode.EXTERNAL_API, "Payment service unavailable", true, { cause })`.
+
+`Result<T, E extends ServiceError<string> = ServiceError>` is `[E, null] | [null, T]`: the return type of every
+function that can fail.
+
+## Extend the template
+
+Copy the base as it is. A layer that needs a failure the shared codes cannot name gets a subclass in its own file,
+with its extra codes as an `as const` object passed as the type parameter and its own factories; it keeps every base member.
+
+```ts
+export const PaymentErrorCode = { CARD_DECLINED: "card-declined" } as const;
+export type PaymentErrorCode = (typeof PaymentErrorCode)[keyof typeof PaymentErrorCode];
+
+export class PaymentError extends ServiceError<PaymentErrorCode> {
+  static cardDeclined() {
+    return new PaymentError(PaymentErrorCode.CARD_DECLINED, "Your card was declined");
+  }
+}
+// charge(): Promise<Result<Charge, PaymentError | ServiceError>>
+```
+
+Move a code into the base `ServiceErrorCode` only when callers in several layers branch on it.
 
 ## Fill `categorizeServiceError`
 
 The skeleton maps in this order: abort/timeout, a string `code` on the error, an HTTP `status`, then
-`internal`. Replace the `code` and `status` checks with the ones of the source being wrapped (database
-driver, REST client). Keep the closed set of codes; never add a code.
+`internal`. Fill the `code` branch with the codes of the source being wrapped (database driver, SDK); the
+`status` branch already covers fetch responses and REST client errors.
 
-## Service function shape
+## Function shape
 
 ```ts
 import "server-only";
 
-import { categorizeServiceError, ServiceError } from "~/lib/service-error";
+import { categorizeServiceError, type Result } from "~/lib/service-error";
 
-export async function getBudget(id: string): Promise<[ServiceError, null] | [null, Budget]> {
+export async function loadThing(input: ThingInput): Promise<Result<Thing>> {
   try {
-    const budget = await db.budget.findUnique({ where: { id } });
-    return budget ? [null, budget] : [ServiceError.notFound("Budget"), null];
+    return [null, await callThatCanFail(input)];
   } catch (error) {
-    return [categorizeServiceError(error, "Budget"), null];
+    return [categorizeServiceError(error, "Thing"), null];
   }
 }
 ```
 
-External `fetch` calls carry a deadline: `fetch(url, { signal: AbortSignal.timeout(5_000) })`.
+HTTP APIs go through one `request` helper per API (timeout, `response.ok`, parse), as the API client rule in
+`typescript-rules` shows.
 
 ## Retry
 
@@ -93,4 +115,4 @@ version types. Style it with the project's design system. An error in the root l
 ## Verify
 
 Type-check. Search for `catch` blocks in service and db files that return `[error as Error, null]` or throw,
-and for retry loops written by hand; report them.
+for tuple types written out instead of `Result<T>`, and for retry loops written by hand; report them.

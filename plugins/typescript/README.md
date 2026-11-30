@@ -19,7 +19,7 @@ TypeScript and JavaScript tooling — the `typescript-rules` knowledge skill, Vi
 | **builder-factory**  | `/builder-factory` | Test data builders with `mimicry-js` and Faker for any TypeScript interface or type — traits, overrides, field mappings |
 | **coverage-gaps**    | `/coverage-gaps`  | Finds and ranks the coverage gaps that matter — weights uncovered branches, critical paths, and git churn over line percentages                                 |
 | **dead-code**        | `/dead-code`      | Find unused files, exports, types, and dependencies via Knip's reachability graph; rank by confidence, propose safe removal                                     |
-| **typescript-rules** | — (preloaded)     | Generated background knowledge: TypeScript style and typing rules (`function` declarations, `Array<T>`, const objects, `unknown` instead of `any`, `~/` alias, JSDoc), preloaded by the Next.js agents |
+| **typescript-rules** | — (preloaded)     | Generated background knowledge: TypeScript style and typing rules (`function` declarations, `Array<T>`, const objects, `unknown` instead of `any`, `~/` alias, JSDoc) and error handling (`[error, data]` Result tuples, the ServiceError template, API client functions, retries, timeouts), preloaded by the Next.js agents |
 | **builder-rules-ts** | — (preloaded)     | Generated background knowledge: test data builder rules for TypeScript and `mimicry-js`, preloaded by the testing agents                                        |
 
 `typescript-rules`, `builder-rules-ts`, the `references/rules.md` files and the `BEGIN:knowledge` blocks in
