@@ -34,10 +34,12 @@
 //   lint [--links] [--strict]  warnings validate cannot give: orphans, near-duplicates, budgets; --links probes sources
 //   similar <text>       the notes closest to a sentence, to read before writing a new one
 //   neighbors [ids|--changed] [--json]  per note, what a reviewer must read next to it: similar, same folder, linked
+//   move <from> <to>     move a note or a folder and rewrite every id and glob that points at it
+//   map                  print the folder tree, the targets with their sizes and the agents that preload them
 
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -63,6 +65,7 @@ const END = "<!-- END:knowledge -->";
 const RULES_FILE = "references/rules.md";
 const RULES_DIR = "references/rules";
 const GUIDES_DIR = "references/guides";
+const MAP_FILE = "MAP.md"; // knowledge/MAP.md, written when targets.json sets "map": true
 
 const toPosix = (p) => p.split(sep).join("/");
 const libraryName = (value) => value.split("@")[0];
@@ -155,16 +158,19 @@ export function loadConfig(root) {
 }
 
 export function loadTargets(root) {
+  return loadTargetsFile(root).targets ?? [];
+}
+
+function loadTargetsFile(root) {
   const file = join(root, "knowledge", "targets.json");
-  if (!existsSync(file)) return [];
-  return JSON.parse(readFileSync(file, "utf8")).targets ?? [];
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
 }
 
 export function loadNotes(root, config = loadConfig(root)) {
   const dir = join(root, "knowledge");
   return readdirSync(dir, { recursive: true })
     .map(toPosix)
-    .filter((rel) => rel.endsWith(".md") && !basename(rel).startsWith("_") && basename(rel) !== "README.md")
+    .filter((rel) => rel.endsWith(".md") && !basename(rel).startsWith("_") && basename(rel) !== "README.md" && rel !== MAP_FILE)
     .sort()
     .map((rel) => {
       const text = readFileSync(join(dir, rel), "utf8").replace(/\r\n/g, "\n");
@@ -221,6 +227,10 @@ export function validateNotes(notes, config) {
 
     const badSegment = note.id.split("/").find((s) => !KEBAB.test(s));
     if (badSegment) at(`path segment "${badSegment}" is not lowercase kebab-case`);
+    // The folder says which technology a note is about (D29), so it must not contradict `applies`.
+    const named = Array.isArray(d.applies) ? d.applies.map(libraryName) : [];
+    const unstated = note.id.split("/").slice(0, -1).filter((s) => config.facetOf.has(s) && !named.includes(s));
+    if (unstated.length) at(`the path names ${unstated.map((s) => `"${s}"`).join(", ")}, which \`applies\` does not`, "add it to applies, or move the note to the folder of the technology it is about");
     if (d.impact && !IMPACTS.includes(d.impact)) at(`impact "${d.impact}" is not one of ${IMPACTS.join(", ")}`);
     if (typeof d.title === "string" && d.title.length > (budgets.title ?? 90)) at(`title is ${d.title.length} characters, the budget is ${budgets.title ?? 90}`);
     if (typeof d.summary === "string" && d.summary.length > (budgets.summary ?? 120)) at(`summary is ${d.summary.length} characters, the budget is ${budgets.summary ?? 120}`, "the summary is the only text an index row shows");
@@ -544,7 +554,144 @@ export function plan(root) {
       outputs.set(join(dir, "SKILL.md"), renderKnowledgeSkill(target, inlined, linked, layout, config));
     }
   }
+  const mapFile = join(root, "knowledge", MAP_FILE);
+  owned.push(mapFile);
+  if (loadTargetsFile(root).map === true) outputs.set(mapFile, renderMap(root, notes, loadTargets(root), outputs));
   return { issues, outputs, owned };
+}
+
+// ------------------------------------------------------------------ map
+
+// knowledge/MAP.md: the folder tree, what each target receives and how big it is, and which agents
+// preload it, so a reader sees where a note ends up and what an agent pays for it at startup (D29).
+// Built from the same in-memory outputs as everything else, so `check` keeps it current.
+const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
+const tokens = (bytes) => `~${(bytes / 4 / 1000).toFixed(1)}k tokens`; // bytes / 4, an estimate
+const nodeId = (prefix, name) => `${prefix}_${name.replace(/[^A-Za-z0-9]/g, "_")}`;
+const folderOf = (id) => id.split("/").slice(0, -1).filter((s) => s !== "guides").join("/") || ".";
+
+// Agents and the skills their frontmatter preloads: `skills: a, b`, `skills: [a, b]` or a YAML list.
+export function loadAgents(root) {
+  const plugins = join(root, "plugins");
+  if (!existsSync(plugins)) return [];
+  const agents = [];
+  for (const plugin of readdirSync(plugins).sort()) {
+    const dir = join(plugins, plugin, "agents");
+    if (!existsSync(dir)) continue;
+    for (const file of readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
+      const front = readFileSync(join(dir, file), "utf8").replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+      const lines = front.split("\n");
+      const at = lines.findIndex((l) => /^skills:/.test(l));
+      if (at < 0) continue;
+      const inline = lines[at].slice("skills:".length).trim().replace(/^\[|\]$/g, "");
+      const listed = inline ? inline.split(",") : [];
+      for (let i = at + 1; !inline && i < lines.length && /^\s+-\s/.test(lines[i]); i += 1) listed.push(lines[i].replace(/^\s+-\s/, ""));
+      agents.push({ name: `${plugin}:${basename(file, ".md")}`, skills: listed.map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean) });
+    }
+  }
+  return agents;
+}
+
+function folderTree(notes) {
+  const root = { count: 0, children: new Map() };
+  for (const n of notes) {
+    root.count += 1;
+    let node = root;
+    for (const segment of n.id.split("/").slice(0, -1)) {
+      if (!node.children.has(segment)) node.children.set(segment, { count: 0, children: new Map() });
+      node = node.children.get(segment);
+      node.count += 1;
+    }
+  }
+  const lines = [`knowledge/  ${root.count}`];
+  const walk = (node, prefix) => {
+    const entries = [...node.children].sort(([a], [b]) => a.localeCompare(b));
+    entries.forEach(([name, child], i) => {
+      const last = i === entries.length - 1;
+      lines.push(`${prefix}${last ? "└── " : "├── "}${name}/  ${child.count}`);
+      walk(child, `${prefix}${last ? "    " : "│   "}`);
+    });
+  };
+  walk(root, "");
+  return lines.join("\n");
+}
+
+export function renderMap(root, notes, targets, outputs) {
+  const agents = loadAgents(root);
+  const sizeOf = (file) => (outputs.has(file) ? Buffer.byteLength(outputs.get(file)) : 0);
+  const rows = targets.map((target) => {
+    const name = target.kind === "rules-file" ? basename(target.file) : basename(target.skill);
+    const selected = selectNotes(notes, target);
+    const loaded = target.kind === "rules-file" ? sizeOf(join(root, target.file)) : sizeOf(join(root, target.skill, "SKILL.md"));
+    const dir = target.skill ? join(root, target.skill) : null;
+    const references = dir ? [...outputs.keys()].filter((f) => f.startsWith(`${join(dir, "references")}${sep}`)).reduce((sum, f) => sum + sizeOf(f), 0) : 0;
+    const preloadedBy = target.skill ? agents.filter((a) => a.skills.includes(name)).map((a) => a.name) : [];
+    return { target, name, selected, loaded, references, preloadedBy };
+  });
+  const bySkill = new Map(rows.filter((r) => r.target.skill).map((r) => [r.name, r]));
+
+  const table = [
+    "| Target | Kind | Notes | Loaded | References | Preloaded by |",
+    "| --- | --- | --- | --- | --- | --- |",
+    ...rows.map((r) => `| \`${r.name}\` | ${r.target.kind} | ${r.selected.length} | ${kb(r.loaded)}, ${tokens(r.loaded)} | ${r.references ? kb(r.references) : "—"} | ${r.preloadedBy.join(", ") || "—"} |`),
+  ];
+  const agentRows = agents
+    .map((a) => ({ ...a, knowledge: a.skills.filter((s) => bySkill.has(s)) }))
+    .filter((a) => a.knowledge.length)
+    .map((a) => {
+      const bytes = a.knowledge.reduce((sum, s) => sum + bySkill.get(s).loaded, 0);
+      return `| \`${a.name}\` | ${a.knowledge.join(", ")} | ${kb(bytes)}, ${tokens(bytes)} |`;
+    });
+
+  const graph = ["```mermaid", "flowchart LR"];
+  const folders = [...new Set(notes.map((n) => folderOf(n.id)))].sort();
+  for (const f of folders) graph.push(`  ${nodeId("f", f)}["${f} · ${notes.filter((n) => folderOf(n.id) === f).length}"]`);
+  for (const r of rows) graph.push(`  ${nodeId("t", r.name)}[["${r.name} · ${kb(r.loaded)}"]]`);
+  for (const a of agents.filter((a) => a.skills.some((s) => bySkill.has(s)))) graph.push(`  ${nodeId("a", a.name)}(["${a.name}"])`);
+  for (const r of rows) {
+    for (const f of [...new Set(r.selected.map((n) => folderOf(n.id)))].sort()) graph.push(`  ${nodeId("f", f)} --> ${nodeId("t", r.name)}`);
+  }
+  for (const r of rows) for (const a of r.preloadedBy) graph.push(`  ${nodeId("t", r.name)} --> ${nodeId("a", a)}`);
+  graph.push("```");
+
+  const digest = sha(`${JSON.stringify(targets)}\n${JSON.stringify(agents)}\n${notes.map((n) => `${n.id} ${n.hash}`).sort().join("\n")}`);
+  return `${[
+    `<!-- generated by knowledge.mjs from ${notes.length} note(s) (sha256 ${digest}); edit the notes, targets.json or an agent's skills, then run build -->`,
+    "",
+    "# Knowledge map",
+    "",
+    "Where every note lives, which skill or rules file receives it, and which agents preload that skill. Loaded is what reaches the model: the SKILL.md of a skill (preloaded whole by an agent, or read when the skill is invoked) or the whole rules file. References are read only when the model opens them. Tokens are estimated as bytes / 4.",
+    "",
+    "## Folders",
+    "",
+    "```text",
+    folderTree(notes),
+    "```",
+    "",
+    "## Targets",
+    "",
+    ...table,
+    "",
+    "## Agent preload",
+    "",
+    "Skills this build generates or fills; an agent's other preloaded skills come on top.",
+    "",
+    ...(agentRows.length ? ["| Agent | Preloaded | Loaded at startup |", "| --- | --- | --- |", ...agentRows] : ["No agent preloads a skill this build writes."]),
+    "",
+    "## Graph",
+    "",
+    "Folder → target → agent.",
+    "",
+    ...graph,
+  ].join("\n")}\n`;
+}
+
+export function mapOf(root) {
+  const config = loadConfig(root);
+  const notes = loadNotes(root, config);
+  const { issues, outputs } = plan(root);
+  if (issues.length) return { issues, text: "" };
+  return { issues, text: renderMap(root, notes, loadTargets(root), outputs) };
 }
 
 function filesIn(dir) {
@@ -668,7 +815,7 @@ export function changedNoteIds(root) {
   return [...(tracked.stdout ?? "").split("\n"), ...(fresh.stdout ?? "").split("\n")]
     .filter((f) => f.endsWith(".md"))
     .map((f) => f.replace(/^knowledge\//, "").replace(/\.md$/, ""))
-    .filter((id) => !id.startsWith("_") && id !== "README" && !id.endsWith("/README"))
+    .filter((id) => !id.startsWith("_") && id !== "README" && id !== "MAP" && !id.endsWith("/README"))
     .sort();
 }
 
@@ -767,6 +914,118 @@ async function probe(url, fetchImpl) {
   } catch (error) {
     return `cannot be reached (${error.cause?.code ?? error.name})`;
   }
+}
+
+// ------------------------------------------------------------------ move
+
+// Moves a note, or every note under a folder, and rewrites what points at it: `implements`,
+// `decides`, backticked ids in note bodies, and the include/exclude globs in targets.json. It writes
+// nothing unless every target still selects the same notes afterwards, so a reorganisation (D29)
+// cannot silently drop a rule from a skill or add one to it.
+const under = (id, prefix) => id === prefix || id.startsWith(`${prefix}/`);
+
+// What one glob becomes. A glob inside the moved folder moves with it; a broader glob that matched
+// moved notes keeps its other notes and gains the new location.
+function moveGlob(glob, from, to, movedIds) {
+  if (under(glob, from)) return [to + glob.slice(from.length)];
+  const regex = globToRegExp(glob);
+  if (!movedIds.some((id) => regex.test(id))) return [glob];
+  return [glob, movedIds.length === 1 && movedIds[0] === from ? to : `${to}/**`];
+}
+
+const moveGlobs = (globs, from, to, movedIds) => [...new Set(globs.flatMap((g) => moveGlob(g, from, to, movedIds)))];
+
+// Rewrites the include/exclude arrays in place in the JSON text, keeping each one's layout.
+function rewriteTargetsText(text, from, to, movedIds) {
+  return text.replace(/("(?:include|exclude)":\s*)(\[[^\]]*\])/g, (whole, key, array) => {
+    const globs = JSON.parse(array);
+    const next = moveGlobs(globs, from, to, movedIds);
+    if (next.join("\n") === globs.join("\n")) return whole;
+    const multiline = array.match(/\n(\s*)"/);
+    if (!multiline) return `${key}[${next.map((g) => JSON.stringify(g)).join(", ")}]`;
+    const indent = multiline[1];
+    const closing = array.match(/\n(\s*)\]$/)?.[1] ?? "";
+    return `${key}[\n${next.map((g) => `${indent}${JSON.stringify(g)}`).join(",\n")}\n${closing}]`;
+  });
+}
+
+function rewriteIds(text, renamed) {
+  const front = text.match(/^---\n[\s\S]*?\n---\n?/)?.[0] ?? "";
+  const rewrittenFront = front.replace(/^(implements|decides):(.*)$/gm, (line, key, value) => `${key}:${value.replace(/[a-z0-9][a-z0-9/-]*/g, (id) => renamed.get(id) ?? id)}`);
+  const body = text.slice(front.length).replace(/`([a-z0-9][a-z0-9/-]*)`/g, (whole, id) => (renamed.has(id) ? `\`${renamed.get(id)}\`` : whole));
+  return rewrittenFront + body;
+}
+
+export function move(root, from, to) {
+  const strip = (p) => String(p ?? "").replace(/^knowledge\//, "").replace(/\.md$/, "").replace(/\/+$/, "");
+  [from, to] = [strip(from), strip(to)];
+  if (!from || !to) throw new KnowledgeError("move needs a source and a destination, e.g. move logging/typescript/loglayer typescript/loglayer");
+  const bad = to.split("/").find((s) => !KEBAB.test(s));
+  if (bad) throw new KnowledgeError(`path segment "${bad}" is not lowercase kebab-case`);
+  if (under(to, from)) throw new KnowledgeError(`cannot move ${from} into itself (${to})`);
+
+  const config = loadConfig(root);
+  const notes = loadNotes(root, config);
+  const moving = notes.filter((n) => under(n.id, from));
+  if (!moving.length) throw new KnowledgeError(`no note is ${from} or under it`, { hint: "give a note id or a folder under knowledge/, without .md" });
+  const renamed = new Map(moving.map((n) => [n.id, to + n.id.slice(from.length)]));
+  const movedIds = [...renamed.keys()];
+
+  const existing = new Set(notes.map((n) => n.id));
+  for (const [oldId, newId] of renamed) {
+    if (existing.has(newId) && !renamed.has(newId)) throw new KnowledgeError(`${newId} already exists`, { hint: `moving ${oldId} there would overwrite it` });
+    if (typeOf(oldId) !== typeOf(newId)) throw new KnowledgeError(`${oldId} is a ${typeOf(oldId)}, ${newId} would be a ${typeOf(newId)}`, { hint: "the principles and guides folders set the type; keep the note on the same side of them" });
+  }
+
+  // Every target must select the same notes, under their new ids, before anything is written.
+  const targetsFile = join(root, "knowledge", "targets.json");
+  const targetsText = existsSync(targetsFile) ? readFileSync(targetsFile, "utf8") : null;
+  const before = loadTargets(root);
+  const after = before.map((t) => ({
+    ...t,
+    ...(t.include ? { include: moveGlobs(t.include, from, to, movedIds) } : {}),
+    ...(t.exclude ? { exclude: moveGlobs(t.exclude, from, to, movedIds) } : {}),
+  }));
+  const movedNotes = notes.map((n) => (renamed.has(n.id) ? { ...n, id: renamed.get(n.id) } : n));
+  const drift = [];
+  before.forEach((t, i) => {
+    const was = new Set(selectNotes(notes, t).map((n) => renamed.get(n.id) ?? n.id));
+    const now = new Set(selectNotes(movedNotes, after[i]).map((n) => n.id));
+    const gained = [...now].filter((id) => !was.has(id));
+    const lost = [...was].filter((id) => !now.has(id));
+    if (gained.length || lost.length) drift.push(`${t.skill ?? t.file}: ${[...gained.map((id) => `+${id}`), ...lost.map((id) => `-${id}`)].join(", ")}`);
+  });
+  if (drift.length) {
+    throw new KnowledgeError(`the move would change what targets receive:\n      ${drift.join("\n      ")}`, {
+      file: "knowledge/targets.json",
+      hint: "narrow or widen the globs in targets.json first, or move a smaller folder",
+    });
+  }
+  const newTargetsText = targetsText === null ? null : rewriteTargetsText(targetsText, from, to, movedIds);
+  if (newTargetsText !== null && JSON.stringify(JSON.parse(newTargetsText).targets) !== JSON.stringify(after)) {
+    throw new KnowledgeError("could not rewrite targets.json without changing its other content", { file: "knowledge/targets.json", hint: "move the globs by hand, then run move again" });
+  }
+
+  const dir = join(root, "knowledge");
+  const rewritten = [];
+  for (const n of notes) {
+    const text = readFileSync(join(dir, `${n.id}.md`), "utf8");
+    const next = rewriteIds(text, renamed);
+    if (next !== text) {
+      writeFileSync(join(dir, `${n.id}.md`), next);
+      if (!renamed.has(n.id)) rewritten.push(`knowledge/${n.id}.md`);
+    }
+  }
+  for (const [oldId, newId] of renamed) {
+    mkdirSync(dirname(join(dir, `${newId}.md`)), { recursive: true });
+    renameSync(join(dir, `${oldId}.md`), join(dir, `${newId}.md`));
+    for (let folder = dirname(join(dir, `${oldId}.md`)); folder !== dir && existsSync(folder) && !readdirSync(folder).length; folder = dirname(folder)) rmdirSync(folder);
+  }
+  if (newTargetsText !== null && newTargetsText !== targetsText) {
+    writeFileSync(targetsFile, newTargetsText);
+    rewritten.push("knowledge/targets.json");
+  }
+  return { moved: [...renamed], rewritten };
 }
 
 // ------------------------------------------------------------------ new
@@ -937,8 +1196,24 @@ async function main(argv) {
       }
       return 0;
     }
+    case "move": {
+      const { moved, rewritten } = move(root, rest[0], rest[1]);
+      for (const [from, to] of moved) console.log(`  moved   ${from} → ${to}`);
+      for (const f of rewritten) console.log(`  updated ${f}`);
+      console.log(`✓ ${moved.length} note(s) moved, every target selects the same notes; next: run build`);
+      return 0;
+    }
+    case "map": {
+      const { issues, text } = mapOf(root);
+      if (issues.length) {
+        report(issues);
+        return 1;
+      }
+      process.stdout.write(text);
+      return 0;
+    }
     default:
-      console.error("usage: knowledge.mjs <new|validate|build|check|coverage|lint|similar|neighbors> [--root <dir>]");
+      console.error("usage: knowledge.mjs <new|validate|build|check|coverage|lint|similar|neighbors|move|map> [--root <dir>]");
       return 2;
   }
 }

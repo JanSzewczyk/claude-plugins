@@ -18,8 +18,10 @@ import {
   check,
   coverage,
   lint,
+  loadAgents,
   loadConfig,
   loadNotes,
+  move,
   neighbors,
   parseFrontmatter,
   renderNote,
@@ -105,6 +107,11 @@ describe("validate", () => {
   test("a principle may name a library but not a language", () => {
     edit(note("testing/builders/principles/set-asserted-values-explicitly"), "impact: high", "impact: high\napplies: [python]");
     assert.match(messages(issues()), /a principle applies to no single language or framework/);
+  });
+
+  test("a folder that names a technology must agree with applies", () => {
+    edit(note("testing/storybook/react/story-file-setup"), /applies: \[[^\]]*\]/, "applies: [typescript, storybook]");
+    assert.match(messages(issues()), /the path names "react", which `applies` does not/);
   });
 
   test("only {{TODO}} blocks a note; the word TODO in a sample does not", () => {
@@ -567,6 +574,90 @@ describe("the edit hook", () => {
   test("does not report findings about other notes", () => {
     writeFileSync(note("testing/storybook/never-import-user-event"), readFileSync(note("testing/storybook/never-import-userevent"), "utf8"));
     assert.equal(run("knowledge/testing/storybook/name-stories-after-states.md").stdout, "");
+  });
+});
+
+describe("move", () => {
+  test("moves a folder and rewrites implements and globs, so every target selects the same notes", () => {
+    const before = selectNotes(loadNotes(root), JSON.parse(readFileSync(join(root, "knowledge/targets.json"), "utf8")).targets[1]).length;
+    const { moved, rewritten } = move(root, "testing/builders/principles", "principles/testing/builders");
+    assert.equal(moved.length, 2);
+    assert.ok(rewritten.includes("knowledge/targets.json"));
+    assert.match(readFileSync(note("testing/builders/typescript/mimicry-js/overrides-and-traits"), "utf8"), /implements: principles\/testing\/builders\/set-asserted-values-explicitly/);
+    const targets = JSON.parse(readFileSync(join(root, "knowledge/targets.json"), "utf8")).targets;
+    assert.ok(targets[0].include.includes("principles/testing/builders/**"));
+    assert.deepEqual(targets[1].include, ["testing/builders/**", "principles/testing/builders/**"]);
+    assert.equal(selectNotes(loadNotes(root), targets[1]).length, before);
+    assert.deepEqual(issues(), []);
+    assert.equal(readdirSync(join(root, "knowledge/testing/builders")).includes("principles"), false);
+  });
+
+  test("rewrites an id quoted in another note's body", () => {
+    edit(note("testing/storybook/portal-content-via-screen"), "## Why", "## Why\n\nSee `testing/principles/query-like-a-user`.");
+    move(root, "testing/principles", "principles/testing");
+    assert.match(readFileSync(note("testing/storybook/portal-content-via-screen"), "utf8"), /See `principles\/testing\/query-like-a-user`/);
+  });
+
+  test("refuses a move that would turn a principle into a rule", () => {
+    assert.throws(() => move(root, "testing/principles/query-like-a-user", "testing/query-like-a-user"), /is a principle, testing\/query-like-a-user would be a rule/);
+  });
+
+  test("refuses, and writes nothing, when a target would gain or lose a note", () => {
+    assert.throws(() => move(root, "testing/storybook/portal-content-via-screen", "testing/builders/portal-content-via-screen"), /would change what targets receive/);
+    assert.ok(byId("testing/storybook/portal-content-via-screen"));
+  });
+
+  test("the CLI moves and then builds cleanly", () => {
+    const result = cli("move", "knowledge/testing/testing-library", "testing/rtl");
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(cli("build").status, 0);
+    assert.deepEqual(drift(), []);
+  });
+});
+
+describe("map", () => {
+  const enableMap = () => {
+    const file = join(root, "knowledge/targets.json");
+    writeFileSync(file, JSON.stringify({ map: true, ...JSON.parse(readFileSync(file, "utf8")) }));
+  };
+  const addAgent = (skills) => {
+    mkdirSync(join(root, "plugins/testing/agents"), { recursive: true });
+    writeFileSync(join(root, "plugins/testing/agents/story-writer.md"), `---\nname: story-writer\nskills: ${skills}\n---\n\nWrites stories.\n`);
+  };
+
+  test("is written only when targets.json asks for it, and is never read as a note", () => {
+    build(root);
+    assert.equal(readdirSync(join(root, "knowledge")).includes("MAP.md"), false);
+    enableMap();
+    build(root);
+    assert.ok(readdirSync(join(root, "knowledge")).includes("MAP.md"));
+    assert.equal(loadNotes(root).some((n) => n.id === "MAP"), false);
+    assert.deepEqual(drift(), []);
+  });
+
+  test("shows the folder tree, each target's size and the agents that preload it", () => {
+    enableMap();
+    addAgent("storybook-rules, builder-rules-ts");
+    build(root);
+    const map = readFileSync(join(root, "knowledge/MAP.md"), "utf8");
+    assert.match(map, /├── builders\/  \d+/);
+    assert.match(map, /\| `storybook-rules` \| knowledge-skill \| \d+ \| [\d.]+ KB, ~[\d.]+k tokens \| [^|]+ \| testing:story-writer \|/);
+    assert.match(map, /\| `testing:story-writer` \| storybook-rules, builder-rules-ts \|/);
+    assert.match(map, /t_storybook_rules --> a_testing_story_writer/);
+  });
+
+  test("goes stale when an agent's preload changes", () => {
+    enableMap();
+    addAgent("storybook-rules");
+    build(root);
+    addAgent("builder-rules-ts");
+    assert.match(drift().map((p) => `${p.file} ${p.message}`).join("\n"), /knowledge\/MAP.md stale/);
+  });
+
+  test("reads an agent's skills written as a YAML list", () => {
+    mkdirSync(join(root, "plugins/testing/agents"), { recursive: true });
+    writeFileSync(join(root, "plugins/testing/agents/a.md"), "---\nname: a\nskills:\n  - storybook-rules\n  - builder-rules-ts\nmodel: inherit\n---\n");
+    assert.deepEqual(loadAgents(root), [{ name: "testing:a", skills: ["storybook-rules", "builder-rules-ts"] }]);
   });
 });
 
