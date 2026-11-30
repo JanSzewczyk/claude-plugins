@@ -77,5 +77,5 @@ function transformToResource(docId: string, data: FirebaseFirestore.DocumentData
 ## Related Skills
 
 - `typescript-rules` — the error tuple and ServiceError template these queries return.
-- `nextjs-rules` — the server action rules for code that consumes these queries.
+- `nextjs-server-action-rules` — the server action rules for code that consumes these queries.
 - `db-migration` — migrating Firestore data.

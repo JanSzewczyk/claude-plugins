@@ -1,6 +1,6 @@
 # Errors: ServiceError, retry helper, error boundary
 
-Rules: `typescript-rules` (error tuples, the ServiceError template, retries) and `nextjs-rules` (interrupts, error boundary, logging). Needs the logging module (`with-retry.ts` logs
+Rules: `typescript-rules` (error tuples, the ServiceError template, retries) and `nextjs-rules` (interrupts, error boundary) and `loglayer-rules` (logging). Needs the logging module (`with-retry.ts` logs
 through `createLogger`). Paths are relative to the source root.
 
 ## Files

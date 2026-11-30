@@ -1,6 +1,6 @@
 ---
 name: devlogs
-description: Analyze a dev-session log file (tmp/app.log) written by the LogLayer + Pino logger in a Next.js project using the logging rules of the nextjs-rules skill. Finds missing correlation context (requestId/module/userId), sensitive-data leaks that slipped past redaction, structural/readability problems, and source-code call-site violations of the logging rules. Read-only — produces a report, never edits logger calls automatically. Use this whenever the user wants to investigate, debug, or make sense of what happened during a local dev session by looking at the logs — trigger even when they only describe a symptom ("something broke overnight", "seeing repeated errors", "did we leak a token in the logs", "check if this log file is safe to share") rather than explicitly saying "audit" or naming tmp/app.log. Also use it to check whether logger.* call sites and the actual log output follow the logging rules.
+description: Analyze a dev-session log file (tmp/app.log) written by the LogLayer + Pino logger in a Next.js project using the logging rules of the loglayer-rules skill. Finds missing correlation context (requestId/module/userId), sensitive-data leaks that slipped past redaction, structural/readability problems, and source-code call-site violations of the logging rules. Read-only — produces a report, never edits logger calls automatically. Use this whenever the user wants to investigate, debug, or make sense of what happened during a local dev session by looking at the logs — trigger even when they only describe a symptom ("something broke overnight", "seeing repeated errors", "did we leak a token in the logs", "check if this log file is safe to share") rather than explicitly saying "audit" or naming tmp/app.log. Also use it to check whether logger.* call sites and the actual log output follow the logging rules.
 allowed-tools: Read, Glob, Grep, Bash
 argument-hint: "[path to log file, defaults to tmp/app.log]"
 ---
@@ -8,7 +8,7 @@ argument-hint: "[path to log file, defaults to tmp/app.log]"
 # DevLogs
 
 Analyze one development session's log output for quality problems — not a general log
-search tool, and not a replacement for the logging rules in `nextjs-rules` (which define the
+search tool, and not a replacement for the logging rules in `loglayer-rules` (which define the
 conventions this skill checks *against*).
 
 > - [references/checks.md](./references/checks.md) — the five check categories in detail,
@@ -16,7 +16,7 @@ conventions this skill checks *against*).
 
 ## Scope
 
-This skill targets the specific pattern documented by the logging rules in `nextjs-rules`:
+This skill targets the specific pattern documented by the logging rules in `loglayer-rules`:
 **LogLayer wrapping Pino**, with a `LogFileRotationTransport` writing NDJSON to
 `<repo>/tmp/app.log` in development, and rotation state tracked in `<repo>/tmp/audit.json`
 (`rollingFile`-style: `keepSettings`, a `files` array with `date`/`name`/`hash`). Confirm
@@ -114,7 +114,7 @@ findings to act on.
 
 ## Related Skills
 
-- `nextjs-rules` — defines the logging conventions this skill checks logs and code against; its
+- `loglayer-rules` — defines the logging conventions this skill checks logs and code against; its
   setup steps are in `setup-app-infrastructure`.
 
 <!-- BEGIN:knowledge -->

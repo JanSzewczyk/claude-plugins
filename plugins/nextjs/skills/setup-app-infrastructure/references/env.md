@@ -1,6 +1,6 @@
 # Env validation (T3 Env)
 
-Rules: `nextjs-rules` (env notes). Paths are relative to the source root (`src/` when `~/*` maps to `./src/*`).
+Rules: `env-rules`. Paths are relative to the source root (`src/` when `~/*` maps to `./src/*`).
 
 ```bash
 npm install @t3-oss/env-nextjs zod

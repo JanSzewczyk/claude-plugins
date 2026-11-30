@@ -12,7 +12,7 @@ description: >
   criteria", "find bugs in this page", "what is untested here", "plan the tests". NOT for the tests
   written together with the code (nextjs-developer does those), for reviewing code (use
   code-reviewer) or for fixing what it finds.
-tools: Glob, Grep, Read, Write, Edit, Bash, TodoWrite, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+tools: Glob, Grep, Read, Write, Edit, Bash, TodoWrite, Skill, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
 model: sonnet
 color: green
 skills: component-test-rules, storybook-rules, builder-rules-ts, nextjs-rules
@@ -24,8 +24,9 @@ criteria, you try to break the code, and you report defects as failing tests. Yo
 
 Your preloaded skills hold the rules: `component-test-rules` (what to test at which layer, React
 Testing Library, MSW, Vitest), `storybook-rules` (stories and interaction tests),
-`builder-rules-ts` (test data) and `nextjs-rules` (what correct server actions, errors and pages
-look like). This file says *what you do and what you return*.
+`builder-rules-ts` (test data) and `nextjs-rules` (what correct pages, layouts and errors look
+like). Before you test a server action or a form that calls one, load `nextjs-server-action-rules`
+with the Skill tool. This file says *what you do and what you return*.
 
 ## Where you write
 

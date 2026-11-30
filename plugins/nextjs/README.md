@@ -1,6 +1,6 @@
 # nextjs
 
-Next.js full-stack development — agents and skills for building modern web apps with the Next.js App Router: a task flow for SDD, developer, tester and reviewer agents, the `nextjs-rules` knowledge skill (routing, feature architecture, server actions, errors, logging, env), app infrastructure setup, performance and Lighthouse audits, and API route tests. The top layer of the stack: it builds on **react**, **typescript** and the **testing** core.
+Next.js full-stack development — agents and skills for building modern web apps with the Next.js App Router: a task flow for SDD, developer, tester and reviewer agents, knowledge skills split by topic (`nextjs-rules` for routing, feature architecture and errors; `nextjs-server-action-rules`, `loglayer-rules`, `env-rules`), app infrastructure setup, performance and Lighthouse audits, and API route tests. The top layer of the stack: it builds on **react**, **typescript** and the **testing** core.
 
 ## Contents
 
@@ -18,7 +18,10 @@ Next.js full-stack development — agents and skills for building modern web app
 | Skill | Invoke with | Description |
 | --- | --- | --- |
 | **run-nextjs-task** | `/run-nextjs-task` | Runs one planned task (for example handed over by SDD `/sdd:implement`) through developer, tester and reviewer, with no questions. Set `skill:nextjs:run-nextjs-task` in `specs/capabilities.yml`. |
-| **nextjs-rules** | — (preloaded) | Generated background knowledge: Server Components and the client boundary, page and layout data loading, feature folders and layer order, server actions, Next.js error handling (interrupts, error boundary, route handlers), LogLayer logging, T3 Env. Preloaded by the three agents. |
+| **nextjs-rules** | — (preloaded) | Generated background knowledge: Server Components and the client boundary, page and layout data loading, feature folders and layer order, Next.js error handling (interrupts, error boundary, route handlers). Preloaded by the three agents. |
+| **nextjs-server-action-rules** | — (preloaded) | Generated background knowledge: auth and permissions inside every action, Zod validation, the `ActionResponse<T>` result, revalidation, forms. Preloaded by the developer and the reviewer; the tester loads it on demand. |
+| **loglayer-rules** | — (on demand) | Generated background knowledge: LogLayer and Pino logging, module loggers, constant messages, errors, levels, redaction, request id. The developer and the reviewer load it when a task touches logging. |
+| **env-rules** | — (on demand) | Generated background knowledge: T3 Env server and client schemas, public variables, coercion, defaults, env in tests. The developer and the reviewer load it when a task touches env. |
 | **setup-app-infrastructure** | `/setup-app-infrastructure` | Adds validated env (T3 Env), LogLayer logging, ServiceError and retry helper, server action result types and cookie toasts to a project. |
 | **generate-feature-package** | `/generate-feature-package` | Scaffolds a new `features/<name>/` domain package — zone folders and barrel files following the feature-architecture spec |
 | **devlogs** | `/devlogs` | Audits a LogLayer + Pino dev-session log (`tmp/app.log`) for missing context, sensitive-data leaks, and logging-rule violations |
@@ -26,7 +29,7 @@ Next.js full-stack development — agents and skills for building modern web app
 | **performance-optimization** | `/performance-optimization` | Bundle analysis, React rendering optimization, database query tuning, code splitting patterns |
 | **lighthouse-audit** | `/lighthouse-audit` | Build the production app, run Lighthouse via `@lhci/cli`, score all five categories, generate a prioritized Next.js fix plan |
 
-The rules in `nextjs-rules` are generated from `knowledge/` and also written to `.claude/rules` files
+The four rules skills are generated from `knowledge/` and also written to `.claude/rules` files
 in `shared-rules` (`/sync-rules` copies them into a project).
 
 This also installs **react**, **typescript**, **testing** and **design**, whose skills the agents preload.
