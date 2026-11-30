@@ -9,6 +9,73 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [2.2.0 nextjs] — 2026-11-30
+
+### Added
+
+- Knowledge skills `nextjs-server-action-rules`, `loglayer-rules` and `env-rules`, split out of `nextjs-rules`.
+
+### Changed
+
+- `nextjs-rules` keeps routing, feature architecture and the Next.js error rules.
+- `nextjs-developer` and `code-reviewer` preload the core and server actions, and load logging and env with the Skill tool when a task touches them; `nextjs-tester` preloads the core and loads the server action rules on demand.
+- Skills that pointed to `nextjs-rules` for logging, env or actions (`devlogs`, `setup-app-infrastructure`, `performance-optimization`) now name the new skill.
+
+## [1.8.0 react] — 2026-11-30
+
+### Changed
+
+- `frontend-expert` preloads `typescript-rules`, `react-rules` and `tailwind-css-4`; it loads `create-stories`, `builder-factory`, `accessibility-audit`, `design-system-component`, `szum-tech-design-system` and `playwright-cli` with the Skill tool when the task needs them.
+- Rules regenerated after the knowledge base was reorganised; their content is unchanged.
+
+## [1.6.0 knowledge-dev] — 2026-11-30
+
+### Added
+
+- `knowledge.mjs move` moves a note or a folder and rewrites every id and glob that points at it, refusing when a target would gain or lose a note.
+- `knowledge.mjs map` and `knowledge/MAP.md`: the folder tree, each target's size and the agents that preload it.
+
+### Changed
+
+- Notes live in a technology-first tree (`typescript/react/nextjs/server-actions/`, `python/fastapi/`, `principles/`), recorded as D29; `validate` fails a path that names a technology its `applies` does not.
+- D30 records the topic split of large knowledge skills and the paired eval behind it.
+
+## [1.2.1 firebase] — 2026-11-30
+
+### Changed
+
+- `database-architect` no longer preloads `nextjs-rules`; `firebase-firestore` points to `nextjs-server-action-rules`. Requires nextjs ^2.2.0.
+
+## [1.7.1 typescript] — 2026-11-30
+
+### Changed
+
+- Rules regenerated after the knowledge base was reorganised into a technology-first tree; their content is unchanged.
+
+## [3.4.1 python] — 2026-11-30
+
+### Changed
+
+- Rules regenerated after the knowledge base was reorganised into a technology-first tree; their content is unchanged.
+
+## [4.5.1 plugin-dev] — 2026-11-30
+
+### Changed
+
+- Rules regenerated after the knowledge base was reorganised into a technology-first tree; their content is unchanged.
+
+## [1.7.1 skill-dev] — 2026-11-30
+
+### Changed
+
+- Rules regenerated after the knowledge base was reorganised into a technology-first tree; their content is unchanged.
+
+## [1.3.1 shared-rules] — 2026-11-30
+
+### Changed
+
+- Rules regenerated after the knowledge base was reorganised into a technology-first tree; their content is unchanged.
+
 ## [1.7.0 typescript] — 2026-11-30
 
 ### Added

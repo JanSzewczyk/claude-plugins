@@ -1,6 +1,6 @@
 ---
 name: frontend-expert
-version: 1.3.0
+version: 1.4.0
 lastUpdated: 2026-11-30
 author: Szum Tech Team
 related-agents: [storybook-tester, performance-analyzer, code-reviewer]
