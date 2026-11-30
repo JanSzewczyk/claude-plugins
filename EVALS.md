@@ -118,8 +118,9 @@ grader to a routing case, re-read that rule before trusting the number.
 
 ## CI
 
-`.github/workflows/validate.yml` has an `evals` job, one matrix leg per plugin, running the `smoke`
-tag with pinned models. It is `workflow_dispatch`-only: the harness is gated and each run costs
+`.github/workflows/validate.yml` has an `evals` job, one matrix leg per plugin with an `evals/`
+folder (the `eval-plugins` job lists them at run time, so a new plugin joins on its own), running
+the `smoke` tag with pinned models. It is `workflow_dispatch`-only: the harness is gated and each run costs
 real API spend, so it is not wired to push or pull_request. Once early access opens for this
 account, switching the trigger is a one-line change.
 

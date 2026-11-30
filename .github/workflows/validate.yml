@@ -73,30 +73,35 @@ jobs:
       - name: Test the build script and the edit hook 🧪
         run: node --test plugins/knowledge-dev/skills/knowledge-author/tests/knowledge.test.mjs
 
-  evals:
-    name: Plugin Evals 🧪 (${{ matrix.plugin }})
+  eval-plugins:
+    name: Eval Plugins 📋
     runs-on: ubuntu-latest
-    # `claude plugin eval` is early access and needs an API key, so this job only runs on a manual
+    # `claude plugin eval` is early access and needs an API key, so the evals only run on a manual
     # dispatch and the action skips itself without the secret — see plugins/*/evals/.
     if: ${{ github.event_name == 'workflow_dispatch' }}
+    outputs:
+      plugins: ${{ steps.list.outputs.plugins }}
+    steps:
+      - name: Checkout code 📚
+        uses: actions/checkout@v7
+      # Every plugin with an evals/ folder gets a matrix entry, so a new plugin is never left out.
+      - name: List the plugins that have evals 📋
+        id: list
+        run: |
+          plugins=$(for d in plugins/*/evals; do [ -d "$d" ] && basename "$(dirname "$d")"; done | jq -R . | jq -cs .)
+          echo "plugins=$plugins" >> "$GITHUB_OUTPUT"
+          echo "$plugins"
+
+  evals:
+    # No matrix value in the name: GitHub appends it, and a skipped job then reads "Plugin Evals 🧪"
+    # instead of an unexpanded expression.
+    name: Plugin Evals 🧪
+    needs: eval-plugins
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        plugin:
-          - ai-tools
-          - code-quality
-          - design
-          - firebase
-          - git-workflow
-          - knowledge-dev
-          - nextjs
-          - plugin-dev
-          - product-management
-          - react
-          - shared-rules
-          - skill-dev
-          - testing
-          - typescript
+        plugin: ${{ fromJSON(needs.eval-plugins.outputs.plugins) }}
     steps:
       - name: Checkout code 📚
         uses: actions/checkout@v7
