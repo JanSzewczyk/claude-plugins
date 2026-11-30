@@ -21,7 +21,7 @@ reviewing the code itself see [code-quality](../code-quality/).
 | **create-branch** | `/create-branch` | Creates a branch off a freshly fetched default branch, named `<type>/<english-kebab-case>` from your work or your hint; renames an unpublished branch whose name breaks the convention and remembers the parent of stacked branches |
 | **create-commit** | `/create-commit` | Splits uncommitted work into logical commits and writes each message in Conventional Commits format |
 | **create-pull-request** | `/create-pull-request` | Pushes the branch if needed and opens a PR (stacked on its parent when it has one) with a unified five-section description (with a per-file-type diff size table), shown for approval first |
-| **ship-task** | `/ship-task <task>` | Carries one task through branch, change, verification, commits and a pull request, using the three skills above; stops at the PR, and other skills can hand it the same flow |
+| **ship-task** | `/ship-task [--no-plan] <task>` | Plans one task for your approval, then carries it through branch, change, verification, commits and a pull request, using the three skills above; stops at the PR, and other skills can hand it the same flow |
 
 [`references/conventions.md`](./references/conventions.md) holds only what more than one skill needs:
 the English-only rule, the Conventional Commits type table (read as a commit type, a branch prefix and
@@ -87,12 +87,16 @@ If a PR already exists for the branch, it refreshes it with `gh pr edit` instead
 /ship-task fix the broken links in the docs
 ```
 
-Creates the branch, does the task, runs the checks that fit the change, commits, and shows the PR
+Researches the code first and shows a short plan for approval: the approach, files, commit units,
+checks, risks, and any open decision asked before the plan. Nothing is branched or edited until you
+approve; a second rejection ends the run with nothing created. `--no-plan` skips this step. Then it
+creates the branch, does the task, runs the checks that fit the change, commits, and shows the PR
 draft for approval. A failed check stops the run before the PR. A task that changes nothing leaves no
 commit and no PR, and no empty branch behind. Files that were already dirty stay out of the commits.
 
 Another skill can invoke it with its own work steps, commit units and failure policy; the fields are
-in the skill's "Two ways in" section. `update-deps` in [code-quality](../code-quality/) works this way.
+in the skill's "Two ways in" section. A caller skips the plan unless it passes `plan: ask`.
+`update-deps` in [code-quality](../code-quality/) works this way.
 
 ## How the pieces fit
 
@@ -101,8 +105,8 @@ in the skill's "Two ways in" section. `update-deps` in [code-quality](../code-qu
 2. **create-commit** answers *what did I actually change?* — one readable commit per idea.
 3. **create-pull-request** answers *what does a reviewer need to know?* — the same five sections
    every time, so reviews do not start by decoding the format.
-4. **ship-task** answers *how does this task get to review?* — the order of the three above, and what
-   happens when a step fails or there is nothing to commit.
+4. **ship-task** answers *how does this task get to review?* — an approved plan, the order of the three
+   above, and what happens when a step fails or there is nothing to commit.
 
 ## Requirements
 
