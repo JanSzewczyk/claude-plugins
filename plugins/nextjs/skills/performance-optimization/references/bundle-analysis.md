@@ -73,7 +73,7 @@ const result = debounce(fn, 300);
 // ✅ Best: Native implementation (zero bundle cost)
 const debounce = (fn: Function, ms: number) => {
   let timeout: NodeJS.Timeout;
-  return (...args: unknown[]) => {
+  return (...args: Array<unknown>) => {
     clearTimeout(timeout);
     timeout = setTimeout(() => fn(...args), ms);
   };

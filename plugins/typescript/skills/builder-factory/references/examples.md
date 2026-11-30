@@ -270,7 +270,7 @@ import { faker } from "@faker-js/faker";
 interface TreeNode {
   id: number;
   label: string;
-  children: TreeNode[];
+  children: Array<TreeNode>;
 }
 
 // Leaf node builder (no children)

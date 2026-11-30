@@ -10,8 +10,8 @@ import { Sortable } from "@szum-tech/design-system";
 ## Props
 | Prop | Type | Required | Default |
 |---|---|---|---|
-| `value` | `T[]` | yes | — |
-| `onValueChange` | `(value: T[]) => void` | yes | — |
+| `value` | `Array<T>` | yes | — |
+| `onValueChange` | `(value: Array<T>) => void` | yes | — |
 | `getItemValue` | `(item: T) => string` | yes | — |
 | `children` | `React.ReactNode` | yes | — |
 | `onMove` | `(event: { event: DragEndEvent; activeIndex: number; overIndex: number }) => void` | no | — |

@@ -159,7 +159,7 @@ For lists with 50+ items:
 ```typescript
 import { useVirtualizer } from "@tanstack/react-virtual";
 
-function VirtualList({ items }: { items: Item[] }) {
+function VirtualList({ items }: { items: Array<Item> }) {
   const parentRef = useRef<HTMLDivElement>(null);
 
   const virtualizer = useVirtualizer({

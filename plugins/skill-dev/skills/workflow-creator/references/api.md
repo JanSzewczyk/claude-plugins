@@ -36,8 +36,8 @@ Rules the runtime enforces on the file:
 | Global | Signature | Behaviour |
 |---|---|---|
 | `agent` | `agent(prompt, opts?) → Promise<string \| object \| null>` | One subagent. Returns its final text, or the validated object when `schema` is set. Returns `null` when the user skips it in `/workflows` or it dies on a terminal API error after retries. |
-| `pipeline` | `pipeline(items, stage1, stage2, …) → Promise<any[]>` | Each item runs through every stage independently, no barrier. Stage callbacks receive `(prevResult, originalItem, index)`. A stage that throws, or whose agent returns `null`, drops that item to `null` and skips its remaining stages. Default for multi-stage work. |
-| `parallel` | `parallel(thunks: Array<() => Promise>) → Promise<any[]>` | Barrier: waits for every thunk. A thunk that throws becomes `null` in its slot; the call itself never rejects. Passing promises instead of functions throws a TypeError. |
+| `pipeline` | `pipeline(items, stage1, stage2, …) → Promise<Array<any>>` | Each item runs through every stage independently, no barrier. Stage callbacks receive `(prevResult, originalItem, index)`. A stage that throws, or whose agent returns `null`, drops that item to `null` and skips its remaining stages. Default for multi-stage work. |
+| `parallel` | `parallel(thunks: Array<() => Promise>) → Promise<Array<any>>` | Barrier: waits for every thunk. A thunk that throws becomes `null` in its slot; the call itself never rejects. Passing promises instead of functions throws a TypeError. |
 | `phase` | `phase(title)` | Opens a progress group for the `agent()` calls that follow. Global state: do not call it inside concurrent callbacks; pass `{ phase }` per agent instead. |
 | `log` | `log(message)` | Narrator line above the progress tree. Also captured in the run result (first 1000 lines). |
 | `workflow` | `workflow(nameOrRef, args?) → Promise<any>` | Runs a saved workflow (by name) or a script file (`{ scriptPath }`) inline. Shares the parent's concurrency cap, agent counter, abort signal and budget. One level of nesting only. Throws on unknown name or child syntax error. |

@@ -47,7 +47,7 @@ const Chart = dynamic(() => import("./Chart"), { ssr: false });
 const debounce = (fn: Function, ms: number) => {
   // ✅ Native
   let timeout: NodeJS.Timeout;
-  return (...args: unknown[]) => {
+  return (...args: Array<unknown>) => {
     clearTimeout(timeout);
     timeout = setTimeout(() => fn(...args), ms);
   };
