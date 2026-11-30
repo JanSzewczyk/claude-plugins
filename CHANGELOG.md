@@ -9,6 +9,38 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.7.0 typescript] — 2026-11-30
+
+### Added
+
+- `typescript-rules` covers error handling: functions that can fail return an `[error, data]` tuple (`Result<T>`), each layer extends the `ServiceError` template with a subclass, HTTP APIs go through one `request` helper that checks `response.ok`, plus retry and timeout rules and a guide comparing tuples with exceptions and Result libraries.
+- `unit-tester` preloads `typescript-rules`.
+
+## [2.1.0 nextjs] — 2026-11-30
+
+### Changed
+
+- `setup-app-infrastructure`: `ServiceError` is a template that layers extend with their own codes; it exports `Result<T, E>`, its codes are an `as const` object, a 429 carries `Retry-After` into `retryAfterMs`, and a cancelled request is no longer reported as a retryable timeout.
+- `nextjs-rules` keeps only the Next.js error rules (interrupts, error boundary, route handlers); the general error rules moved to `typescript-rules`, which the same agents preload.
+
+## [1.7.0 react] — 2026-11-30
+
+### Changed
+
+- `frontend-expert` preloads `typescript-rules`, so it applies the error-handling rules.
+
+## [1.3.0 shared-rules] — 2026-11-30
+
+### Changed
+
+- `nextjs-error-handling.md` adds the ServiceError subclass and request helper rules; `nextjs-logging.md` logs an expected refusal at warn and attaches the error with `withError`.
+
+## [1.2.0 firebase] — 2026-11-30
+
+### Changed
+
+- `firebase-firestore` no longer ships its own `ServiceError`; it maps Firestore error codes onto the project's `ServiceError` template, and its queries return `Result<T>`.
+
 ## [1.7.0 git-workflow] — 2026-11-30
 
 ### Added
