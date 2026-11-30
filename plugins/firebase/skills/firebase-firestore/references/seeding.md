@@ -40,7 +40,7 @@ export type SeedCollectionConfig<T> = {
   /** Firestore collection name */
   collectionName: string;
   /** Data to seed (must include id) */
-  data: SeedItem<T>[];
+  data: Array<SeedItem<T>>;
   /** Force update existing documents */
   forceUpdate?: boolean;
   /** Custom transform before writing */
@@ -193,7 +193,7 @@ import type { SeedItem } from "~/lib/firebase/seeder";
 
 export type PredefinedBudgetTemplate = SeedItem<BudgetTemplateBase>;
 
-export const PREDEFINED_BUDGET_TEMPLATES: PredefinedBudgetTemplate[] = [
+export const PREDEFINED_BUDGET_TEMPLATES: Array<PredefinedBudgetTemplate> = [
   {
     id: "young_professional",
     name: "Young Professional",

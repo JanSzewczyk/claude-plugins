@@ -70,7 +70,7 @@ export async function addTagsToBudgets(options: { dryRun?: boolean } = {}) {
 
     logger.info({ totalDocs: snapshot.size }, "Fetched documents");
 
-    const batches: FirebaseFirestore.WriteBatch[] = [];
+    const batches: Array<FirebaseFirestore.WriteBatch> = [];
     let currentBatch = db.batch();
     let operationsInBatch = 0;
 
@@ -226,7 +226,7 @@ export async function renameCategoryIdToIds(
 
     logger.info({ totalDocs: snapshot.size }, "Found documents with old field");
 
-    const batches: FirebaseFirestore.WriteBatch[] = [];
+    const batches: Array<FirebaseFirestore.WriteBatch> = [];
     let currentBatch = db.batch();
     let operationsInBatch = 0;
 
@@ -600,7 +600,7 @@ export async function migrateSomething(options: MigrationOptions = {}) {
     logger.info({ totalDocs: snapshot.size }, "Fetched documents");
 
     // 2. Process in batches
-    const batches: FirebaseFirestore.WriteBatch[] = [];
+    const batches: Array<FirebaseFirestore.WriteBatch> = [];
     let currentBatch = db.batch();
     let operationsInBatch = 0;
 
