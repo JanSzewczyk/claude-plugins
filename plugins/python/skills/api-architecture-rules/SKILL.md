@@ -12,7 +12,7 @@ monolith: one package per domain, layers inside, and more structure added to one
 when a pain shows. The reasoning is in the guide; the rules below are what the code must follow.
 
 Read the guide before recommending anything:
-[references/guides/architecture--python--guides--api-structure.md](./references/guides/architecture--python--guides--api-structure.md)
+[references/guides/python--architecture--guides--api-structure.md](./references/guides/python--architecture--guides--api-structure.md)
 holds the two layouts (domain modules and hexagonal modules), their costs and the signals to move a module to hexagonal.
 
 ## Workflow
