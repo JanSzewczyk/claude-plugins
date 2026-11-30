@@ -74,7 +74,7 @@ jobs:
         run: node --test plugins/knowledge-dev/skills/knowledge-author/tests/knowledge.test.mjs
 
   eval-plugins:
-    name: Eval Plugins 📋
+    name: Plugin Evals 🧪 · list
     runs-on: ubuntu-latest
     # `claude plugin eval` is early access and needs an API key, so the evals only run on a manual
     # dispatch and the action skips itself without the secret — see plugins/*/evals/.
