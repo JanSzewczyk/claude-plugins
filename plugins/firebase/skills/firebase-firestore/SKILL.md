@@ -4,8 +4,8 @@ description: >
   Firestore database layer for Next.js. Use when user asks to "Firestore query",
   "Firebase Admin SDK", "CRUD for Firestore", "seed Firestore",
   FieldValue.serverTimestamp(), Firestore transactions, "db collection query",
-  "implement database queries", "Firestore error handling", "ServiceError for
-  Firestore". Implements the ServiceError contract defined in the error rules of nextjs-rules.
+  "implement database queries", "Firestore error handling". Maps Firestore errors onto the
+  ServiceError template from typescript-rules.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, mcp__context7__*
 ---
 
@@ -17,7 +17,7 @@ and the tuple return pattern. This file holds the rules; detailed code lives in 
 | Reference                                  | Purpose                                     |
 | ------------------------------------------ | ------------------------------------------- |
 | [types.md](./references/types.md)          | Type utilities and lifecycle patterns       |
-| [errors.md](./references/errors.md)        | ServiceError class and error categorization |
+| [errors.md](./references/errors.md)        | Firestore codes mapped onto ServiceError    |
 | [config.md](./references/config.md)        | Firebase Admin SDK configuration            |
 | [examples.md](./references/examples.md)    | Complete CRUD operation examples            |
 | [patterns.md](./references/patterns.md)    | Best practices and anti-patterns            |
@@ -27,7 +27,7 @@ and the tuple return pattern. This file holds the rules; detailed code lives in 
 
 1. **Define types** with the lifecycle pattern (Base → Firestore → Application → DTOs).
 2. **Write a transform** that converts a Firestore document to the application type (Timestamp → Date).
-3. **Implement queries** returning the tuple `[ServiceError | null, Data | null]`.
+3. **Implement queries** returning `Promise<Result<Data>>`: `[ServiceError, null]` or `[null, data]`.
 4. **Handle errors** via `ServiceError` + `categorizeServiceError()`, logging structured context at every
    error point.
 5. **Cover edge cases** — empty input, not found, permission denied.
@@ -50,9 +50,9 @@ type UpdateResourceDto = UpdateDto<ResourceBase>;                     // 5. upda
 
 ## Error Handling
 
-> **Contract:** the `ServiceError` class and `categorizeServiceError()` here implement the universal
-> `ServiceError` contract defined in the error rules of `nextjs-rules` (`errors/typescript`). Consumers branch on boolean properties
-> (`isNotFound`, `isRetryable`, `isPermissionDenied`) without knowing the backend is Firestore.
+> **Contract:** `ServiceError`, `Result<T>` and `categorizeServiceError()` are the project's own
+> (`lib/service-error.ts`, rules in `typescript-rules`). This skill only adds the Firestore code mapping
+> ([errors.md](./references/errors.md)); consumers branch on the flags without knowing the backend is Firestore.
 
 - **Every query returns a tuple** — `[ServiceError, null]` on failure, `[null, data]` on success.
   Validate input first, wrap the Firestore call in `try/catch`, run the caught error through
@@ -76,5 +76,6 @@ function transformToResource(docId: string, data: FirebaseFirestore.DocumentData
 
 ## Related Skills
 
-- `nextjs-rules` — defines the `ServiceError` contract this skill implements, and the server action rules for code that consumes these queries.
+- `typescript-rules` — the error tuple and ServiceError template these queries return.
+- `nextjs-rules` — the server action rules for code that consumes these queries.
 - `db-migration` — migrating Firestore data.

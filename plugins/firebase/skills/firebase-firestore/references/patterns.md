@@ -10,7 +10,7 @@ Best practices, common patterns, and anti-patterns for Firestore database operat
 // ✅ Good - Validate before any database operation
 export async function getById(
   id: string,
-): Promise<[null, Resource] | [ServiceError, null]> {
+): Promise<Result<Resource>> {
   if (!id?.trim()) {
     return [ServiceError.validation("Invalid id provided", RESOURCE), null];
   }
@@ -29,7 +29,7 @@ export async function getById(id: string) {
 // ✅ Good - Explicit error handling with tuples
 export async function getById(
   id: string,
-): Promise<[null, Resource] | [ServiceError, null]> {
+): Promise<Result<Resource>> {
   try {
     // ...
     return [null, resource];
@@ -416,7 +416,7 @@ export async function getPage(offset: number) {
 export async function getBudgetForUser(
   budgetId: string,
   userId: string,
-): Promise<[null, Budget] | [ServiceError, null]> {
+): Promise<Result<Budget>> {
   const [error, budget] = await getBudgetById(budgetId);
 
   if (error) return [error, null];

@@ -17,13 +17,13 @@ A `//` comment above a function or type is invisible at every call site, so the 
 ## Incorrect
 
 ```ts
-// Firestore rejects batches above 500 writes.
+// The upstream API rejects batches above 500 items.
 const MAX_BATCH_SIZE = 500;
 ```
 
 ## Correct
 
 ```ts
-/** Firestore rejects batches above 500 writes. */
+/** The upstream API rejects batches above 500 items. */
 const MAX_BATCH_SIZE = 500;
 ```

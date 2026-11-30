@@ -175,23 +175,10 @@ export type UpdateDto<T> = Partial<{
 };
 ```
 
-## Error Utilities Export
+## Error Utilities
 
-```typescript
-// lib/firebase/errors.ts
-import "server-only";
-
-export class ServiceError extends Error {
-  // ... (see errors.md for full implementation)
-}
-
-export function categorizeServiceError(
-  error: unknown,
-  resourceName: string,
-): ServiceError {
-  // ... (see errors.md for full implementation)
-}
-```
+`ServiceError`, `Result<T>` and `categorizeServiceError` live in `lib/service-error.ts`, not in `lib/firebase`.
+Add the Firestore code mapping from [errors.md](./errors.md) to its `categorizeServiceError`.
 
 ## Usage in Features
 
@@ -204,7 +191,7 @@ import "server-only";
 import { FieldValue } from "firebase-admin/firestore";
 
 import { db } from "~/lib/firebase";
-import { categorizeServiceError, ServiceError } from "~/lib/firebase/errors";
+import { categorizeServiceError, ServiceError, type Result } from "~/lib/service-error";
 import { createLogger } from "~/lib/logger";
 
 import type {
@@ -236,7 +223,7 @@ function transformToBudget(
 // Query functions...
 export async function getBudgetById(
   id: string,
-): Promise<[null, Budget] | [ServiceError, null]> {
+): Promise<Result<Budget>> {
   // ... implementation
 }
 ```
@@ -321,7 +308,8 @@ export type {
 
 ```typescript
 // In feature modules
-import { db, ServiceError, categorizeServiceError } from "~/lib/firebase";
+import { db } from "~/lib/firebase";
+import { categorizeServiceError, ServiceError, type Result } from "~/lib/service-error";
 import type { WithDates, CreateDto } from "~/lib/firebase";
 ```
 

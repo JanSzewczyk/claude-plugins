@@ -18,7 +18,7 @@ Next.js full-stack development — agents and skills for building modern web app
 | Skill | Invoke with | Description |
 | --- | --- | --- |
 | **run-nextjs-task** | `/run-nextjs-task` | Runs one planned task (for example handed over by SDD `/sdd:implement`) through developer, tester and reviewer, with no questions. Set `skill:nextjs:run-nextjs-task` in `specs/capabilities.yml`. |
-| **nextjs-rules** | — (preloaded) | Generated background knowledge: Server Components and the client boundary, page and layout data loading, feature folders and layer order, server actions, error tuples and ServiceError, LogLayer logging, T3 Env. Preloaded by the three agents. |
+| **nextjs-rules** | — (preloaded) | Generated background knowledge: Server Components and the client boundary, page and layout data loading, feature folders and layer order, server actions, Next.js error handling (interrupts, error boundary, route handlers), LogLayer logging, T3 Env. Preloaded by the three agents. |
 | **setup-app-infrastructure** | `/setup-app-infrastructure` | Adds validated env (T3 Env), LogLayer logging, ServiceError and retry helper, server action result types and cookie toasts to a project. |
 | **generate-feature-package** | `/generate-feature-package` | Scaffolds a new `features/<name>/` domain package — zone folders and barrel files following the feature-architecture spec |
 | **devlogs** | `/devlogs` | Audits a LogLayer + Pino dev-session log (`tmp/app.log`) for missing context, sensitive-data leaks, and logging-rule violations |

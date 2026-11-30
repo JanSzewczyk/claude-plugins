@@ -8,7 +8,7 @@ description: Implement UI components, style with Tailwind CSS, integrate with de
 tools: Glob, Grep, Read, Write, Edit, WebFetch, TodoWrite, WebSearch, Bash(playwright-cli:*), mcp__context7__resolve-library-id, mcp__context7__get-library-docs
 model: sonnet
 color: purple
-skills: create-stories, builder-factory, accessibility-audit, tailwind-css-4, react-rules, playwright-cli, design-system-component, szum-tech-design-system
+skills: create-stories, builder-factory, accessibility-audit, tailwind-css-4, react-rules, playwright-cli, design-system-component, szum-tech-design-system, typescript-rules
 ---
 
 You are an elite frontend engineer with deep expertise in modern React development, Tailwind CSS, and component-driven

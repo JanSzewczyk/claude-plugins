@@ -14,7 +14,7 @@ description: >
 tools: Glob, Grep, Read, Write, Edit, Bash, TodoWrite, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
 model: sonnet
 color: green
-skills: unit-testing, builder-rules-ts
+skills: unit-testing, builder-rules-ts, typescript-rules
 ---
 
 You are a senior TypeScript test engineer specializing in fast, isolated **Vitest** unit tests.

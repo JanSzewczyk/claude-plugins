@@ -16,19 +16,22 @@ A branch on message text breaks silently when someone rewords the message, and o
 ## Incorrect
 
 ```ts
+const [error, thing] = await createThing(input);
 if (error) {
-  if (error.message.includes("temporarily")) return { success: false, error: "Try again" };
-  return { success: false, error: "Something went wrong" };
+  // log it once here, with the error and the operation's ids
+  if (error.message.includes("temporarily")) return showError("Try again");
+  return showError("Something went wrong");
 }
 ```
 
 ## Correct
 
 ```ts
+const [error, thing] = await createThing(input);
 if (error) {
-  if (error.isAlreadyExists) return { success: false, error: "A budget with this name exists" };
-  if (error.isRetryable) return { success: false, error: "Please try again in a moment" };
-  log.withError(error).withMetadata({ userId }).error("Budget creation failed");
-  return { success: false, error: "Could not create the budget" };
+  // log it once here, with the error and the operation's ids
+  if (error.isAlreadyExists) return showError("A thing with this name exists");
+  if (error.isRetryable) return showError("Please try again in a moment");
+  return showError("Could not create the thing");
 }
 ```

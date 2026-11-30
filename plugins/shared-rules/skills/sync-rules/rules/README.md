@@ -15,7 +15,7 @@ to mirror the grouping described in the
 | `nextjs-page-layout-patterns.md` | `**/app/**/*.{ts,tsx}` | `page.tsx` / `layout.tsx` structure for the Next.js App Router | generated |
 | `feature-architecture.md` | `**/features/**/*.{ts,tsx}` | `features/<domain>/` structure, server/client boundary, layer order, transactions | generated |
 | `nextjs-server-actions.md` | `**/server/**`, `**/actions/**`, `**/*.action.ts`, `**/*.form.tsx` | Server action steps, auth, Zod validation, result type, revalidation, forms | generated |
-| `nextjs-error-handling.md` | `**/server/**`, `**/services/**`, `error.tsx`, `app/api/**` | `[error, data]` tuples, ServiceError codes, interrupts, error boundaries, retries | generated |
+| `nextjs-error-handling.md` | `**/server/**`, `**/services/**`, `error.tsx`, `app/api/**` | `[error, data]` tuples, the ServiceError template, API client functions, interrupts, error boundaries, retries | generated |
 | `nextjs-logging.md` | `**/server/**`, `**/lib/**`, `**/app/**`, `proxy.ts` | LogLayer module loggers, metadata, errors, levels, redaction, request id | generated |
 | `nextjs-env.md` | `**/env/**`, `env.ts`, `.env.example`, `next.config.ts` | T3 Env schemas, public variables, defaults, tests | generated |
 | `db-patterns.md` | `**/server/**/*.ts` | Drizzle ORM + PostgreSQL (Supabase) canonical DB/service layer patterns | hand-written |

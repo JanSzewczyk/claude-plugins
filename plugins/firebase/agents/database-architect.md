@@ -91,7 +91,7 @@ See `db-migration` skill for migration script templates.
 
 ### 6. Error Handling
 
-Follow the project's error handling pattern from CLAUDE.md. See the error rules in `nextjs-rules` (tuple returns, the `ServiceError` contract) and the `firebase-firestore` skill for the Firestore implementation.
+Return `Result<T>` tuples on the project's `ServiceError` template (error rules in `typescript-rules`); map Firestore codes as `firebase-firestore` shows.
 
 ## Design Process
 
