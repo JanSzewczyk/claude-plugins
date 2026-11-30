@@ -28,7 +28,7 @@ before generating.
 ## Builder API
 
 **Methods** — `.one(options?)` (single), `.many(count, options?)` (array), `.reset()` (reset
-`sequence`/`unique`/iterators). Options: `overrides` (Partial<T>), `traits` (string | string[]),
+`sequence`/`unique`/iterators). Options: `overrides` (Partial<T>), `traits` (string | Array<string>),
 `postBuild` ((obj) => obj, per-call).
 
 **Field generators** (place as field values — see placement rules):

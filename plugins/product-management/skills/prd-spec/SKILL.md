@@ -81,7 +81,7 @@ type ExampleEntity = {
 async function createEntity(input: CreateEntityInput): Promise<Result<Entity, ServiceError>>
 
 // Route Handler
-GET /api/entities → Entity[]
+GET /api/entities → Array<Entity>
 ```
 
 ## Security

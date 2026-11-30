@@ -10,14 +10,14 @@ import { FileUpload } from "@szum-tech/design-system";
 ## Props
 | Prop | Type | Required | Default |
 |---|---|---|---|
-| `value` | `File[]` | no | — |
-| `defaultValue` | `File[]` | no | — |
-| `onValueChange` | `(files: File[]) => void` | no | — |
-| `onAccept` | `(files: File[]) => void` | no | — |
+| `value` | `Array<File>` | no | — |
+| `defaultValue` | `Array<File>` | no | — |
+| `onValueChange` | `(files: Array<File>) => void` | no | — |
+| `onAccept` | `(files: Array<File>) => void` | no | — |
 | `onFileAccept` | `(file: File) => void` | no | — |
 | `onFileReject` | `(file: File, message: string) => void` | no | — |
 | `onFileValidate` | `(file: File) => string \| null \| undefined` | no | — |
-| `onUpload` | `(files: File[], options: FileUploadUploadOptions) => Promise<void> \| void` | no | — |
+| `onUpload` | `(files: Array<File>, options: FileUploadUploadOptions) => Promise<void> \| void` | no | — |
 | `accept` | `string` | no | — |
 | `maxFiles` | `number` | no | — |
 | `maxSize` | `number` | no | — |

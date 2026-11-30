@@ -156,7 +156,7 @@ import { expect, mock, test } from 'claude-code/testing'
 
 test('the countdown ends with a toast', async ($, on) => {
   const clock = mock.clock(on)
-  const toasts: string[] = []
+  const toasts: Array<string> = []
   on('ui.toast', ($, e) => { toasts.push(e.text); return { value: undefined } })
 
   await $.command.run({ command: 'countdown', args: '3' })

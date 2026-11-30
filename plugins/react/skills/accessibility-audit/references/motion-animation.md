@@ -665,7 +665,7 @@ test.describe("Reduced Motion", () => {
     // Verify no CSS animations are running
     const animatedElements = await page.evaluate(() => {
       const elements = document.querySelectorAll("*");
-      const animated: string[] = [];
+      const animated: Array<string> = [];
 
       elements.forEach((el) => {
         const style = window.getComputedStyle(el);
@@ -696,7 +696,7 @@ test.describe("Reduced Motion", () => {
     // Check that transition durations are zero or none
     const transitionElements = await page.evaluate(() => {
       const elements = document.querySelectorAll("*");
-      const withTransitions: string[] = [];
+      const withTransitions: Array<string> = [];
 
       elements.forEach((el) => {
         const style = window.getComputedStyle(el);

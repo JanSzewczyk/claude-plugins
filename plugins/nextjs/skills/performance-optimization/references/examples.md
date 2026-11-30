@@ -77,7 +77,7 @@ async function ExpenseList({ userId }: { userId: string }) {
 
 ```typescript
 // components/expense-list.tsx - BEFORE
-function ExpenseList({ expenses }: { expenses: Expense[] }) {
+function ExpenseList({ expenses }: { expenses: Array<Expense> }) {
   return (
     <div className="h-[600px] overflow-auto">
       {expenses.map(expense => (
@@ -98,7 +98,7 @@ function ExpenseList({ expenses }: { expenses: Expense[] }) {
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
-function ExpenseList({ expenses }: { expenses: Expense[] }) {
+function ExpenseList({ expenses }: { expenses: Array<Expense> }) {
   const parentRef = useRef<HTMLDivElement>(null);
 
   const virtualizer = useVirtualizer({
@@ -355,7 +355,7 @@ function App() {
 // AFTER - Split contexts
 const UserContext = createContext<User | null>(null);
 const ThemeContext = createContext<Theme>("light");
-const NotificationsContext = createContext<Notification[]>([]);
+const NotificationsContext = createContext<Array<Notification>>([]);
 
 // Memoize values that change together
 function ThemeProvider({ children }) {
@@ -376,7 +376,7 @@ function ThemeProvider({ children }) {
 
 // Notifications change frequently - isolated
 function NotificationsProvider({ children }) {
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [notifications, setNotifications] = useState<Array<Notification>>([]);
 
   const value = useMemo(() => ({
     notifications,
@@ -447,7 +447,7 @@ async function getBudgetsWithExpenses(userId: string) {
     .get();
 
   // Group expenses by budget
-  const expensesByBudget = new Map<string, Expense[]>();
+  const expensesByBudget = new Map<string, Array<Expense>>();
   expensesSnapshot.docs.forEach((doc) => {
     const expense = transformExpense(doc);
     const existing = expensesByBudget.get(expense.budgetId) || [];

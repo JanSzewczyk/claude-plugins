@@ -321,7 +321,7 @@ export function transformUser(apiUser: ApiUser): User {
   };
 }
 
-export function transformUsers(apiUsers: ApiUser[]): User[] {
+export function transformUsers(apiUsers: Array<ApiUser>): Array<User> {
   return apiUsers.map(transformUser);
 }
 ```
@@ -373,7 +373,7 @@ describe("transformUser", () => {
 
 describe("transformUsers", () => {
   test("transforms an array of API users", () => {
-    const apiUsers: ApiUser[] = [
+    const apiUsers: Array<ApiUser> = [
       {
         user_id: "1",
         first_name: "Alice",

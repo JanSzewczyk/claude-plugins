@@ -11,7 +11,7 @@ import { TypingText } from "@szum-tech/design-system";
 | Prop | Type | Required | Default |
 |---|---|---|---|
 | `text` | `string` | no | — |
-| `texts` | `string[]` | no | — |
+| `texts` | `Array<string>` | no | — |
 | `speed` | `number` | no | — |
 | `delay` | `number` | no | — |
 | `showCursor` | `boolean` | no | — |

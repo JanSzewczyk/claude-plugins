@@ -10,7 +10,7 @@ import { WordRotate } from "@szum-tech/design-system";
 ## Props
 | Prop | Type | Required | Default |
 |---|---|---|---|
-| `words` | `string[]` | yes | — |
+| `words` | `Array<string>` | yes | — |
 | `duration` | `number` | no | — |
 | `animationStyle` | `WordRotateAnimationStyle` | no | — |
 | `loop` | `boolean` | no | — |
