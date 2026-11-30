@@ -653,8 +653,14 @@ skills, from `MAP.md`: `nextjs-tester` 70.5 → 56.3 KB, `database-architect` 44
 tool: Vercel's eval found a skill the agent must decide to invoke used in about half the cases (D15),
 so the topics most tasks touch stay preloaded.
 
-**Evidence.** Paired `claude plugin eval` runs of `plugins/nextjs/evals/agent-*` on the commit
-before the split and after it; the result is in the pull request that made the change.
+**Evidence.** Paired `claude plugin eval` runs of `evals/nextjs-agents/` (2026-11-30, Sonnet,
+three cases × three runs, `nextjs:nextjs-developer` writing the file) on the commit before the split
+and after it: overall score 0.97 → 0.99. Server action 0.92 → 0.96 (`z.coerce` for the limit 1/3 →
+2/3, every other check 3/3 in both); env and logging 1.0 in both, so those two cases do not yet tell
+the layouts apart. Run cost $1.80 → $1.94: loading a skill on demand adds a turn, so a short task
+does not get cheaper; the saving is the smaller start for tasks that do not touch logging or env.
+In a smoke run the developer loaded `loglayer-rules` with the Skill tool unprompted. n=3 per case,
+so read it as "no regression", not as a gain.
 
 **Revisit when** the evals show an on-demand skill skipped on tasks that need it (preload it again),
 or another knowledge skill passes about 20 KB.

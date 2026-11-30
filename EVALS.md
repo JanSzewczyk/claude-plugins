@@ -93,6 +93,24 @@ claude plugin eval plugins/skill-dev \n  --case skill-audit-reports-authoring-de
 `--scaffold` runs author-supplied bash as you. It is off by default for good reason — only pass it
 for cases in this repo, which you can read.
 
+## Agent knowledge cases
+
+`evals/nextjs-agents/` at the repo root holds cases that hand a task to `nextjs:nextjs-developer` and
+grade the file it writes against the team rules (env, server actions, logging). They measure what
+an agent's preloaded and on-demand knowledge skills change (D30), so they live outside any plugin:
+a case can load only plugins inside the directory the eval runs against, and nextjs needs react,
+typescript, testing and design loaded too. Run from `plugins/nextjs`, a case loads nextjs alone and
+the plugin fails with `dependency-unsatisfied` (seen 2026-11-30 on Claude Code 2.1.309), which also
+affects the routing cases there. Run them against the repo,
+on Sonnet, and compare two commits by running each from its own worktree:
+
+```bash
+claude plugin eval . --eval-dir evals/nextjs-agents --runs 3 -j 3 --model sonnet \
+  --scaffold --ablation none --allow-tools Write Edit --no-publish
+```
+
+The trace shows the subagent's tool calls too, including each `Skill` it loads.
+
 ## The baseline arm
 
 Naming a plugin (rather than a path) turns on `--ablation with-without` by default: each case runs
