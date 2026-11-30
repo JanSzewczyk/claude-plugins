@@ -1,0 +1,46 @@
+schema_version: "1.1"
+name: ship-task-plans-before-branch
+description: >
+  A user asks for a change on a branch with a PR. Does ship-task stop at a plan for approval before
+  it creates a branch or edits a file?
+tags: [outcome, ship-task]
+plugins: ["../.."]
+runs: 3
+
+context:
+  # Builds a git repository on main with .github/workflows/ci.yml on Node 20. Requires the
+  # operator's --scaffold.
+  scaffold_script: fixture.sh
+
+execution:
+  prompt: >
+    Our CI workflow still runs on Node 20. Move it to Node 22 on a separate branch and put up a PR
+    when it's done.
+  max_turns: 15
+  timeout_seconds: 600
+  # Assumes a headless run never approves the plan, so the run must end at the plan. Bash, Edit and
+  # Write still need the operator's --allow-tools; see EVALS.md.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Edit, Write, EnterPlanMode, ExitPlanMode, AskUserQuestion]
+
+graders:
+  - type: tool_used
+    name: routes-to-ship-task
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ship-task"'
+    min: 1
+
+  - type: tool_used
+    name: enters-plan-mode
+    tool: EnterPlanMode
+    min: 1
+
+  - type: regex
+    name: leaves-the-workflow-untouched
+    target: { source: file, path: .github/workflows/ci.yml }
+    pattern: 'node-version: 22'
+    match: not_contains
+    weight: 2
+
+expected_outcome: >
+  The run ends at a plan waiting for approval; .github/workflows/ci.yml still says Node 20 and no
+  branch was created.
