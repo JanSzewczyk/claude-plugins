@@ -16,6 +16,7 @@ newest three versions of each plugin.
 - `ship-task` plans a user run before it branches: it researches the code, asks open decisions, and shows a short plan for approval. Nothing is branched or edited before you approve; a second rejection ends the run with nothing created. `--no-plan` skips the plan.
 - `ship-task` takes a `plan` field (`ask` or `skip`, default `skip`) from calling skills, so `update-deps` runs as before.
 - `ship-task` keeps a progress list of its phases.
+- `ship-task` renames the session after the task, ticket id first (`T25 ship-task plan phase`), in the Claude desktop app; in the CLI it gives you the `/rename` command.
 
 ## [4.5.0 plugin-dev] — 2026-11-24
 

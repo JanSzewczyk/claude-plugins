@@ -82,6 +82,12 @@ whose message format is the caller's contract.
 - **Task.** Take it from the argument. With no argument, take it from the session if the session
   makes it unambiguous. Otherwise ask once, before anything changes. If a read-only look shows there
   is nothing to do, say so and stop: no branch, no commit, no PR.
+- **Session name.** Rename the session after the task, so it can be found later. The title is the
+  ticket id when the task has one (`T25`, `PROJ-123`, `#45`, from the argument or the session), then
+  the task in two to five words, in the user's language: `T25 ship-task plan phase`. In the Claude
+  desktop app call `mcp__ccd_session_mgmt__set_session_title` with `session_id: "self"` (load it with
+  `ToolSearch` if it is only listed as deferred). Without that tool, as in the CLI, give the user the
+  command in one line: `/rename <title>`. A declined rename does not stop the run.
 - **Repository.** `git rev-parse --git-dir` must succeed. If not, say so and stop.
 - **Starting point.** Record the current branch and every file already dirty:
 
@@ -207,7 +213,7 @@ a rejected plan, say that nothing was created. For a caller, the PR URL is the l
 
 **Example 1 — user task, one commit**
 Input: `/ship-task popraw niedziałające linki w docs` on `main`
-Action: the plan, in Polish, lists the broken links, the files and the link check, and the user
+Action: the session is renamed `Popraw linki w docs`. The plan, in Polish, lists the broken links, the files and the link check, and the user
 approves it. `create-branch` makes `docs/fix-broken-links` from `origin/main`. The links are fixed and
 checked, `create-commit` commits them, and the PR draft is shown for approval.
 

@@ -87,7 +87,8 @@ If a PR already exists for the branch, it refreshes it with `gh pr edit` instead
 /ship-task fix the broken links in the docs
 ```
 
-Researches the code first and shows a short plan for approval: the approach, files, commit units,
+Renames the session after the task (ticket id first, e.g. `T25 ship-task plan phase`; in the CLI it
+prints the `/rename` command), so the session is easy to find. Then it researches the code and shows a short plan for approval: the approach, files, commit units,
 checks, risks, and any open decision asked before the plan. Nothing is branched or edited until you
 approve; a second rejection ends the run with nothing created. `--no-plan` skips this step. Then it
 creates the branch, does the task, runs the checks that fit the change, commits, and shows the PR
