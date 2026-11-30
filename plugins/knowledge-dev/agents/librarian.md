@@ -22,7 +22,7 @@ are given by id.
 
 ## Input
 
-A note id such as `tooling/python/uv/keep-dev-tools-in-dependency-groups`. If you are given several,
+A note id such as `python/uv/keep-dev-tools-in-dependency-groups`. If you are given several,
 review only the first and say the others need their own instance.
 
 ## Procedure

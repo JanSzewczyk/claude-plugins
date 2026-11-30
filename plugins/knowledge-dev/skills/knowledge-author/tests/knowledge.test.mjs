@@ -592,6 +592,13 @@ describe("move", () => {
     assert.equal(readdirSync(join(root, "knowledge/testing/builders")).includes("principles"), false);
   });
 
+  test("drops a broader glob once only moved notes matched it", () => {
+    setTarget("builder-factory", { include: ["testing/builders/principles/*", "testing/**/mimicry-js/**", "testing/**/factory-boy/**"] });
+    move(root, "testing/builders/typescript/mimicry-js", "typescript/mimicry-js");
+    const target = JSON.parse(readFileSync(join(root, "knowledge/targets.json"), "utf8")).targets.find((t) => t.skill.endsWith("/builder-factory"));
+    assert.deepEqual(target.include, ["testing/builders/principles/*", "typescript/mimicry-js/**", "testing/**/factory-boy/**"]);
+  });
+
   test("rewrites an id quoted in another note's body", () => {
     edit(note("testing/storybook/portal-content-via-screen"), "## Why", "## Why\n\nSee `testing/principles/query-like-a-user`.");
     move(root, "testing/principles", "principles/testing");
