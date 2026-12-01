@@ -28,7 +28,7 @@ if (count >= 50) return [limitExceededError(50), null];
 // features/invoices/server/permissions.ts
 import "server-only";
 
-export async function canCreateInvoice(ownerId: string): Promise<ServiceResult<void>> {
+export async function canCreateInvoice(ownerId: string): Promise<[ServiceError, null] | [null, undefined]> {
   const [error, count] = await countInvoices({ ownerId });
   if (error) return [error, null];
   return count >= INVOICE_LIMIT ? [limitExceededError(INVOICE_LIMIT), null] : [null, undefined];

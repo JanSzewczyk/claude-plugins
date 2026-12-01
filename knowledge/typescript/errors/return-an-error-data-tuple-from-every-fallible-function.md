@@ -1,6 +1,6 @@
 ---
 title: Return an [error, data] tuple from every function whose work can fail
-summary: A function that does I/O, calls an API or parses input returns Result<T> and never throws across its boundary.
+summary: Code that does I/O, calls an API or parses input returns [ServiceError, null] | [null, T]; it never throws.
 impact: high
 applies: [typescript]
 sources: [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html#control-flow-analysis-for-destructured-discriminated-unions, https://go.dev/blog/errors-are-values]
@@ -8,7 +8,7 @@ sources: [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-
 
 ## Rule
 
-Type every exported function whose work can fail for a reason the caller must handle (a request, a query, a file, parsing outside input) as `Promise<Result<T>>`, with `type Result<T, E extends ServiceError<string> = ServiceError> = [E, null] | [null, T]` declared once in the project. Wrap every call that can throw in one `try`, returning `[null, data]` on success and the caught error mapped onto the project's error type on failure; a function that only calls Result-returning functions passes their error on unchanged. Never let an exception cross the function's boundary.
+Type every exported function whose work can fail for a reason the caller must handle (a request, a query, a file, parsing outside input) as `Promise<[ServiceError, null] | [null, T]>`, writing the tuple union in the signature. Wrap every call that can throw in one `try`, returning `[null, data]` on success and the caught error mapped onto the project's error type on failure; a function that only calls tuple-returning functions passes their error on unchanged. Never let an exception cross the function's boundary.
 
 ## Why
 
@@ -25,7 +25,7 @@ export async function loadThing(input: ThingInput): Promise<Thing> {
 ## Correct
 
 ```ts
-export async function loadThing(input: ThingInput): Promise<Result<Thing>> {
+export async function loadThing(input: ThingInput): Promise<[ServiceError, null] | [null, Thing]> {
   try {
     return [null, await callThatCanFail(input)];
   } catch (error) {

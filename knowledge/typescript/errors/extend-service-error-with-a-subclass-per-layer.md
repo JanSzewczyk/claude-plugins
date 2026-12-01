@@ -34,5 +34,5 @@ export class PaymentError extends ServiceError<PaymentErrorCode> {
   }
 }
 
-export async function charge(input: ChargeInput): Promise<Result<Charge, PaymentError | ServiceError>> { … }
+export async function charge(input: ChargeInput): Promise<[PaymentError | ServiceError, null] | [null, Charge]> { … }
 ```
