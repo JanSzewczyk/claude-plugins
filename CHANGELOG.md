@@ -9,6 +9,18 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.2.2 firebase] — 2026-12-01
+
+### Changed
+
+- `firebase-firestore` and `database-architect` write query return types as `[ServiceError, null] | [null, T]` instead of `Result<T>`.
+
+## [1.0.10 product-management] — 2026-12-01
+
+### Changed
+
+- The `prd-spec` TDD template types server actions as `ActionResponse<T>`, matching `nextjs-server-action-rules`, instead of `Result<T, ServiceError>`.
+
 ## [1.7.3 typescript] — 2026-12-01
 
 ### Changed
@@ -34,6 +46,7 @@ newest three versions of each plugin.
 
 - `env-rules` is built from the T3 Env notes at their new knowledge path `typescript/react/nextjs/t3-env/`; each rule now lists `react` among the technologies it applies to. The rules are unchanged.
 - `nextjs-rules` shows the permission check returning `[ServiceError, null] | [null, undefined]` instead of `ServiceResult<void>`.
+- `setup-app-infrastructure` no longer exports a `Result` alias from `service-error.ts`; `withRetry` and the examples use the tuple union, and `generate-feature-package` lists the tuple type per layer.
 
 ## [1.3.2 shared-rules] — 2026-11-30
 
@@ -41,6 +54,7 @@ newest three versions of each plugin.
 
 - `nextjs-env.md` is rebuilt after the T3 Env notes moved to `typescript/react/nextjs/t3-env/`; each rule now lists `react` among the technologies it applies to. The rules are unchanged; projects that synced the file see it as an update.
 - `nextjs-error-handling.md` and `feature-architecture.md` use the plain `[error, data]` tuple type instead of `Result<T>`; `nextjs-error-handling.md` also carries the optional rule on naming it.
+- `db-patterns.md` drops the `SupabaseServiceResult` and `ServiceResult` aliases for the tuple union.
 
 ## [2.2.1 nextjs] — 2026-11-30
 

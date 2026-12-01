@@ -66,9 +66,6 @@ export class ServiceError<Extra extends string = never> extends Error {
   }
 }
 
-/** What every function that can fail returns: the error or the data, never both. */
-export type Result<T, E extends ServiceError<string> = ServiceError> = [E, null] | [null, T];
-
 /*
  * Extending the template, in the file of the layer that needs it:
  *
@@ -81,7 +78,7 @@ export type Result<T, E extends ServiceError<string> = ServiceError> = [E, null]
  *   }
  * }
  *
- * export async function charge(input: ChargeInput): Promise<Result<Charge, PaymentError | ServiceError>> { … }
+ * export async function charge(input: ChargeInput): Promise<[PaymentError | ServiceError, null] | [null, Charge]> { … }
  */
 
 /**

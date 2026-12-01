@@ -78,7 +78,7 @@ type ExampleEntity = {
 
 ```typescript
 // Server Action
-async function createEntity(input: CreateEntityInput): Promise<Result<Entity, ServiceError>>
+async function createEntity(input: CreateEntityInput): ActionResponse<Entity>
 
 // Route Handler
 GET /api/entities → Array<Entity>

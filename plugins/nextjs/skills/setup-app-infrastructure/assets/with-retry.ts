@@ -1,5 +1,5 @@
 import { createLogger } from "~/lib/logger";
-import type { Result, ServiceError } from "~/lib/service-error";
+import type { ServiceError } from "~/lib/service-error";
 
 const log = createLogger({ module: "retry" });
 
@@ -18,10 +18,10 @@ const DEFAULTS: RetryOptions = { maxAttempts: 3, baseDelayMs: 500, maxDelayMs: 1
  * Wrap only reads and writes that carry an idempotency key generated outside `fn`.
  */
 export async function withRetry<T, E extends ServiceError<string> = ServiceError>(
-  fn: () => Promise<Result<T, E>>,
+  fn: () => Promise<[E, null] | [null, T]>,
   context: { operation: string } & Record<string, unknown>,
   options: Partial<RetryOptions> = {}
-): Promise<Result<T, E>> {
+): Promise<[E, null] | [null, T]> {
   const { maxAttempts, baseDelayMs, maxDelayMs, jitter } = { ...DEFAULTS, ...options };
 
   for (let attempt = 1; ; attempt++) {

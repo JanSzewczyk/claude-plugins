@@ -62,18 +62,18 @@ type Update[Entity]Input = Partial<Omit<[Entity], 'id' | 'userId' | 'createdAt'>
 // src/features/[feature-name]/actions/create-[entity].ts
 async function create[Entity](
   input: Create[Entity]Input
-): Promise<Result<[Entity], ServiceError>>
+): ActionResponse<[Entity]>
 
 // src/features/[feature-name]/actions/update-[entity].ts
 async function update[Entity](
   id: string,
   input: Update[Entity]Input
-): Promise<Result<[Entity], ServiceError>>
+): ActionResponse<[Entity]>
 
 // src/features/[feature-name]/actions/delete-[entity].ts
 async function delete[Entity](
   id: string
-): Promise<Result<void, ServiceError>>
+): ActionResponse<null>
 ```
 
 ### Route Handlers (if needed)
@@ -117,6 +117,6 @@ match /[entities]/{entityId} {
 | Validation    | Zod schema at Server Action boundary; return `ServiceError` with code `VALIDATION_ERROR` |
 | Not found     | Return `ServiceError` with code `NOT_FOUND`                                              |
 | Unauthorized  | Return `ServiceError` with code `UNAUTHORIZED`                                           |
-| Server Action | Return `Result<T, ServiceError>`; never throw                                            |
+| Server Action | Return `ActionResponse<T>`; services below return `[ServiceError, null] \| [null, T]`; never throw |
 | UI            | Display via toast notification on error; optimistic updates with rollback                |
 | Network       | Handle with error boundary + retry option                                                |
