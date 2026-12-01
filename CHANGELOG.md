@@ -14,6 +14,7 @@ newest three versions of each plugin.
 ### Changed
 
 - The mimicry-js rule on placing generators at field level is rated high instead of critical in `builder-rules-ts`, `builder-factory` and `unit-testing`: a misplaced generator fails the test, it does not pass silently.
+- `typescript-rules` writes fallible return types as the plain tuple `[ServiceError, null] | [null, T]` instead of a `Result<T>` alias; naming the tuple with one `Result` alias in the error module is now an optional low rule.
 
 ## [3.4.2 python] — 2026-12-01
 
@@ -32,12 +33,14 @@ newest three versions of each plugin.
 ### Changed
 
 - `env-rules` is built from the T3 Env notes at their new knowledge path `typescript/react/nextjs/t3-env/`; each rule now lists `react` among the technologies it applies to. The rules are unchanged.
+- `nextjs-rules` shows the permission check returning `[ServiceError, null] | [null, undefined]` instead of `ServiceResult<void>`.
 
 ## [1.3.2 shared-rules] — 2026-11-30
 
 ### Changed
 
 - `nextjs-env.md` is rebuilt after the T3 Env notes moved to `typescript/react/nextjs/t3-env/`; each rule now lists `react` among the technologies it applies to. The rules are unchanged; projects that synced the file see it as an update.
+- `nextjs-error-handling.md` and `feature-architecture.md` use the plain `[error, data]` tuple type instead of `Result<T>`; `nextjs-error-handling.md` also carries the optional rule on naming it.
 
 ## [2.2.1 nextjs] — 2026-11-30
 

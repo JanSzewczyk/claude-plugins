@@ -26,7 +26,7 @@ export async function getThing(id: string): Promise<Thing> {
 ## Correct
 
 ```ts
-async function request<T>(resource: string, path: string, init: RequestInit, parse: (body: unknown) => T): Promise<Result<T>> {
+async function request<T>(resource: string, path: string, init: RequestInit, parse: (body: unknown) => T): Promise<[ServiceError, null] | [null, T]> {
   const timeout = AbortSignal.timeout(5_000);
   try {
     const response = await fetch(`${API_URL}${path}`, { ...init, signal: init.signal ? AbortSignal.any([init.signal, timeout]) : timeout });
@@ -37,7 +37,7 @@ async function request<T>(resource: string, path: string, init: RequestInit, par
   }
 }
 
-export function getThing(id: string): Promise<Result<Thing>> {
+export function getThing(id: string): Promise<[ServiceError, null] | [null, Thing]> {
   return request("Thing", `/things/${id}`, { method: "GET" }, ThingSchema.parse);
 }
 ```

@@ -1,6 +1,6 @@
 ---
-title: Return an error from a Result function without logging it
-summary: A function that returns a Result never logs the error in it, caught or passed on; logging is its caller's job.
+title: Return an error from a tuple-returning function without logging it
+summary: A function returning an [error, data] tuple never logs its error, caught or passed on; its caller logs.
 impact: medium
 applies: [typescript]
 implements: principles/logging/log-an-error-once-where-it-is-handled
@@ -8,7 +8,7 @@ implements: principles/logging/log-an-error-once-where-it-is-handled
 
 ## Rule
 
-A function that returns a `Result` never logs the error it returns, neither one it caught nor one it passes on.
+A function that returns an `[error, data]` tuple never logs the error it returns, neither one it caught nor one it passes on.
 
 ## Why
 
