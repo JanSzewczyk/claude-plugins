@@ -1,7 +1,7 @@
 ---
 title: Keep plugin.json in .claude-plugin/ and every component at the plugin root
 summary: The manifest is .claude-plugin/plugin.json; skills/, agents/ and hooks/ sit beside .claude-plugin/, never in it.
-impact: critical
+impact: high
 applies: [claude-code]
 sources: [https://code.claude.com/docs/en/plugins-reference]
 ---

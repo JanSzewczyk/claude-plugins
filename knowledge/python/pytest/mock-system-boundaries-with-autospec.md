@@ -3,6 +3,7 @@ title: Mock only system boundaries, and create every mock with autospec
 summary: Mock HTTP and queues, not your own logic; autospec makes a mock reject calls the real object would.
 impact: high
 applies: [python, pytest]
+implements: principles/testing/strategy/mock-only-what-you-cannot-run
 sources: [https://docs.python.org/3/library/unittest.mock.html#autospeccing, https://lundberg.github.io/respx/, https://github.com/getsentry/responses]
 ---
 
