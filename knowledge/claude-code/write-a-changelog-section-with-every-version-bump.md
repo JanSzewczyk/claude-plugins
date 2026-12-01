@@ -3,6 +3,7 @@ title: Add a CHANGELOG.md section for every version you bump, in a heading tools
 summary: One `## [<version> <plugin>] — <date>` section per bumped plugin, grouped Added, Changed, Fixed or Removed.
 impact: high
 applies: [claude-code]
+implements: principles/documentation/record-public-changes-in-a-keep-a-changelog-file
 sources: [https://keepachangelog.com/en/1.1.0/]
 ---
 

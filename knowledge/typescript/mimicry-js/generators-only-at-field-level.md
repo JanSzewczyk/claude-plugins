@@ -1,7 +1,7 @@
 ---
 title: Place mimicry-js generators directly as field values, use Faker inside arrow functions
 summary: oneOf, int, sequence and friends resolve only at field level; inside () => they return a descriptor, not a value.
-impact: critical
+impact: high
 applies: [typescript, mimicry-js]
 sources: [https://github.com/Stivooo/mimicry-js]
 ---

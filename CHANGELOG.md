@@ -9,6 +9,24 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.7.3 typescript] — 2026-12-01
+
+### Changed
+
+- The mimicry-js rule on placing generators at field level is rated high instead of critical in `builder-rules-ts`, `builder-factory` and `unit-testing`: a misplaced generator fails the test, it does not pass silently.
+
+## [3.4.2 python] — 2026-12-01
+
+### Changed
+
+- `pytest-rules` rebuilt after the rule on mocking system boundaries was linked to the principle it implements. The rules are unchanged.
+
+## [4.5.3 plugin-dev] — 2026-12-01
+
+### Changed
+
+- The rule on keeping plugin.json in .claude-plugin/ is rated high instead of critical in `marketplace-creator`, `plugin-creator`, `plugin-release` and `plugin-setup`: a misplaced manifest fails to load, it does not fail silently.
+
 ## [2.2.2 nextjs] — 2026-11-30
 
 ### Changed
