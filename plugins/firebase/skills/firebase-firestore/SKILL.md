@@ -27,7 +27,7 @@ and the tuple return pattern. This file holds the rules; detailed code lives in 
 
 1. **Define types** with the lifecycle pattern (Base → Firestore → Application → DTOs).
 2. **Write a transform** that converts a Firestore document to the application type (Timestamp → Date).
-3. **Implement queries** returning `Promise<Result<Data>>`: `[ServiceError, null]` or `[null, data]`.
+3. **Implement queries** returning `Promise<[ServiceError, null] | [null, Data]>`.
 4. **Handle errors** via `ServiceError` + `categorizeServiceError()`, logging structured context at every
    error point.
 5. **Cover edge cases** — empty input, not found, permission denied.
@@ -50,7 +50,7 @@ type UpdateResourceDto = UpdateDto<ResourceBase>;                     // 5. upda
 
 ## Error Handling
 
-> **Contract:** `ServiceError`, `Result<T>` and `categorizeServiceError()` are the project's own
+> **Contract:** `ServiceError` and `categorizeServiceError()` are the project's own
 > (`lib/service-error.ts`, rules in `typescript-rules`). This skill only adds the Firestore code mapping
 > ([errors.md](./references/errors.md)); consumers branch on the flags without knowing the backend is Firestore.
 

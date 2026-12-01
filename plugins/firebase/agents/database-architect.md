@@ -1,7 +1,7 @@
 ---
 name: database-architect
-version: 1.2.2
-lastUpdated: 2026-11-30
+version: 1.2.3
+lastUpdated: 2026-12-01
 author: Szum Tech Team
 related-agents: [nextjs-developer, code-reviewer, library-updater]
 description: Design Firestore data models, optimize database queries, plan safe data migrations, and manage type-safe database patterns using tuple error handling and ServiceError. Use proactively when features require Firestore data storage, query performance needs improvement, or schema migrations are needed.
@@ -91,7 +91,7 @@ See `db-migration` skill for migration script templates.
 
 ### 6. Error Handling
 
-Return `Result<T>` tuples on the project's `ServiceError` template (error rules in `typescript-rules`); map Firestore codes as `firebase-firestore` shows.
+Return `[ServiceError, null] | [null, T]` tuples on the project's `ServiceError` template (error rules in `typescript-rules`); map Firestore codes as `firebase-firestore` shows.
 
 ## Design Process
 

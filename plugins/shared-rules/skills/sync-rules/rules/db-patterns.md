@@ -28,12 +28,12 @@ DB functions never call other DB functions. If two SQL operations must be atomic
 ```ts
 // DB layer
 import { db, type DbClient } from "~/lib/supabase/db";
-import { categorizeSupabaseError, SupabaseServiceError, type SupabaseServiceResult } from "~/lib/supabase/errors";
+import { categorizeSupabaseError, SupabaseServiceError } from "~/lib/supabase/errors";
 
 // Service layer (mutations)
 import { withTransaction } from "~/lib/supabase/db";
 import { categorizeSupabaseError } from "~/lib/supabase/errors";
-import { type BaseServiceError, type ServiceResult } from "~/lib/services/errors";
+import { type BaseServiceError } from "~/lib/services/errors";
 
 // Service layer (reads)
 import * as React from "react";
@@ -126,7 +126,7 @@ export async function update{Entity}({
   id: string;
   updateInput: Pick<{Entity}, "name" | "description" | "items">;
   dbClient?: DbClient;
-}): Promise<SupabaseServiceResult<{Entity}>>
+}): Promise<[SupabaseServiceError, null] | [null, {Entity}]>
 ```
 
 Parameter types are **derived from the Drizzle type**, never hand-written:
@@ -150,7 +150,7 @@ export async function create{Entity}({
   {parentId}: string;
   create{Entity}Data: Pick<{Entity}, "name" | "description" | "items">;
   dbClient?: DbClient;
-}): Promise<SupabaseServiceResult<{Entity}>> {
+}): Promise<[SupabaseServiceError, null] | [null, {Entity}]> {
   try {
     const [row] = await dbClient.insert({entities}).values({ {parentId}, ...create{Entity}Data }).returning();
 
@@ -195,7 +195,7 @@ export async function get{Entity}ById({
 }: {
   {entity}Id: string;
   dbClient?: DbClient;
-}): Promise<SupabaseServiceResult<{Entity}>> {
+}): Promise<[SupabaseServiceError, null] | [null, {Entity}]> {
   try {
     const [{entity}] = await dbClient.select().from({entities}).where(eq({entities}.id, {entity}Id));
     if (!{entity}) return [SupabaseServiceError.notFound("{Entity}"), null];
@@ -340,8 +340,8 @@ const [createErr, {entity}] = await create{Entity}Db({
 
 | Layer | Return type | Import |
 |-------|------------|--------|
-| DB queries / mutations | `SupabaseServiceResult<T>` = `[SupabaseServiceError, null] \| [null, T]` | `~/lib/supabase/errors` |
-| Service reads | `SupabaseServiceResult<T>` wrapped in `React.cache()` | same |
-| Service mutations | `ServiceResult<BaseServiceError, T>` | `~/lib/services/errors` |
+| DB queries / mutations | `[SupabaseServiceError, null] \| [null, T]` | `~/lib/supabase/errors` |
+| Service reads | `[SupabaseServiceError, null] \| [null, T]`, wrapped in `React.cache()` | same |
+| Service mutations | `[BaseServiceError, null] \| [null, T]` | `~/lib/services/errors` |
 
-`ServiceResult` is the same tuple shape. The distinction is that mutations use the wider `BaseServiceError` (service layer can surface non-DB errors like permission failures).
+Every layer writes the tuple union in its signature, with no `Result` alias. The distinction is that mutations use the wider `BaseServiceError` (service layer can surface non-DB errors like permission failures).

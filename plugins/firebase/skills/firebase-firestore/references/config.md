@@ -177,7 +177,7 @@ export type UpdateDto<T> = Partial<{
 
 ## Error Utilities
 
-`ServiceError`, `Result<T>` and `categorizeServiceError` live in `lib/service-error.ts`, not in `lib/firebase`.
+`ServiceError` and `categorizeServiceError` live in `lib/service-error.ts`, not in `lib/firebase`.
 Add the Firestore code mapping from [errors.md](./errors.md) to its `categorizeServiceError`.
 
 ## Usage in Features
@@ -191,7 +191,7 @@ import "server-only";
 import { FieldValue } from "firebase-admin/firestore";
 
 import { db } from "~/lib/firebase";
-import { categorizeServiceError, ServiceError, type Result } from "~/lib/service-error";
+import { categorizeServiceError, ServiceError } from "~/lib/service-error";
 import { createLogger } from "~/lib/logger";
 
 import type {
@@ -223,7 +223,7 @@ function transformToBudget(
 // Query functions...
 export async function getBudgetById(
   id: string,
-): Promise<Result<Budget>> {
+): Promise<[ServiceError, null] | [null, Budget]> {
   // ... implementation
 }
 ```
@@ -309,7 +309,7 @@ export type {
 ```typescript
 // In feature modules
 import { db } from "~/lib/firebase";
-import { categorizeServiceError, ServiceError, type Result } from "~/lib/service-error";
+import { categorizeServiceError, ServiceError } from "~/lib/service-error";
 import type { WithDates, CreateDto } from "~/lib/firebase";
 ```
 

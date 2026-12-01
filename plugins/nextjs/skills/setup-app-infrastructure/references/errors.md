@@ -7,7 +7,7 @@ through `createLogger`). Paths are relative to the source root.
 
 | Copy | To | Holds |
 | --- | --- | --- |
-| `assets/service-error.ts` | `lib/service-error.ts` | `ServiceError` template, factories, `Result<T, E>`, `categorizeServiceError` skeleton |
+| `assets/service-error.ts` | `lib/service-error.ts` | `ServiceError` template, factories, `categorizeServiceError` skeleton |
 | `assets/with-retry.ts` | `lib/with-retry.ts` | `withRetry` for tuple-returning calls: 3 attempts, 500 ms base, 10 s cap, jitter |
 
 Both import with `~/` (`~/lib/logger`, `~/lib/service-error`); change those lines if the files go elsewhere.
@@ -26,8 +26,9 @@ Factories: `validation(message)`, `notFound(resource)`, `alreadyExists(resource)
 `dataCorruption(resource)`, `internal(resource, cause?)`. Anything else:
 `new ServiceError(ServiceErrorCode.EXTERNAL_API, "Payment service unavailable", true, { cause })`.
 
-`Result<T, E extends ServiceError<string> = ServiceError>` is `[E, null] | [null, T]`: the return type of every
-function that can fail.
+Every function that can fail returns `[ServiceError, null] | [null, T]`, written as that tuple union in its
+signature. A project that wants a name for it adds one `Result<T, E>` alias to `lib/service-error.ts` (the
+optional naming rule in `typescript-rules`); the template ships without one.
 
 ## Extend the template
 
@@ -43,7 +44,7 @@ export class PaymentError extends ServiceError<PaymentErrorCode> {
     return new PaymentError(PaymentErrorCode.CARD_DECLINED, "Your card was declined");
   }
 }
-// charge(): Promise<Result<Charge, PaymentError | ServiceError>>
+// charge(): Promise<[PaymentError | ServiceError, null] | [null, Charge]>
 ```
 
 Move a code into the base `ServiceErrorCode` only when callers in several layers branch on it.
@@ -59,9 +60,9 @@ The skeleton maps in this order: abort/timeout, a string `code` on the error, an
 ```ts
 import "server-only";
 
-import { categorizeServiceError, type Result } from "~/lib/service-error";
+import { categorizeServiceError, type ServiceError } from "~/lib/service-error";
 
-export async function loadThing(input: ThingInput): Promise<Result<Thing>> {
+export async function loadThing(input: ThingInput): Promise<[ServiceError, null] | [null, Thing]> {
   try {
     return [null, await callThatCanFail(input)];
   } catch (error) {
@@ -115,4 +116,5 @@ version types. Style it with the project's design system. An error in the root l
 ## Verify
 
 Type-check. Search for `catch` blocks in service and db files that return `[error as Error, null]` or throw,
-for tuple types written out instead of `Result<T>`, and for retry loops written by hand; report them.
+for tuple aliases declared outside `lib/service-error.ts` (`ServiceResult`, `ApiResult`), and for retry loops
+written by hand; report them.

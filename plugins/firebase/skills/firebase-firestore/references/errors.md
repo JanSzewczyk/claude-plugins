@@ -1,6 +1,6 @@
 # Firestore errors: mapping onto ServiceError
 
-The error contract is not defined here. `ServiceError`, `Result<T>` and `categorizeServiceError` come from
+The error contract is not defined here. `ServiceError` and `categorizeServiceError` come from
 the project's `lib/service-error.ts` (copied by `setup-app-infrastructure`); the rules are in `typescript-rules`
 (error tuples, the ServiceError template). This file only fills the Firestore part of `categorizeServiceError`.
 

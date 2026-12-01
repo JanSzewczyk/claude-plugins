@@ -168,14 +168,15 @@ dependencies of its own, importable by any layer.
 
 | Layer                  | Type                                                                     |
 | ----------------------- | -------------------------------------------------------------------------- |
-| DB queries / mutations | tuple result → `[error, null] \| [null, data]`                           |
-| Permissions            | tuple result of `void`                                                   |
-| Service reads          | tuple result — wrap with `React.cache()`                                |
-| Service mutations      | service result (typed error + data)                                     |
+| DB queries / mutations | `[ServiceError, null] \| [null, data]`                                    |
+| Permissions            | `[ServiceError, null] \| [null, undefined]`                               |
+| Service reads          | `[ServiceError, null] \| [null, data]`, wrapped with `React.cache()`      |
+| Service mutations      | `[ServiceError, null] \| [null, data]`                                    |
 | Actions                | typed action response (discriminated `success` union)                   |
 
-Keep the concrete error/action-response contracts (e.g. `ServiceResult`, `ActionResponse`,
-`BaseServiceError`) in shared modules outside the feature, not re-declared per feature.
+Keep the concrete error and action-response contracts (`ServiceError`, `ActionResponse`) in shared modules
+outside the feature, not re-declared per feature. Write the tuple union in signatures; a project that names it
+declares one alias beside `ServiceError`, never one per feature.
 
 ---
 
@@ -333,7 +334,7 @@ functions never call each other — composition happens in `services/`. Wrap rea
 ```ts
 import "server-only";
 
-export async function canAddOrder(ownerId: string): Promise<ServiceResult<void>> {
+export async function canAddOrder(ownerId: string): Promise<[ServiceError, null] | [null, undefined]> {
   if (overLimit) return [limitExceededError(max), null];
   return [null, undefined];
 }

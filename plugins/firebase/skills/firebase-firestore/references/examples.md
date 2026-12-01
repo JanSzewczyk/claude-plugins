@@ -11,7 +11,7 @@ import "server-only";
 import { FieldValue } from "firebase-admin/firestore";
 
 import { db } from "~/lib/firebase";
-import { categorizeServiceError, ServiceError, type Result } from "~/lib/service-error";
+import { categorizeServiceError, ServiceError } from "~/lib/service-error";
 import { createLogger } from "~/lib/logger";
 
 import type {
@@ -58,7 +58,7 @@ function transformToBudget(
  */
 export async function getBudgetById(
   id: string,
-): Promise<Result<Budget>> {
+): Promise<[ServiceError, null] | [null, Budget]> {
   // Input validation
   if (!id?.trim()) {
     const error = ServiceError.validation(
@@ -106,7 +106,7 @@ export async function getBudgetById(
  */
 export async function getBudgetsByUserId(
   userId: string,
-): Promise<Result<Array<Budget>>> {
+): Promise<[ServiceError, null] | [null, Array<Budget>]> {
   if (!userId?.trim()) {
     const error = ServiceError.validation("Invalid userId provided", RESOURCE);
     logger.warn({ errorCode: error.code }, "Validation failed");
@@ -146,7 +146,7 @@ export async function getBudgetsByUserId(
 export async function getBudgetsPaginated(
   userId: string,
   options: { limit?: number; startAfter?: string } = {},
-): Promise<Result<{ budgets: Array<Budget>; hasMore: boolean }>> {
+): Promise<[ServiceError, null] | [null, { budgets: Array<Budget>; hasMore: boolean }]> {
   const { limit = 10, startAfter } = options;
 
   if (!userId?.trim()) {
@@ -195,7 +195,7 @@ export async function getBudgetsPaginated(
  */
 export async function createBudget(
   data: Omit<CreateBudgetDto, "createdAt" | "updatedAt">,
-): Promise<Result<Budget>> {
+): Promise<[ServiceError, null] | [null, Budget]> {
   // Validate required fields
   if (!data.userId?.trim()) {
     return [ServiceError.validation("userId is required", RESOURCE), null];
@@ -242,7 +242,7 @@ export async function createBudget(
 export async function createBudgetWithId(
   id: string,
   data: Omit<CreateBudgetDto, "createdAt" | "updatedAt">,
-): Promise<Result<Budget>> {
+): Promise<[ServiceError, null] | [null, Budget]> {
   if (!id?.trim()) {
     return [ServiceError.validation("id is required", RESOURCE), null];
   }
@@ -291,7 +291,7 @@ export async function createBudgetWithId(
 export async function updateBudget(
   id: string,
   data: UpdateBudgetDto,
-): Promise<Result<Budget>> {
+): Promise<[ServiceError, null] | [null, Budget]> {
   if (!id?.trim()) {
     return [ServiceError.validation("Invalid budget id", RESOURCE), null];
   }
@@ -338,7 +338,7 @@ export async function updateBudget(
 export async function updateBudgetFields(
   id: string,
   fields: Partial<Pick<Budget, "name" | "amount" | "status">>,
-): Promise<Result<true>> {
+): Promise<[ServiceError, null] | [null, true]> {
   if (!id?.trim()) {
     return [ServiceError.validation("Invalid budget id", RESOURCE), null];
   }
@@ -385,7 +385,7 @@ export async function updateBudgetFields(
  */
 export async function deleteBudget(
   id: string,
-): Promise<Result<true>> {
+): Promise<[ServiceError, null] | [null, true]> {
   if (!id?.trim()) {
     return [ServiceError.validation("Invalid budget id", RESOURCE), null];
   }
@@ -423,7 +423,7 @@ export async function deleteBudget(
  */
 export async function deleteUserBudgets(
   userId: string,
-): Promise<Result<number>> {
+): Promise<[ServiceError, null] | [null, number]> {
   if (!userId?.trim()) {
     return [ServiceError.validation("Invalid userId", RESOURCE), null];
   }
@@ -468,7 +468,7 @@ export async function deleteUserBudgets(
  */
 export async function createBudgetsBatch(
   budgets: Array<Omit<CreateBudgetDto, "createdAt" | "updatedAt">>,
-): Promise<Result<Array<Budget>>> {
+): Promise<[ServiceError, null] | [null, Array<Budget>]> {
   if (budgets.length === 0) {
     return [null, []];
   }
@@ -524,7 +524,7 @@ export async function createBudgetsBatch(
 export async function getActiveBudgetsByUser(
   userId: string,
   options: { limit?: number } = {},
-): Promise<Result<Array<Budget>>> {
+): Promise<[ServiceError, null] | [null, Array<Budget>]> {
   const { limit = 20 } = options;
 
   try {
@@ -564,7 +564,7 @@ const EXPENSE_SUBCOLLECTION = "expenses";
  */
 export async function getExpensesByBudget(
   budgetId: string,
-): Promise<Result<Array<Expense>>> {
+): Promise<[ServiceError, null] | [null, Array<Expense>]> {
   if (!budgetId?.trim()) {
     return [ServiceError.validation("Invalid budgetId"), null];
   }
@@ -593,7 +593,7 @@ export async function getExpensesByBudget(
 export async function addExpense(
   budgetId: string,
   data: Omit<CreateExpenseDto, "createdAt" | "updatedAt">,
-): Promise<Result<Expense>> {
+): Promise<[ServiceError, null] | [null, Expense]> {
   try {
     const expenseData: CreateExpenseDto = {
       ...data,
@@ -631,7 +631,7 @@ export async function transferBetweenBudgets(
   fromId: string,
   toId: string,
   amount: number,
-): Promise<Result<true>> {
+): Promise<[ServiceError, null] | [null, true]> {
   if (amount <= 0) {
     return [ServiceError.validation("Amount must be positive", RESOURCE), null];
   }
