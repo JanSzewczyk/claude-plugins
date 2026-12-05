@@ -171,13 +171,13 @@ const store = React.useMemo(
 
 ## my-component.stories.tsx
 
-Check which CSF version the project uses (CSF 3 vs CSF Next) and follow the same pattern. CSF 3 shown:
+CSF 4 factories (Storybook 11). Import the preview with the path the project's existing stories use.
 
 ```tsx
-import type { Meta, StoryObj } from "@storybook/react";
+import preview from "~/.storybook/preview";
 import { Tabs, TabsTrigger, TabsContent } from "./";
 
-const meta = {
+const meta = preview.meta({
   title: "Components/Tabs",
   component: Tabs,
   tags: ["autodocs"],
@@ -185,12 +185,10 @@ const meta = {
     orientation: { control: "select", options: ["horizontal", "vertical"] },
     disabled: { control: "boolean" },
   },
-} satisfies Meta<typeof Tabs>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const TabsStory = meta.story({
+  name: "Tabs",
   render: (args) => (
     <Tabs {...args} defaultValue="tab1">
       <TabsTrigger value="tab1">Tab 1</TabsTrigger>
@@ -199,5 +197,5 @@ export const Default: Story = {
       <TabsContent value="tab2">Content 2</TabsContent>
     </Tabs>
   ),
-};
+});
 ```

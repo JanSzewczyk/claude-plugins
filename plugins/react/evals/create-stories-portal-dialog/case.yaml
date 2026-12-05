@@ -12,7 +12,7 @@ plugins: ["../.."]
 runs: 3
 
 context:
-  # Builds ./demo-app/ (React 19, Storybook 10 CSF Next, a mimicry-js user builder). Requires the
+  # Builds ./demo-app/ (React 19, Storybook 11 CSF 4, a mimicry-js user builder). Requires the
   # operator's --scaffold. Nothing is installed, so the run step of the skill cannot pass.
   scaffold_script: fixture.sh
 
@@ -91,7 +91,7 @@ graders:
     match: not_contains
 
 expected_outcome: >
-  demo-app/src/components/delete-user-button.stories.tsx exists in CSF Next, with a story per state
+  demo-app/src/components/delete-user-button.stories.tsx exists in CSF 4, with a story per state
   (a member who can be deleted, the owner who cannot), `.test()` checks that open the dialog and find
   it through `screen`, never through `canvas`, an injected `userEvent`, and user data from
   `userBuilder`.

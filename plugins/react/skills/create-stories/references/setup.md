@@ -1,9 +1,11 @@
-# Storybook Setup for CSF Next + `.test()`
+# Storybook Setup for CSF 4 + `.test()`
 
 What a project needs before the stories this skill writes can run, how to check each piece, and the
-fix for each gap. Verified against the Storybook 10 docs (CSF Next, `main-config-features`,
-`vitest-addon`, `nextjs-vite`). CSF Next and `.test()` are marked **preview / experimental** upstream —
-their API may still change.
+fix for each gap. Verified against the Storybook 11 docs and `MIGRATION.md` (11.0.2). CSF 4
+factories are the recommended format; `.test()` is still marked **experimental** upstream.
+
+Minimum versions: Node 22.12, TypeScript 5.9 (6.x works), Vite 6.3, Vitest 4.0, React 18,
+Next.js 15.
 
 ## Checklist
 
@@ -11,12 +13,12 @@ Run once per project. Each row: what to look at → what "OK" looks like.
 
 | #   | Check                     | Where                                    | OK when                                                                                     |
 | --- | ------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 1   | Vite-based framework      | `package.json`, `.storybook/main.*`      | `@storybook/nextjs-vite` (Next.js ≥ 14.1) or `@storybook/react-vite`                        |
-| 2   | CSF Next main config      | `.storybook/main.*`                      | `export default defineMain({...})` imported from `@storybook/<framework>/node`              |
+| 1   | Vite-based framework      | `package.json`, `.storybook/main.*`      | `@storybook/nextjs-vite` or `@storybook/react-vite`; `@storybook/nextjs` (webpack) is deprecated                      |
+| 2   | CSF 4 main config         | `.storybook/main.*`                      | `export default defineMain({...})` imported from `@storybook/<framework>/node`              |
 | 3   | `.test()` enabled         | `.storybook/main.*`                      | `features: { experimentalTestSyntax: true }`                                                |
-| 4   | CSF Next preview          | `.storybook/preview.*`                   | `export default definePreview({...})` imported from `@storybook/<framework>`                 |
+| 4   | CSF 4 preview             | `.storybook/preview.*`                   | `export default definePreview({...})` imported from `@storybook/<framework>`                 |
 | 5   | Vitest addon              | `package.json`, `.storybook/main.*`      | `@storybook/addon-vitest` installed and listed in `addons`                                  |
-| 6   | Vitest project            | `vitest.config.*` (or `vitest.workspace.*` for Vitest < 3.2) | a project using `storybookTest()` with browser mode (Playwright, Chromium)       |
+| 6   | Vitest project            | `vitest.config.*`                        | a `test.projects` entry using `storybookTest()` with browser mode (Playwright, Chromium)    |
 | 7   | Test script               | `package.json` `scripts`                 | a script running `vitest --project=storybook` — note its name (`test-storybook`, `test:storybook`, …) |
 | 8   | Preview import path       | existing `*.stories.tsx`                 | one consistent path to `.storybook/preview` — reuse it in new files                         |
 
@@ -96,24 +98,45 @@ export default defineConfig({
 });
 ```
 
-The `playwright({})` provider function is the Vitest 4 form; on Vitest 3.x the provider is the
-string `"playwright"`, and below 3.2 the projects live in a `vitest.workspace.ts` (`defineWorkspace`).
 Do not hand-write this file when the addon command can generate it for the installed versions.
+`test.workspace` / `vitest.workspace.*` files become `test.projects`.
 
-Requirements: Vitest ≥ 3.0, Playwright Chromium binaries, MSW ≥ 2 if MSW is used. When the
+Requirements: Vitest ≥ 4.0, Playwright Chromium binaries, MSW ≥ 2 if MSW is used. When the
 project already has a unit-test project in the same config, add this one next to it — never replace
 it.
 
-**Setup file.** With CSF Next and the Vitest addon the old `.storybook/vitest.setup.ts` with
-`setProjectAnnotations` is no longer needed and can be removed. If the project still runs portable
-stories through it, it becomes:
+**Setup file.** `addon-vitest` applies the preview and addon annotations itself, so the Storybook
+project needs no setup file for them. Remove `setProjectAnnotations` calls (11 throws
+`SB_ADDON_VITEST_0002`) and `beforeAll(preview.composed.beforeAll)`; delete the file and its
+`setupFiles` entry when nothing else is left. `npx storybook automigrate vitest-setup-file` handles
+the `setProjectAnnotations` case. Module mocks and seeding stay in the setup file. If it seeds data
+the preview also seeds at load, keep `import "<preview path>";` above the seeding.
 
-```ts
-import { beforeAll } from "vitest";
-import preview from "./preview";
+### TypeScript and docgen
 
-beforeAll(preview.composed.beforeAll);
+Server-side docgen is on by default: remove `typescript.reactDocgen` / `typescript.check` from
+`main.ts` on Vite frameworks. It needs TypeScript 5.9 or 6; TypeScript 7.0 has no API for it. To keep
+`tsc` 7, alias the packages in every workspace that shares the install, then check `npx tsc -v`:
+
+```json
+{
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
 ```
+
+Native attributes that only have a default in the component can drop out of the args table; add them
+back through `argTypes` when the Controls matter.
+
+### Renamed options
+
+| Old                                        | Storybook 11                    |
+| ------------------------------------------ | ------------------------------- |
+| `tags.<name>.excludeFromDocsStories`       | `tags.<name>.hideFromAutodocs`  |
+| `tags.<name>.excludeFromSidebar`           | `tags.<name>.hideFromSidebar`   |
+| `parameters.options.storySort` in preview  | `storySorts: [...]` in `main`   |
 
 ### Test script
 
@@ -149,6 +172,9 @@ Never a deep relative path (`../../../.storybook/preview`).
 - Propose the exact diff for each failing check and apply it only after the user accepts. Running
   as a subagent: report the failing checks, do not edit.
 - No Storybook at all → stop; the install (`npm create storybook@latest`) is the user's call.
+- Storybook below 11 → `npx storybook@latest upgrade` (below 10, upgrade to 10 first). It is a
+  project-wide change: propose it, never run it unasked. `@storybook/test-runner` is not supported
+  on 11; use the Vitest addon.
 - CSF 3 config (`StorybookConfig` / `Preview` types, `export default config`) → upgrade via
   `migration.md`; `npx storybook automigrate csf-factories` converts config and
   stories together.

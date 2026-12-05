@@ -130,7 +130,7 @@ export const SubmittedForm = meta.story({
       await userEvent.click(canvas.getByRole("button", { name: /sign up/i }));
     });
     await step("Verify submission", async () => {
-      await waitFor(() => expect(args.onSubmit).toHaveBeenCalledOnce());
+      await waitFor(async () => await expect(args.onSubmit).toHaveBeenCalledOnce());
     });
   },
 });

@@ -23,7 +23,8 @@ the Storybook-specific APIs; the rest is plain Vitest / Storybook usage.
   server-action props: `fn(() => ({ success: true }) as unknown as RedirectAction)`.
 - `beforeEach` configures and resets mocks so no state leaks between tests. Meta-level runs before
   every story in the file; a story-level one overrides it. It receives the context, so
-  `beforeEach: async ({ args }) => { args.onSubmit.mockResolvedValue(...) }` works too.
+  `beforeEach: async ({ args }) => { mocked(args.onSubmit).mockResolvedValue(...) }` works too
+  (`mocked` from `storybook/test`).
 
 ## Providers — decorators
 

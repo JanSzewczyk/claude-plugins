@@ -97,7 +97,7 @@ before/after code only where a fix needs it. The reporting rules behind that lay
 
 ### 6. Lock it in with a Storybook test
 
-Add an a11y story/test (CSF Next, owned by the `create-stories` skill) so regressions are caught —
+Add an a11y story/test (CSF 4, owned by the `create-stories` skill) so regressions are caught —
 see the example in [references/examples.md](./references/examples.md#storybook-a11y-story).
 
 ```bash

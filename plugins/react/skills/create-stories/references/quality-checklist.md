@@ -8,8 +8,8 @@ being carried over.
 
 | Check                                                         | If it fails                                   |
 | ------------------------------------------------------------- | --------------------------------------------- |
-| CSF Next (`preview.meta` / `meta.story`, no default export)   | migrate the whole file first (`migration.md`) |
-| Mixed CSF 3 and CSF Next in one file                          | migrate the whole file                        |
+| CSF 4 (`preview.meta` / `meta.story`, no default export)      | migrate the whole file first (`migration.md`) |
+| Mixed CSF 3 and CSF 4 in one file                             | migrate the whole file                        |
 | Preview imported via the project's preview path               | fix the import                                |
 | `title` human-readable and in the project's grouping          | fix                                           |
 | Callback props mocked with `fn()` in `meta.args`              | fix                                           |

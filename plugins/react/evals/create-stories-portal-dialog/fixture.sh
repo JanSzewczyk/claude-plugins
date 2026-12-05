@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a minimal React + Storybook 10 project with one component whose confirmation dialog renders
+# Builds a minimal React + Storybook 11 project with one component whose confirmation dialog renders
 # through a portal, plus a mimicry-js builder for its data. It is the A/B fixture the knowledge base
 # was measured on: the one defect that slipped through trimmed rule sets was asserting the dialog's
 # absence through `canvas`, which always passes because `canvas` never sees the portal.
@@ -25,12 +25,12 @@ cat > package.json <<'FILE'
   },
   "devDependencies": {
     "@faker-js/faker": "^9.9.0",
-    "@storybook/react-vite": "^10.0.0",
-    "@storybook/addon-vitest": "^10.0.0",
+    "@storybook/react-vite": "^11.0.2",
+    "@storybook/addon-vitest": "^11.0.2",
     "mimicry-js": "^1.3.0",
-    "storybook": "^10.0.0",
-    "typescript": "^5.8.0",
-    "vitest": "^3.2.0"
+    "storybook": "^11.0.2",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.0"
   }
 }
 FILE

@@ -115,10 +115,10 @@ data attributes (`data-disabled`, `data-state`, `data-orientation`).
 registration map) or many siblings need independent subscriptions. Create the store in the root
 component so its identity never changes (`useMemo` + `useLazyRef`).
 
-**`*.stories.tsx`** — check the project's CSF version (CSF 3 vs CSF Next) and match it. Title
-`"Components/MyComponent"`; `tags: ["autodocs"]`; define `argTypes` for every variant/size prop; use
-`satisfies Meta<typeof Component>` (never `as`); tag `"test"` for integration-test inclusion,
-`"experimental"` for exclusion.
+**`*.stories.tsx`** — CSF 4 factories (`preview.meta` / `meta.story`, no default export, no
+hand-written `Meta` types). Title `"Components/MyComponent"`; `tags: ["autodocs"]`; define `argTypes`
+for every variant/size prop; tag `"test"` for integration-test inclusion, `"experimental"` for
+exclusion.
 
 ## Path Aliases
 

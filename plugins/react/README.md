@@ -1,6 +1,6 @@
 # react
 
-React development — agents and skills for building modern React 19 user interfaces: the `react-rules` knowledge skill, enabling the React Compiler, Storybook stories with interaction tests in CSF Next, and WCAG accessibility audits. Builds on the **typescript** layer; the **nextjs** layer builds on this one.
+React development — agents and skills for building modern React 19 user interfaces: the `react-rules` knowledge skill, enabling the React Compiler, Storybook stories with interaction tests in CSF 4, and WCAG accessibility audits. Builds on the **typescript** layer; the **nextjs** layer builds on this one.
 
 ## Contents
 
@@ -9,7 +9,7 @@ React development — agents and skills for building modern React 19 user interf
 | Agent                | Description                                                                                                                                                         |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **frontend-expert**  | Build UI components, style with Tailwind CSS, integrate design systems, fix UI bugs. Defaults to Server Components, uses React Compiler.                            |
-| **storybook-tester** | Writes Storybook stories and interaction tests for React components in CSF Next format — play functions, component variants, edge cases, and the `.test()` method. |
+| **storybook-tester** | Writes Storybook stories and interaction tests for React components in CSF 4 format — play functions, component variants, edge cases, and the `.test()` method. |
 
 ### Skills
 
@@ -17,7 +17,7 @@ React development — agents and skills for building modern React 19 user interf
 | ------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | **react-rules**          | — (preloaded)          | Generated background knowledge: React component and hook rules (namespace import, ternary rendering, keys, no manual memoization under the Compiler, hooks, context and hooks folders, stories) |
 | **react-19-compiler**    | `/react-19-compiler`   | Enable and verify the React Compiler, migrate a module off manual memoization, answer "is this useMemo still needed"                    |
-| **create-stories**       | `/create-stories`      | Create or update a component's `.stories.tsx` — setup check, CSF Next stories per state, `.test()` interaction tests, mocking            |
+| **create-stories**       | `/create-stories`      | Create or update a component's `.stories.tsx` — setup check, CSF 4 stories per state, `.test()` interaction tests, mocking            |
 | **accessibility-audit**  | `/accessibility-audit` | WCAG accessibility audits — automated checks, manual review checklists, ARIA patterns                                                    |
 | **storybook-rules**      | — (preloaded)          | Generated background knowledge: the Storybook story and interaction-test rules, preloaded by `storybook-tester` and `nextjs-tester` |
 | **component-test-rules** | — (preloaded)          | Generated background knowledge: test strategy and React Testing Library, Vitest and MSW rules, preloaded by `nextjs-tester`         |
@@ -45,7 +45,7 @@ This also installs **typescript**, **testing** and **design**, whose skills the 
 > "Use storybook-tester to create stories and tests for components/Button.tsx"
 
 The `storybook-tester` runs the `create-stories` procedure: it checks the Storybook setup, writes
-(or updates) CSF Next stories per state with `.test()` interaction tests, runs them, and reports
+(or updates) CSF 4 stories per state with `.test()` interaction tests, runs them, and reports
 what it kept, fixed and added.
 
 **Skills** — invoke directly:
@@ -60,7 +60,7 @@ what it kept, fixed and added.
 | ---------- | --------------- |
 | React      | 19+             |
 | TypeScript | 5.7+            |
-| Storybook  | 10+ (CSF Next)  |
+| Storybook  | 11+ (CSF 4)     |
 
 ## Troubleshooting
 
@@ -69,7 +69,7 @@ what it kept, fixed and added.
 | Agent doesn't pick up project conventions       | Ensure `CLAUDE.md` describes your design system and component layout                                                  |
 | frontend-expert does not know Server Actions    | Server Action patterns live in the **nextjs** plugin — install it in Next.js projects                                 |
 | React Compiler guidance assumes a Next.js setup | The patterns apply to any React 19 toolchain; adapt the build config to your bundler                                  |
-| `npm run test:storybook` fails                  | Verify Storybook 10+ is installed and `experimentalTestSyntax: true` is set in `.storybook/main.ts`                   |
+| `npm run test:storybook` fails                  | Verify Storybook 11+ is installed and `experimentalTestSyntax: true` is set in `.storybook/main.ts`                   |
 | `userEvent` interactions don't work             | **Never import `userEvent`** — destructure it from the test function parameter: `async ({ canvas, userEvent }) => {}` |
 | Accessibility audit misses issues               | Automated checks (axe-core) catch ~30-50% of issues. Always supplement with the manual checklist from the skill       |
 
