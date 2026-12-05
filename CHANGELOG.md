@@ -14,7 +14,10 @@ newest three versions of each plugin.
 ### Changed
 
 - Story skills target Storybook 11 and CSF 4 factories. `create-stories` now expects Storybook 11 and Vitest 4, and its setup check covers the 11 changes: TypeScript 7 needs a TypeScript 6 alias for server docgen, no `setProjectAnnotations` in Vitest setup files, renamed tag options, `storySorts` in main.
-- `storybook-rules`: set up the mock behind a callback arg through `mocked()`.
+
+### Fixed
+
+- `storybook-rules` and `create-stories`: MSW handlers are added with `msw.use()` in `beforeEach` (`msw-storybook-addon` 3). The `parameters.msw` and `mswLoader` setup they taught does not work with CSF 4.
 
 ## [1.1.0 design] — 2026-12-05
 

@@ -72,26 +72,23 @@ export const SessionError = meta.story({
 
 ## Network — MSW
 
-Requires `msw` and `msw-storybook-addon`, registered once in `.storybook/preview.ts`:
+Requires `msw` and `msw-storybook-addon` 3 or newer, registered once in `.storybook/preview.ts`:
 
 ```typescript
-import { initialize, mswLoader } from "msw-storybook-addon";
+import addonMsw from "msw-storybook-addon";
 
-initialize();
-
-export default definePreview({ loaders: [mswLoader] });
+export default definePreview({ addons: [addonMsw()] });
 ```
 
-One story per response, handlers in `parameters.msw.handlers`:
+One story per response, handlers added with `msw.use()` in `beforeEach`. `parameters.msw` and
+`mswLoader` are CSF 3 only:
 
 ```typescript
 import { http, HttpResponse, delay } from "msw";
 
 export const LoadedUsers = meta.story({
-  parameters: {
-    msw: {
-      handlers: [http.get("/api/users", () => HttpResponse.json(userBuilder.many(2)))],
-    },
+  beforeEach({ msw }) {
+    msw.use(http.get("/api/users", () => HttpResponse.json(userBuilder.many(2))));
   },
 });
 ```
