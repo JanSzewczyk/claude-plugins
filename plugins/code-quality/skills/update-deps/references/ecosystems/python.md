@@ -80,6 +80,7 @@ Versions are PEP 440, not always semver. `2024.1` is calendar versioning, and `1
 Then sync.
 
 - **Never run `pipenv update <pkg>`:** it rewrote the package's specifier in `Pipfile` to `"*"`. A bare `pipenv lock` moves every package to the newest version its specifier allows, not only the group at hand.
+- PDM and Pipenv reorder a range (`>=9,<10` becomes `<10,>=9`). That is expected; don't hand-edit it back.
 - **pip-tools:** reuse the flags from the compiled file's header, and recompile files that depend on this one (`-c requirements.txt`) after it.
 
 Before verifying, check that no package changed section. In `pyproject.toml` and `Pipfile` projects this must print nothing (needs Python 3.11+, run from the repository root):
