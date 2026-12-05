@@ -9,7 +9,11 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
-## [3.5.1 code-quality] — 2026-12-05
+## [3.6.0 code-quality] — 2026-12-05
+
+### Added
+
+- `update-deps` ends with a manifest cleanup for Node: it moves packages to the right dependency section and removes overrides that no longer change anything, then verifies and commits.
 
 ### Fixed
 
