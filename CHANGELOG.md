@@ -9,6 +9,22 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [3.7.0 code-quality] — 2026-12-05
+
+### Added
+
+- `update-deps` runs the manifest cleanup for Python, and for Java/JVM (not yet verified), not only for Node.
+- The Python profile checks that no package moved between dependency sections, groups or extras before verifying.
+
+### Changed
+
+- `update-deps` keeps everything specific to an ecosystem in its profile, so a run loads no other ecosystem's commands. The skill description no longer lists tools or libraries.
+
+### Fixed
+
+- Python: outdated and audit commands no longer skip extras and dependency groups, and updates keep the existing version range style.
+- Python: Pipenv updates no longer use `pipenv update <pkg>`, which rewrote the range to `"*"`, and the audit no longer uses `pipenv audit`, which fails without a terminal.
+
 ## [3.6.0 code-quality] — 2026-12-05
 
 ### Added
