@@ -10,7 +10,7 @@ receives a generated rendering. A drift check keeps the renderings honest in CI.
 
 | Skill | Invoke with | Description |
 |-------|-------------|-------------|
-| **knowledge-author** | `/knowledge-author` | Extracts rules from an existing skill or agent into notes, adds or changes a rule, rebuilds the generated files, explains a failing check and lints the base for orphans, near-duplicates and budgets |
+| **knowledge-author** | `/knowledge-author` | Turns an outside source into a reviewed guideline document and then into notes, extracts rules from an existing skill or agent into notes, adds or changes a rule, rebuilds the generated files, explains a failing check and lints the base for orphans, near-duplicates and budgets |
 
 ### Agents
 
@@ -30,6 +30,7 @@ The skill works on a checkout of this repository, not on an installed copy: it r
 ## Usage
 
 ```bash
+/knowledge-author ingest https://example.com/some-docs-page
 /knowledge-author extract plugins/react/skills/create-stories
 /knowledge-author new typescript/storybook/<slug>
 /knowledge-author build
@@ -44,6 +45,10 @@ The script behind it runs without Claude too, from the repo root (Node 22+, no d
 ```bash
 node plugins/knowledge-dev/skills/knowledge-author/scripts/knowledge.mjs check
 ```
+
+`ingest` stops twice for your review in plan mode: first on one guideline document made from the
+source (saved to `knowledge-sources/`), then on the plan that splits it into notes. Nothing under
+`knowledge/` changes before the second approval.
 
 ## How It Works
 

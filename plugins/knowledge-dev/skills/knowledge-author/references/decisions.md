@@ -665,6 +665,32 @@ so read it as "no regression", not as a gain.
 **Revisit when** the evals show an on-demand skill skipped on tasks that need it (preload it again),
 or another knowledge skill passes about 20 KB.
 
+## D31 An outside source becomes a reviewed guideline first, then notes
+
+**Decision.** `ingest` is a mode of `knowledge-author` (2026-12-05). It reads a source, drafts one
+guideline document that the user reviews in plan mode, saves it to `knowledge-sources/<slug>.md`,
+then plans the split into notes, which the user reviews in plan mode before anything under
+`knowledge/` changes. The guideline is concise but complete, with no line limit. The split plan
+names every guideline item once: a new note, a merge, or a drop with its reason (API fact per D9,
+already covered). The notes are the source of truth; the saved guideline is a record of the source
+at the date it was read, and nothing reads or builds from it.
+
+**Why.** A reader can judge whether the knowledge was understood and complete only while it is one
+document; cut into notes, an omission is invisible. Plan mode lets the user comment on single items.
+A source holds mechanics and configuration that D9 keeps out of notes, so filtering shows up in the
+second review as explicit drops, not as silent loss.
+
+**Rejected.** A separate ingest skill: the same commands and extraction steps, two descriptions
+matching the same requests, and more always-on tokens. Saving the document as a guide (D27): its
+fixed sections and required `decides` fit a choice, not a summary of a source. Keeping it only in the
+plan file: the user wants to open it later. A line limit: a source covering several tools would lose
+configuration to meet it.
+
+**Cost.** Two approvals per run. A second copy of the knowledge that no check keeps in step with the
+notes (the drift D1 and D3 avoid elsewhere), bounded by treating it as a dated record.
+
+**Revisit when** the saved guidelines are never opened again, or one is mistaken for current rules.
+
 ## Open questions
 
 Verified neither in the PoC nor in the docs. Settle before relying on them:
