@@ -2,7 +2,7 @@
 title: Label the phases of a long story test with step(), and only of a long one
 summary: Wrap each phase in step() when a test has three or more (fill, submit, verify); leave short tests flat.
 impact: low
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 sources: [https://storybook.js.org/docs/writing-tests/interaction-testing]
 ---
 

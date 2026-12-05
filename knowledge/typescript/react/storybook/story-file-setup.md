@@ -2,8 +2,8 @@
 title: Put a React story next to its component and import the typed preview
 summary: component.stories.tsx beside the component, preview imported through the project's alias, no default export.
 impact: high
-applies: [typescript, react, storybook@>=10]
-implements: principles/testing/storybook/use-csf-next-factories
+applies: [typescript, react, storybook@>=11]
+implements: principles/testing/storybook/use-csf-factories
 sources: [https://storybook.js.org/docs/writing-stories/csf/api]
 ---
 
@@ -16,17 +16,17 @@ Export stories as `meta.story({ ... })` and let TypeScript infer every type.
 
 ## Why
 
-The typed preview is what makes `meta.story()` know the component's props. A story file that
-imports `Meta` from the framework package falls back to CSF 3 and loses `.test()`.
+The typed preview is what makes `meta.story()` know the component's props and the project's addons.
+A deep relative path breaks as soon as the component moves.
 
 ## Incorrect
 
 ```tsx
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 
-const meta = { component: SubmitButton } satisfies Meta<typeof SubmitButton>;
-export default meta;
-export const Primary: StoryObj<typeof meta> = {};
+import { SubmitButton } from "./submit-button";
+
+const meta = preview.meta({ component: SubmitButton });
 ```
 
 ## Correct

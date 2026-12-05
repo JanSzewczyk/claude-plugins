@@ -2,7 +2,7 @@
 title: Query portal content through screen, not canvas
 summary: Dialogs, popovers, tooltips and option lists render into document.body, outside the story root that canvas sees.
 impact: high
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 sources: [https://storybook.js.org/docs/writing-tests/interaction-testing]
 ---
 

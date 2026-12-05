@@ -2,7 +2,7 @@
 title: Attach independent checks to one story with .test(), not separate play stories
 summary: One .test() per independent behaviour; play only for a demo or one flow whose steps depend on each other.
 impact: high
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 sources: [https://storybook.js.org/docs/writing-tests/interaction-testing]
 ---
 

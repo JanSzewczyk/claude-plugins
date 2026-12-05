@@ -39,7 +39,7 @@ state: name it after the state it ends in (`FilledForm`, `SubmittedForm`).
   that state. Callbacks are `fn()` spies — see `mocking.md`.
 - Values a test asserts against are deterministic: set them explicitly in args, never rely on
   random generator output.
-- A variant of another story derives from it (`Story.extend`, `csf-next.md`) rather
+- A variant of another story derives from it (`Story.extend`, `csf-4.md`) rather
   than copying its config.
 
 ## Data — builders over inline objects
@@ -56,5 +56,5 @@ Typed object props (a `User`, a list of `Invoice`s, nested structures of 3+ fiel
 
 ## Scope
 
-- One story file per exported component (file name and location: `csf-next.md`).
+- One story file per exported component (file name and location: `csf-4.md`).
 - No stories for private sub-components unless asked — they are covered through their parent.

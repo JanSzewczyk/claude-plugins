@@ -53,7 +53,7 @@ language, framework or library the path names must be in `applies`; `validate` c
 | Note | Path |
 | --- | --- |
 | Principle for all testing | `principles/testing/query-like-a-user.md` |
-| Principle about one library | `principles/testing/storybook/use-csf-next-factories.md` |
+| Principle about one library | `principles/testing/storybook/use-csf-factories.md` |
 | Principle only some targets receive | `principles/testing/strategy/cover-use-cases-not-lines.md` |
 | Rule about the language | `typescript/errors/return-an-error-data-tuple-from-every-fallible-function.md` |
 | Rule for one library | `typescript/storybook/portal-content-via-screen.md` |
@@ -85,7 +85,7 @@ values. The repo's other scripts read the same dialect.
 | `title` | yes | Every rendering. The decision as an imperative sentence, at most 90 characters |
 | `summary` | yes | Index rows. One line, at most 120 characters |
 | `impact` | yes | Ordering, and which notes agents get inline (see below) |
-| `applies` | no | Target selection. Languages, frameworks and libraries from `knowledge.config.json` in one list; empty means "any". A library may carry a range: `storybook@>=10` |
+| `applies` | no | Target selection. Languages, frameworks and libraries from `knowledge.config.json` in one list; empty means "any". A library may carry a range: `storybook@>=11` |
 | `implements` | rules only | `coverage`. The path of the principle this rule carries out |
 | `expects` | principles only | `coverage`. Languages or frameworks that should each have an implementation |
 | `decides` | guides only | `neighbors`, and the reader. Paths of the principles and rules the guide produced; at least one |
