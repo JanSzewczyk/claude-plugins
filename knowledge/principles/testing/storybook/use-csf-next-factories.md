@@ -4,7 +4,7 @@ summary: preview.meta() and meta.story() give inferred types and the .test() met
 impact: high
 applies: [storybook@>=10]
 expects: [react, vue]
-sources: [https://storybook.js.org/docs/writing-stories/csf/api]
+sources: [https://storybook.js.org/docs/writing-stories/csf/api, https://storybook.js.org/docs/10/api/csf/csf-next]
 ---
 
 ## Rule
@@ -18,4 +18,4 @@ called depends on the framework; each framework has its own note implementing th
 
 CSF 3 objects (`satisfies Meta<typeof C>`, `export default meta`) cannot carry `.test()`, and
 their types are annotated by hand, so they drift from the component's props. Mixing both formats
-in one project makes every new story a guess.
+in one project makes every new story a guess. Storybook 10 calls the same chain CSF Next.

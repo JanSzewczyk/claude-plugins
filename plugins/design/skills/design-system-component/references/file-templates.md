@@ -183,7 +183,6 @@ const meta = preview.meta({
   tags: ["autodocs"],
   argTypes: {
     orientation: { control: "select", options: ["horizontal", "vertical"] },
-    disabled: { control: "boolean" },
   },
 });
 

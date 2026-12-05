@@ -106,8 +106,9 @@ project already has a unit-test project in the same config, add this one next to
 it.
 
 **Setup file.** `addon-vitest` applies the preview and addon annotations itself, so the Storybook
-project needs no setup file for them. Remove `setProjectAnnotations` calls (11 throws
-`SB_ADDON_VITEST_0002`) and `beforeAll(preview.composed.beforeAll)`; delete the file and its
+project needs no setup file for them. In that project's setup file only, remove
+`setProjectAnnotations` calls (11 throws `SB_ADDON_VITEST_0002`; a unit-test project that renders
+portable stories without the addon still needs them) and `beforeAll(preview.composed.beforeAll)`; delete the file and its
 `setupFiles` entry when nothing else is left. `npx storybook automigrate vitest-setup-file` handles
 the `setProjectAnnotations` case. Module mocks and seeding stay in the setup file. If it seeds data
 the preview also seeds at load, keep `import "<preview path>";` above the seeding.
