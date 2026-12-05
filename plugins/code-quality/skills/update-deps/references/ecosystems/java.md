@@ -71,6 +71,8 @@ First find where the version is declared, and change it **there**:
 
 In a multi-module build, change the version in the parent's `dependencyManagement` or the shared catalog, not module by module.
 
+Before verifying, read `git diff`: only versions may change, not scopes or configurations.
+
 After editing Gradle files that use locking or verification, regenerate them:
 
 - `gradle.lockfile`: `gradle dependencies --write-locks`
@@ -93,6 +95,36 @@ There is no auto-fix on the JVM: every fix is a version bump and goes through th
    - Maven: `mvn -B -ntp org.owasp:dependency-check-maven:check -Dformat=JSON`, report in `target/dependency-check-report.json`.
    - Gradle: apply `org.owasp.dependencycheck` from a temporary init script, then run `gradle dependencyCheckAnalyze`.
 3. If neither can run, record "audit unavailable" in the report. Don't add a scanner to the project's build.
+
+## Manifest cleanup
+
+Not verified: none of these commands were run. Commit subject: `chore(deps): clean up <build file>`.
+
+### Scopes
+
+| Used by                                   | Maven scope | Gradle configuration                                  |
+| ----------------------------------------- | ----------- | ----------------------------------------------------- |
+| Main code                                 | `compile`   | `implementation`; `api` in a library that exposes its types |
+| Needed only at run time                   | `runtime`   | `runtimeOnly`                                         |
+| Needed to compile, supplied at run time   | `provided`  | `compileOnly`                                         |
+| Only tests                                | `test`      | `testImplementation`, `testRuntimeOnly`               |
+
+`mvn -B -ntp dependency:analyze` lists used-undeclared and unused-declared artifacts. It reads bytecode, so constants, source-retention annotations and anything loaded by name look unused. Treat it as a lead and confirm with a search of the sources and config. Never remove a dependency here; list suspected unused ones in the report. Gradle has no built-in equivalent.
+
+Drop an explicit version that only repeats what the parent or BOM already manages.
+
+### Overrides and constraints
+
+Covers `dependencyManagement` pins, `<exclusions>`, Gradle `constraints`, `resolutionStrategy.force` and `strictly` versions. Test each entry **alone**, in a copy (`git archive HEAD | tar -x -C <tmp>`), and compare the resolved version before and after:
+
+- Maven: `mvn -B -ntp dependency:tree -Dincludes=<group:artifact>`
+- Gradle: `gradle dependencyInsight --dependency <group:artifact> --configuration runtimeClasspath`
+
+| Result without the entry                              | Action                                    |
+| ----------------------------------------------------- | ----------------------------------------- |
+| Same resolved versions                                | Remove                                    |
+| Different versions, no new advisory, checks pass      | Remove                                    |
+| A new advisory, a version conflict, or checks fail    | Keep, and report why and what unblocks it |
 
 ## Families
 

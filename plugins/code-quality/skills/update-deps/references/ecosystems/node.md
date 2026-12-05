@@ -1,10 +1,12 @@
 # Node profile
 
-**Status: verified.** Covers npm, pnpm, yarn and bun.
+> **Status: verified.**
+
+Covers npm, pnpm, yarn and bun.
 
 ## Tool detection
 
-Pick the package manager from the lockfile and use it consistently:
+The manifest is `package.json`. Pick the package manager from the lockfile and use it consistently:
 
 | Lockfile                 | Tool |
 | ------------------------ | ---- |
@@ -65,6 +67,8 @@ Then reinstall to restore the tree. In a workspace, restore every `package.json`
 The auto-fix only moves packages within existing semver ranges, so it needs no confirmation. Anything that needs `--force` goes through the breaking path in SKILL.md.
 
 ## Manifest cleanup
+
+Commit subject: `chore(deps): clean up package.json`.
 
 ### Dependency sections
 
