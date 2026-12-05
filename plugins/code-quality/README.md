@@ -9,7 +9,7 @@ Technology-agnostic repository maintenance — README and GitHub description gen
 | Skill                        | Invoke with                 | Description                                                                                                                                                                                                                                     |
 | ---------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **repository-documentation** | `/repository-documentation` | Generate or update README.md plus a ready-to-paste GitHub description and topics list, per the Szum-Tech documentation standard                                                                                                                 |
-| **update-deps**              | `/update-deps`              | Update dependencies in sequential, theme-grouped batches for Node, and in beta for Python and Java/JVM; detect the ecosystem, verify + commit each group on its own branch, pause on majors, clean up `package.json`, then open a PR with the full report                |
+| **update-deps**              | `/update-deps`              | Update dependencies in sequential, theme-grouped batches for Node, and in beta for Python and Java/JVM; detect the ecosystem, verify + commit each group on its own branch, pause on majors, clean up the manifest, then open a PR with the full report |
 | **template-sync**            | `/template-sync`            | Find what the GitHub template a repo was created from has changed since, assess each change against the repo, and write an ordered catch-up plan, then (on approval) apply it on its own branch, commit each step, record a `Template-Sync` sync commit the next run starts from, and open a pull request |
 
 ## Installation
@@ -34,7 +34,7 @@ Finds the template, locates the commit the project last matched, groups the temp
 
 > `/update-deps`, or narrow it: `/update-deps python`, `/update-deps storybook`, `/update-deps skip-majors`
 
-Detects the ecosystems from the repo's manifest files and reads only the matching profile, so a Python project never loads the npm rules. Each ecosystem gets its own pass on one branch, with one PR and one report. A task list shows each step and dependency group as the run moves through them, including what was deferred or rolled back. Hands the branch, commits and PR to the `git-workflow` plugin's `ship-task` skill when it is installed, and needs an authenticated `gh` for the PR.
+Detects the ecosystems from the repo's manifest files, then reads only the matching profile. `SKILL.md` holds the shared workflow and each profile holds its ecosystem's tools and steps, so a Python project never loads the Node rules, and the reverse. Each ecosystem gets its own pass on one branch, with one PR and one report. A task list shows each step and dependency group as the run moves through them, including what was deferred or rolled back. Hands the branch, commits and PR to the `git-workflow` plugin's `ship-task` skill when it is installed, and needs an authenticated `gh` for the PR.
 
 | Ecosystem | Tools                                      | Status                 |
 | --------- | ------------------------------------------ | ---------------------- |
@@ -42,7 +42,7 @@ Detects the ecosystems from the repo's manifest files and reads only the matchin
 | Python    | uv, Poetry, PDM, Pipenv, pip-tools, pip    | **Beta, to be tested** |
 | Java/JVM  | Maven, Gradle                              | **Beta, to be tested** |
 
-Beta means the commands were checked against each tool's documentation but have not been run end-to-end. The skill says so when it selects a beta profile, and repeats it in the report and the PR.
+Beta means the whole flow has not been run end-to-end: the Python commands were run one by one on throwaway projects, the Java/JVM ones were only checked against documentation. The skill says so when it selects a beta profile, and repeats it in the report and the PR.
 
 ## Troubleshooting
 

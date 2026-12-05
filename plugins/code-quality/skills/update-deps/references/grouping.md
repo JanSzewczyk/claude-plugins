@@ -16,7 +16,7 @@ an ecosystem boundary.
 ## Finding families
 
 The profile's table lists the families you'll see most often. Match by name pattern rather than treating it as a fixed
-list, since new packages join these families over time. Detect others by the same logic: shared scope or group ID, shared
+list, since new packages join these families over time. Detect others by the same logic: shared namespace, shared
 release cadence, or one package requiring an exact range of another.
 
 ## Anything that isn't in a family
@@ -30,7 +30,7 @@ Leftover single packages don't need a family. Batch them by risk:
 
 Process **lowest risk first**, so the safe wins are committed before you touch anything breaking:
 
-1. Type-only and tooling **patch/minor** groups (the profile's **Families** section names them)
+1. The lowest-risk **patch/minor** groups (the profile's **Families** section names them)
 2. Feature/runtime **patch/minor** groups
 3. **All major groups last**, individually: each one fetches its Context7 migration guide and pauses for confirmation.
 

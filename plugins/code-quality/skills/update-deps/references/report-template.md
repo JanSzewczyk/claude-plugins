@@ -13,21 +13,21 @@ one Summary.
 ```markdown
 # Dependency Update Report
 
-**Ecosystems:** <Node (npm) | Python (uv) | Java/JVM (Maven) …> · **Verification:** <type-check, lint, build, tests — list what ran; note any "not available">
+**Ecosystems:** <ecosystem (tool), …> · **Verification:** <type-check, lint, build, tests — list what ran; note any "not available">
 **Groups processed:** <N> · ✅ <updated> · ⚠️ <updated with code changes> · ⏸️ <deferred> · ❌ <failed/rolled back>
-**Not updated, no profile:** <ecosystems detected but unsupported, e.g. Go (`go.mod`)>
+**Not updated, no profile:** <ecosystems detected but unsupported, with the file that showed them>
 
-> **Beta:** the <Python | Java/JVM> profile is in beta and still to be tested. Its commands have not been verified
+> **Beta:** the <ecosystem> profile is in beta and still to be tested. Its commands have not been verified
 > end-to-end, so review this part more closely. <Any command that failed or behaved differently than the profile says.>
 
 ## ✅ Updated cleanly
 
 These updated and passed all checks with no code changes. Each is its own commit.
 
-| Group     | Package          | From    | To      | Bump  | Commit                                     |
-| --------- | ---------------- | ------- | ------- | ----- | ------------------------------------------ |
-| Storybook | @storybook/react | 8.3.1   | 8.4.0   | minor | `chore(deps): update storybook dependencies` |
-| …         | …                | …       | …       | …     | …                                          |
+| Group   | Package   | From  | To    | Bump  | Commit                                     |
+| ------- | --------- | ----- | ----- | ----- | ------------------------------------------ |
+| <theme> | <package> | <old> | <new> | minor | `chore(deps): update <theme> dependencies` |
+| …       | …         | …     | …     | …     | …                                          |
 
 ## ⚠️ Updated, required code changes
 
@@ -36,7 +36,7 @@ The libraries below had changes that needed code migrations to keep the app work
 
 ### <package> <old> → <new> (<bump>)
 - **Why:** <the breaking/deprecating change, e.g. "renamed `foo()` to `bar()`", "config moved to flat format">
-- **Files changed:** `path/a.ts`, `path/b.tsx`
+- **Files changed:** `<path>`, `<path>`
 - **What I changed:** <concrete description — the actual edit, not a vague summary>
 - **Commit:** `chore(deps): update <x> and migrate <y>`
 
@@ -62,7 +62,7 @@ Attempted but reverted because verification couldn't be made to pass. The tree i
 
 ## 🔒 Security audit
 
-Run after all groups were processed, against the final dependency tree. **Tool:** <npm audit | pip-audit | osv-scanner | dependency-check | audit unavailable, and why>
+Run after all groups were processed, against the final dependency tree. **Tool:** <audit tool from the profile | audit unavailable, and why>
 
 **Vulnerabilities before → after:** critical <N→N> · high <N→N> · moderate <N→N> · low <N→N>
 (Or the total advisory count, when the tool doesn't report severity.)
@@ -74,7 +74,7 @@ Run after all groups were processed, against the final dependency tree. **Tool:*
 
 ## 🧹 Manifest cleanup
 
-- **Moved:** <package: dependencies → devDependencies, and why>
+- **Moved:** <package: old section → new section, and why>
 - **Overrides removed:** <entry, evidence>
 - **Overrides kept:** <entry, why, what would unblock removal>
 - **Needs your call:** <package of unclear section or suspected unused>
@@ -89,7 +89,7 @@ Run after all groups were processed, against the final dependency tree. **Tool:*
 ## Guidance
 
 - **The ⚠️ section is the one the user cares about most**: be specific about the code changes. "Updated imports" is too
-  vague; "changed `import { NextRequest } from 'next/server'` usage in 3 route handlers to await `params`" is right.
+  vague; "replaced the removed `<old call>` with `<new call>` in 3 request handlers" is right.
 - If everything updated cleanly, the report can be just the ✅ table and a one-line summary.
 - Commit hashes are nice-to-have; the commit **message** is what makes the report readable, so always include it.
 - Drop the **Beta** note only when the run touched nothing but verified profiles. It's not optional otherwise.
