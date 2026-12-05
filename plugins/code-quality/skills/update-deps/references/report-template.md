@@ -72,6 +72,13 @@ Run after all groups were processed, against the final dependency tree. **Tool:*
 - **Deferred (breaking bump declined):** <package, advisory summary, why held>
 - **Unresolved (no fix available):** <package, advisory summary>
 
+## 🧹 Manifest cleanup
+
+- **Moved:** <package: dependencies → devDependencies, and why>
+- **Overrides removed:** <entry, evidence>
+- **Overrides kept:** <entry, why, what would unblock removal>
+- **Needs your call:** <package of unclear section or suspected unused>
+
 ## Summary
 
 <1–3 sentences: how many groups committed, anything that needs the user's attention, suggested next step.>

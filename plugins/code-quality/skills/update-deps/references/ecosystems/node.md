@@ -64,6 +64,50 @@ Then reinstall to restore the tree. In a workspace, restore every `package.json`
 
 The auto-fix only moves packages within existing semver ranges, so it needs no confirmation. Anything that needs `--force` goes through the breaking path in SKILL.md.
 
+## Manifest cleanup
+
+### Dependency sections
+
+For every direct dependency, find who uses it: imports (`git grep -nE "['\"]<pkg>(/[^'\"]*)?['\"]"`), config files and
+`scripts`.
+
+| Used by                                                                                       | Section                               |
+| --------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Code that runs in production, or a build step run where `devDependencies` are not installed   | `dependencies`                        |
+| Only tests, stories, linting, formatting, type declarations, release or local tooling         | `devDependencies`                     |
+| A library's published code, where the consumer must supply the instance (`react`, a framework) | `peerDependencies` (and dev to build) |
+
+- An app and a published library differ: in a library, `dependencies` is only what the published output imports.
+- Check the deploy config (Dockerfile, CI, hosting settings) before moving a build tool out of `dependencies`.
+- No import found doesn't mean unused (config strings, CLIs, plugins, peers). Never remove a package here; list
+  suspected unused ones in the report.
+- If the evidence doesn't settle the section, leave the package and report it.
+
+Move by editing `package.json`, then run the install so the lockfile follows. Resolved versions must not change.
+
+### Overrides
+
+Covers `overrides` (npm, bun), `pnpm.overrides` or `pnpm-workspace.yaml`, and `resolutions` (yarn). Test each entry
+**alone**, in a copy, never in the working tree:
+
+```bash
+D=$(mktemp -d); git archive HEAD | tar -x -C "$D"; cd "$D"
+npm pkg delete 'overrides.<key>'
+# delete every lockfile entry ending in node_modules/<overridden package>, or the old resolution stays
+node -e 'const fs=require("fs"),l=require("./package-lock.json");for(const k of Object.keys(l.packages))if(k.endsWith("node_modules/<pkg>"))delete l.packages[k];fs.writeFileSync("package-lock.json",JSON.stringify(l,null,2))'
+npm install --no-audit --no-fund && npm ls <pkg>; npm audit --json
+```
+
+| Result without the entry                                             | Action                                    |
+| -------------------------------------------------------------------- | ----------------------------------------- |
+| Same resolved versions                                               | Remove                                    |
+| Different versions, no new advisory, all checks pass                 | Remove                                    |
+| A new advisory, a peer conflict, or type-check/build/tests fail      | Keep, and report why and what unblocks it |
+
+- Copy any untracked env files the build needs into the copy, and run the same checks there on the unchanged copy first.
+- Adding or tightening an override has the same lockfile trap: delete the old entry, then confirm with `npm ls`.
+- Other managers: the same test with their own lockfile.
+
 ## Families
 
 Match by package-name pattern, not a fixed list: new packages join these families over time. Detect others by the same logic (shared scope, shared release cadence, peer-dependency links).

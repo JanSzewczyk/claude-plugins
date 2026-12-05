@@ -4,8 +4,8 @@ description: >
   Update a project's dependencies safely in sequential, theme-grouped batches: Node (npm, pnpm, yarn, bun), plus Python
   (uv, Poetry, PDM, Pipenv, pip-tools, pip) and Java/JVM (Maven, Gradle) in beta. Detects the repository's ecosystems
   first and loads only the matching profile. Works on its own branch: verifies each group (type-check, lint, build,
-  tests), commits it or rolls it back, pauses before any major bump, runs a security audit on the final tree, and opens
-  a pull request with the full report. Use whenever the user wants to update, upgrade, or bump packages or libraries in
+  tests), commits it or rolls it back, pauses before any major bump, runs a security audit on the final tree, cleans up
+  `package.json` (dependency sections, overrides), and opens a pull request with the full report. Use whenever the user wants to update, upgrade, or bump packages or libraries in
   bulk — "update my deps", "upgrade everything to latest", "update Storybook / Next / Vitest", "bump the pom.xml /
   Gradle dependencies", "update the pyproject / requirements.txt", "update Spring Boot / Django" — even if they don't
   say "update-deps". Prefer the library-updater agent for a single one-off npm package change.
@@ -43,6 +43,7 @@ Group and order the updates
 Create the branch
 Process the dependency groups
 Run the security audit
+Clean up the manifest
 Write the final report
 Open the pull request
 ```
@@ -81,7 +82,7 @@ commands. Then apply these rules:
 - **Fixtures don't count.** A marker under `fixtures/`, `testdata/`, `examples/` or `vendor/` doesn't select an ecosystem
   on its own. `setup.cfg` counts only if it declares `install_requires`.
 - **Several ecosystems:** select all of them, unless the user's argument (`node`, `python`, `java`) narrows the run.
-  Each one gets its own pass through Steps 1, 2, 4 and 5 with its own profile, and a group never crosses an ecosystem
+  Each one gets its own pass through Steps 1, 2, 4, 5 and 6 with its own profile, and a group never crosses an ecosystem
   boundary. There is one branch, one PR and one report.
 
 **Announce the result before continuing:** which ecosystems and tools you found, and what you're skipping.
@@ -91,7 +92,8 @@ but have not been run end-to-end. When you select a beta ecosystem, tell the use
 report and in the PR, and report any command that fails or behaves differently than the profile says.
 
 Every ecosystem profile has the same sections: **Tool detection**, **Verification**, **Outdated**, **Apply**,
-**Rollback**, **Audit**, **Families**, **Edge cases**. The steps below name those sections and don't repeat their commands.
+**Rollback**, **Audit**, **Families**, **Edge cases**. The Node profile also has **Manifest cleanup**. The steps below name
+those sections and don't repeat their commands.
 
 ## Why grouping matters (read this first)
 
@@ -149,13 +151,13 @@ Invoke `git-workflow:ship-task` with these fields, naming the filter in `task` i
 
 ```text
 task: update dependencies (e.g. "update storybook dependencies")
-work: update-deps Steps 4 and 5, then its final report
-units: one commit per group, plus the audit commit if any, following update-deps' Commit rules
+work: update-deps Steps 4, 5 and 6, then its final report
+units: one commit per group, plus the audit and manifest cleanup commits if any, following update-deps' Commit rules
 on-failure: rollback-and-continue, as update-deps Step 4 describes
-pr-hint, pr-extra-section: update-deps Step 6
+pr-hint, pr-extra-section: update-deps Step 7
 ```
 
-`ship-task` creates the branch, then its work phases run Steps 4 and 5 below, and its last phases open the pull request.
+`ship-task` creates the branch, then its work phases run Steps 4 to 6 below, and its last phases open the pull request.
 Confirm you land on the new branch before any dependency file is touched.
 
 ### Step 4 — Process each group, sequentially
@@ -204,6 +206,20 @@ known vulnerabilities across the **final** dependency tree. Run it once per ecos
 5. **No audit tool available:** record "audit unavailable" and why. Don't add a scanner to the project without asking.
 6. Record the audit's before/after vulnerability counts for the final report.
 
+### Step 6 — Manifest cleanup
+
+Runs last, on the final tree, even if no group was committed. It applies only to ecosystems whose profile has a
+**Manifest cleanup** section (Node today); otherwise mark the item `skipped, no profile section`.
+
+1. Follow that section: put every package in the right dependency section and remove the overrides that no longer do
+   anything. Fix what the evidence settles, without a confirm gate. Don't just report it.
+2. Verify with the same check order as Step 4. If it fails, revert the change that caused it, keep the rest and verify
+   again.
+3. Commit separately: `chore(deps): clean up package.json`.
+4. If an override was removed, run the audit again so the report's "after" counts match the final tree.
+5. Record for the report: each package moved, each override removed or kept with its reason, and anything left
+   undecided.
+
 ## Commit rules
 
 When a group passes verification, commit **only that group's changes** (the manifest and lockfile, plus any code migration
@@ -217,7 +233,7 @@ doesn't, re-invoke with a sharper hint rather than editing the commit after the 
 
 ## Final report
 
-After the last group **and** the Step 5 security audit, write the report following
+After the last group, the Step 5 security audit **and** the Step 6 cleanup, write the report following
 [references/report-template.md](./references/report-template.md). It must answer the user's three explicit questions:
 **what was updated** (old → new, per group), **which updates required code changes and what those changes were**, and
 **what was skipped/deferred/failed and why**. Categorize every package into exactly one of: _updated cleanly_, _updated
@@ -225,10 +241,10 @@ with a code migration (described)_, _deferred (major, awaiting your go-ahead)_, 
 **Security audit** section: vulnerability counts by severity before/after, what was auto-fixed, what required a
 breaking bump (and whether it was applied or deferred), and what remains unresolved.
 
-## Step 6 — Pull request
+## Step 7 — Pull request
 
-`ship-task` opens the pull request once the branch holds every group's commit (and the security-audit commit, if any).
-If **no group was committed** (every group ended up deferred or rolled back), it opens none: hand the user the final
+`ship-task` opens the pull request once the branch holds every group's commit (and the audit and cleanup commits, if any).
+If **nothing was committed**, it opens none: hand the user the final
 report in chat instead. Otherwise, give it:
 
 - **`pr-hint`:** what a reviewer most needs to know up front, e.g. "N packages updated across M groups; <majors> deferred
