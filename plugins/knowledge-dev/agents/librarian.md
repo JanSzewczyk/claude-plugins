@@ -5,7 +5,7 @@ lastUpdated: 2026-11-30
 author: Szum Tech Team
 related-agents: []
 description: >
-  Use when: reviewing one or more knowledge notes in knowledge/ for what scripts cannot judge —
+  Use when: reviewing a knowledge note in knowledge/ for what scripts cannot judge —
   a duplicate worded differently, a contradiction with a neighbouring note, an API fact posing as
   a decision, a wrong principle/rule split, or a source that does not support the note. Run one
   instance per note, in parallel, right after notes are added or changed with knowledge-author.
