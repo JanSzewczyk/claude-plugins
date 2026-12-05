@@ -9,6 +9,12 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [3.5.1 code-quality] — 2026-12-05
+
+### Fixed
+
+- `update-deps` no longer moves runtime dependencies to `devDependencies`: the Node profile installs a group without a section flag and compares the dependency sections before verifying.
+
 ## [1.9.0 react] — 2026-12-05
 
 ### Changed
