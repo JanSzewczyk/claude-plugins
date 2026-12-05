@@ -9,6 +9,19 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.9.0 react] — 2026-12-05
+
+### Changed
+
+- Story skills target Storybook 11 and CSF 4 factories. `create-stories` now expects Storybook 11 and Vitest 4, and its setup check covers the 11 changes: TypeScript 7 needs a TypeScript 6 alias for server docgen, no `setProjectAnnotations` in Vitest setup files, renamed tag options, `storySorts` in main.
+- `storybook-rules`: set up the mock behind a callback arg through `mocked()`.
+
+## [1.1.0 design] — 2026-12-05
+
+### Changed
+
+- `design-system-component` writes stories as CSF 4 factories instead of CSF 3.
+
 ## [1.7.0 knowledge-dev] — 2026-12-05
 
 ### Added
