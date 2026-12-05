@@ -24,7 +24,7 @@
       "kind": "knowledge-skill",
       "skill": "plugins/react/skills/storybook-rules",
       "title": "Storybook rules",
-      "description": "Rules for writing Storybook stories and interaction tests for React components in CSF Next: how to query, awaiting interactions, when to use .test() or play, portals, mocks, naming and file setup. Use when writing, fixing or reviewing a .stories.tsx file. Background knowledge that agents preload; not a command.",
+      "description": "Rules for writing Storybook stories and interaction tests for React components in CSF 4 factories: how to query, awaiting interactions, when to use .test() or play, portals, mocks, naming and file setup. Use when writing, fixing or reviewing a .stories.tsx file. Background knowledge that agents preload; not a command.",
       "intro": "Apply these rules to every story file you write or review. The first section is always in force; open a rule from the table when the task touches it.",
       "include": ["principles/testing/*", "typescript/testing-library/**", "typescript/react/testing-library/**", "typescript/storybook/**", "typescript/vue/storybook/**", "typescript/react/storybook/**", "principles/testing/storybook/**"],
       "exclude": ["typescript/react/testing-library/**", "principles/testing/assert-the-resulting-state-not-the-calls-made", "principles/testing/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "principles/testing/name-a-test-after-the-behaviour-and-its-outcome", "principles/testing/keep-control-flow-out-of-tests"],

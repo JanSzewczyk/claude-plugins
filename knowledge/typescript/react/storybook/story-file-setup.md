@@ -4,7 +4,7 @@ summary: component.stories.tsx beside the component, preview imported through th
 impact: high
 applies: [typescript, react, storybook@>=10]
 implements: principles/testing/storybook/use-csf-next-factories
-sources: [https://storybook.js.org/docs/api/csf/csf-next]
+sources: [https://storybook.js.org/docs/writing-stories/csf/api]
 ---
 
 ## Rule

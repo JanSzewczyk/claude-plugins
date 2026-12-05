@@ -1,10 +1,10 @@
 ---
-title: Write stories with CSF Next factories, not CSF 3 objects
+title: Write stories with CSF 4 factories, not CSF 3 objects
 summary: preview.meta() and meta.story() give inferred types and the .test() method; CSF 3 objects give neither.
 impact: high
 applies: [storybook@>=10]
 expects: [react, vue]
-sources: [https://storybook.js.org/docs/api/csf/csf-next]
+sources: [https://storybook.js.org/docs/writing-stories/csf/api]
 ---
 
 ## Rule
