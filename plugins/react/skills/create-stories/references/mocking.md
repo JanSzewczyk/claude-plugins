@@ -80,8 +80,7 @@ import addonMsw from "msw-storybook-addon";
 export default definePreview({ addons: [addonMsw()] });
 ```
 
-One story per response, handlers added with `msw.use()` in `beforeEach`. `parameters.msw` and
-`mswLoader` are CSF 3 only:
+One story per response, handlers added with `msw.use()` in `beforeEach`:
 
 ```typescript
 import { http, HttpResponse, delay } from "msw";
@@ -101,8 +100,7 @@ export const LoadedUsers = meta.story({
 
 ## Next.js navigation
 
-Requires `parameters.nextjs.appDirectory: true` in the preview for App Router projects
-(`setup.md`).
+Requires `parameters.nextjs.appDirectory: true` in the preview for App Router projects.
 
 Router calls and `redirect` are spies exported by the mock module:
 

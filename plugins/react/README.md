@@ -17,7 +17,7 @@ React development — agents and skills for building modern React 19 user interf
 | ------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | **react-rules**          | — (preloaded)          | Generated background knowledge: React component and hook rules (namespace import, ternary rendering, keys, no manual memoization under the Compiler, hooks, context and hooks folders, stories) |
 | **react-19-compiler**    | `/react-19-compiler`   | Enable and verify the React Compiler, migrate a module off manual memoization, answer "is this useMemo still needed"                    |
-| **create-stories**       | `/create-stories`      | Create or update a component's `.stories.tsx` — setup check, CSF 4 stories per state, `.test()` interaction tests, mocking            |
+| **create-stories**       | `/create-stories`      | Create or update a component's `.stories.tsx` — Storybook check, CSF 4 stories per state, `.test()` interaction tests, mocking            |
 | **accessibility-audit**  | `/accessibility-audit` | WCAG accessibility audits — automated checks, manual review checklists, ARIA patterns                                                    |
 | **storybook-rules**      | — (preloaded)          | Generated background knowledge: the Storybook story and interaction-test rules, preloaded by `storybook-tester` and `nextjs-tester` |
 | **component-test-rules** | — (preloaded)          | Generated background knowledge: test strategy and React Testing Library, Vitest and MSW rules, preloaded by `nextjs-tester`         |
@@ -44,7 +44,7 @@ This also installs **typescript**, **testing** and **design**, whose skills the 
 
 > "Use storybook-tester to create stories and tests for components/Button.tsx"
 
-The `storybook-tester` runs the `create-stories` procedure: it checks the Storybook setup, writes
+The `storybook-tester` runs the `create-stories` procedure: it checks Storybook, writes
 (or updates) CSF 4 stories per state with `.test()` interaction tests, runs them, and reports
 what it kept, fixed and added.
 

@@ -13,7 +13,11 @@ newest three versions of each plugin.
 
 ### Changed
 
-- Story skills target Storybook 11 and CSF 4 factories. `create-stories` now expects Storybook 11 and Vitest 4, and its setup check covers the 11 changes: TypeScript 7 needs a TypeScript 6 alias for server docgen, no `setProjectAnnotations` in Vitest setup files, renamed tag options, `storySorts` in main.
+- Story skills and rules describe only Storybook 11 and CSF 4 factories. `create-stories` checks that Storybook 11 is set up and does not configure it; `storybook-tester` 2.2.0 follows.
+
+### Removed
+
+- The `create-stories` setup checklist (`setup.md`) and CSF 3 migration guide (`migration.md`).
 
 ### Fixed
 
@@ -23,7 +27,7 @@ newest three versions of each plugin.
 
 ### Changed
 
-- `design-system-component` writes stories as CSF 4 factories instead of CSF 3.
+- `design-system-component` writes stories as CSF 4 factories.
 
 ## [1.7.0 knowledge-dev] — 2026-12-05
 

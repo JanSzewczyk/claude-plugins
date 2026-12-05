@@ -58,6 +58,6 @@ import { sb } from "storybook/test";
 // Next.js navigation mocks
 import { getRouter, redirect } from "@storybook/nextjs-vite/navigation.mock";
 
-// Preview object — use the project's path (setup.md)
+// Preview object — use the project's path
 import preview from "~/.storybook/preview";
 ```

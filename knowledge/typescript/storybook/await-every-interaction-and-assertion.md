@@ -2,7 +2,7 @@
 title: Await every userEvent call and every expect in a story test
 summary: A missing await lets the test finish before the interaction or assertion runs, so it passes proving nothing.
 impact: critical
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 sources: [https://storybook.js.org/docs/writing-tests/interaction-testing]
 ---
 

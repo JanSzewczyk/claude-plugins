@@ -58,7 +58,7 @@ graders:
     weight: 2
 
   - type: regex
-    name: csf-next-factories
+    name: csf-4-factories
     target: { source: file, path: demo-app/src/components/delete-user-button.stories.tsx }
     pattern: 'preview\.meta\('
 

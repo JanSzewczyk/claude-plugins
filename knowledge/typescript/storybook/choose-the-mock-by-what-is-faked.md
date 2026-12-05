@@ -2,7 +2,7 @@
 title: Choose the mock by what is faked
 summary: Callback props get fn(), HTTP gets MSW, imported modules get sb.mock() in the preview, context gets decorators.
 impact: high
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 implements: principles/testing/strategy/mock-only-what-you-cannot-run
 sources: [https://storybook.js.org/docs/writing-stories/mocking-data-and-modules/mocking-modules, https://storybook.js.org/docs/writing-stories/mocking-data-and-modules/mocking-network-requests, https://storybook.js.org/docs/writing-stories/mocking-data-and-modules/mocking-providers]
 ---

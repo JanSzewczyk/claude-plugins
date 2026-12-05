@@ -8,9 +8,8 @@ definePreview (.storybook/preview.tsx) → preview.meta (story file) → meta.st
 
 - Import the preview object with the path existing stories already use (`~/.storybook/preview`,
   `#.storybook/preview`, …) — never a deep relative path.
-- **No default export** — the `meta` object is never exported.
-- **No type annotations** — no `Meta`, `StoryObj`, `satisfies`. Types are inferred from `component`
-  and `args`.
+- **Export only stories** — the `meta` object stays local.
+- **Inferred types** — they come from `component` and `args`; annotate nothing.
 - Derive a variant from an existing story with `Story.extend({ args: {...} })` instead of copying
   its config.
 - Every key in `meta.args` must be an arg of the story (a component prop, or an arg of a typed

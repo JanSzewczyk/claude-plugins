@@ -2,7 +2,7 @@
 title: Take userEvent from the test function's parameters, never from an import
 summary: An imported userEvent bypasses Storybook's instrumentation and breaks interaction timing.
 impact: critical
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 sources: [https://storybook.js.org/docs/writing-tests/interaction-testing]
 ---
 

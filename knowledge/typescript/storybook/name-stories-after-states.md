@@ -2,7 +2,7 @@
 title: Name stories after component states and tests after behaviours
 summary: Stories are states (EmptyForm, Loading), tests are sentences; never Default, Basic or Test 1.
 impact: low
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 sources: [https://storybook.js.org/docs/writing-stories]
 ---
 

@@ -2,8 +2,8 @@
 title: Put a Vue story next to its component and import the typed preview
 summary: Component.stories.ts beside the .vue file, preview imported from .storybook/preview, no default export.
 impact: high
-applies: [typescript, vue, storybook@>=10]
-implements: principles/testing/storybook/use-csf-next-factories
+applies: [typescript, vue, storybook@>=11]
+implements: principles/testing/storybook/use-csf-factories
 sources: [https://storybook.js.org/docs/writing-stories/csf/api]
 ---
 
@@ -14,17 +14,18 @@ Export stories as `meta.story({ ... })` and let TypeScript infer the props.
 
 ## Why
 
-The typed preview is what makes `meta.story()` check `args` against the component's props. A story file that imports `Meta` from the framework package falls back to CSF 3 and loses `.test()`.
+The typed preview is what makes `meta.story()` check `args` against the component's props. A preview
+built in the story file has none of the project's addons, decorators or parameters.
 
 ## Incorrect
 
 ```ts
-import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { definePreview } from "@storybook/vue3-vite";
 import Button from "./Button.vue";
 
-const meta = { component: Button } satisfies Meta<typeof Button>;
-export default meta;
-export const Primary: StoryObj<typeof meta> = { args: { primary: true } };
+const meta = definePreview({}).meta({ component: Button });
+
+export const Primary = meta.story({ args: { primary: true } });
 ```
 
 ## Correct

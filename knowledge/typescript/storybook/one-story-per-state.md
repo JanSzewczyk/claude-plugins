@@ -2,7 +2,7 @@
 title: Make a separate story only for a different state, not for a different test
 summary: Different args or mocks make a new story; the same args with several checks make one story with several tests.
 impact: medium
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 sources: [https://storybook.js.org/docs/writing-stories]
 ---
 

@@ -2,7 +2,7 @@
 title: Group assertions by category, not one test per element
 summary: One content test per state, one accessibility test, one test per distinct interaction, rule or callback.
 impact: medium
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 sources: [https://storybook.js.org/docs/writing-tests/interaction-testing]
 ---
 

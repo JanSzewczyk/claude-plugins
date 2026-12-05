@@ -2,7 +2,7 @@
 title: Give a purely presentational component stories, not invented tests
 summary: A card or badge with no behaviour is documented by one story per visual variant; add a test only for real behaviour.
 impact: medium
-applies: [typescript, storybook@>=10]
+applies: [typescript, storybook@>=11]
 sources: [https://storybook.js.org/docs/writing-tests]
 ---
 
