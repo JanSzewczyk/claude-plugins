@@ -170,7 +170,8 @@ For every group, in order, finishing one ecosystem before starting the next:
      this codebase, and your migration plan. **Wait for confirmation** before applying. If the user declines, mark the
      group **deferred** in the report and move to the next group.
 3. **Apply the updates** for the whole group as the profile's **Apply** section says, preserving each entry's existing
-   version-constraint style and its dependency section or group.
+   version-constraint style and its dependency section or group. Read the manifest diff before verifying: only
+   versions may change. A package that moved to another section passes every check and breaks the production install.
 4. **Verify**, running the detected checks in this order and stopping at the first failure: **type-check → lint →
    build → tests**. (Cheapest, fastest-failing signal first.)
 5. **If verification fails:**
