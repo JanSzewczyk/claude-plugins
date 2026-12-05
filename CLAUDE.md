@@ -75,6 +75,8 @@ SKILL.md, the `*-rules` knowledge skills). Never edit those: edit the note and r
 `node plugins/knowledge-dev/skills/knowledge-author/scripts/knowledge.mjs build`. CI runs `check`.
 
 - How to write a note: `knowledge/README.md`.
+- `knowledge-sources/` holds the guideline documents `/knowledge-author ingest` wrote from outside
+  sources: dated records (D31), not rules. Change the notes, not these.
 - Why it works this way: `plugins/knowledge-dev/skills/knowledge-author/references/decisions.md`.
   Read the decision before changing the format, the rendering or the targets, and update it in the
   same change.

@@ -165,6 +165,12 @@ it, and a Mermaid graph of folder → target → agent. Read it before you add a
 agent preloads. It is generated: `check` fails when a note, a target or an agent's `skills:` changed
 without a rebuild.
 
+## From an outside source
+
+`/knowledge-author ingest <path|url>` turns a source into one reviewed guideline document, saved to
+`knowledge-sources/`, and then into notes (D31). The document is a dated record, not a source of
+truth: nothing builds from it.
+
 ## Keep it true
 
 - Never edit a generated file (`references/rules.md`, `references/rules/*`, the block between
