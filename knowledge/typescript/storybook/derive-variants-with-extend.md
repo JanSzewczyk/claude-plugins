@@ -3,7 +3,7 @@ title: Derive a story variant with Story.extend instead of copying its config
 summary: A variant of an existing story extends it and sets only what differs.
 impact: low
 applies: [typescript, storybook@>=10]
-sources: [https://storybook.js.org/docs/api/csf/csf-next]
+sources: [https://storybook.js.org/docs/writing-stories/csf/api]
 ---
 
 ## Rule

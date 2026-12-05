@@ -4,7 +4,7 @@ summary: Component.stories.ts beside the .vue file, preview imported from .story
 impact: high
 applies: [typescript, vue, storybook@>=10]
 implements: principles/testing/storybook/use-csf-next-factories
-sources: [https://storybook.js.org/docs/api/csf/csf-next]
+sources: [https://storybook.js.org/docs/writing-stories/csf/api]
 ---
 
 ## Rule
