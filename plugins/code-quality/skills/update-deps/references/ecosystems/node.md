@@ -30,7 +30,21 @@ Run the manager's outdated command in JSON form, e.g. `npm outdated --json`. It 
 
 ## Apply
 
-Preserve each entry's semver range operator (`^`, `~`, or exact) and its dependency section (`--save-dev` for devDependencies). One install command for the whole group is fine.
+Preserve each entry's semver range operator (`^`, `~`, or exact) and its dependency section. One install command for the whole group is fine, **without any section flag**:
+
+```bash
+npm install <pkg>@<range> <pkg>@<range>
+```
+
+npm keeps each existing package in the section it is already in. `--save-dev` (`-D`) applies to every package in the command and silently moves runtime dependencies to `devDependencies`. With pnpm, yarn or bun, if a flagless command doesn't keep the sections, run one command per section.
+
+Then, before verifying, compare each section's package names with `HEAD`. This must print nothing (repeat for every `package.json` the group touched):
+
+```bash
+node -e 'const fs=require("fs");const a=JSON.parse(require("child_process").execSync("git show HEAD:package.json")),b=JSON.parse(fs.readFileSync("package.json"));for(const s of ["dependencies","devDependencies","peerDependencies","optionalDependencies"]){const x=Object.keys(a[s]||{}).sort().join(),y=Object.keys(b[s]||{}).sort().join();if(x!==y)console.log("section changed:",s)}'
+```
+
+A printed section means a package moved: roll the group back and re-apply. Type-check, build and tests don't catch this, because a local install includes `devDependencies`. A package that a migration deliberately adds or removes is the only expected difference.
 
 ## Rollback
 
