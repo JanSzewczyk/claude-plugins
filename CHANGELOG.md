@@ -9,6 +9,13 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [4.5.4 plugin-dev] — 2026-12-05
+
+### Changed
+
+- `plugin-budget-check` measures with a pinned Claude Code 2.1.333 (new `claude-version` input). From 2.1.334 `claude plugin details` counts agent descriptions too, so a plugin with agents can fail on a newer CLI with no change of its own; the pinned check does not budget agents.
+- `marketplace-creator` documents what the always-on figure covers per Claude Code version.
+
 ## [1.2.2 firebase] — 2026-12-01
 
 ### Changed
