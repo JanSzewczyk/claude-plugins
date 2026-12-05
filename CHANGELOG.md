@@ -9,6 +9,17 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.7.0 knowledge-dev] — 2026-12-05
+
+### Added
+
+- `/knowledge-author ingest <path|url>`: turns an outside source into one guideline document you review, saves it to `knowledge-sources/`, then plans its split into notes for a second review before `knowledge/` changes.
+
+### Fixed
+
+- `knowledge-author` shows its progress in a task list, lists its prerequisites and pre-approves the tools its flows use.
+- The `librarian` description asks for one note per instance.
+
 ## [4.5.4 plugin-dev] — 2026-12-05
 
 ### Changed
