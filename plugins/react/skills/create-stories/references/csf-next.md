@@ -1,4 +1,4 @@
-# CSF Next — File Shape
+# CSF 4 — File Shape
 
 ## The factory chain
 
@@ -13,7 +13,9 @@ definePreview (.storybook/preview.tsx) → preview.meta (story file) → meta.st
   and `args`.
 - Derive a variant from an existing story with `Story.extend({ args: {...} })` instead of copying
   its config.
-- Custom args that are not component props: `preview.type<{ args: Extra }>().meta({...})`.
+- Every key in `meta.args` must be an arg of the story (a component prop, or an arg of a typed
+  `render` or decorator). Declare any other with `preview.type<{ args: Extra }>().meta({...})`;
+  Storybook 11 rejects unknown keys.
 
 ## File layout
 

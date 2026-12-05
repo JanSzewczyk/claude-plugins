@@ -1,6 +1,6 @@
 ---
 name: create-stories
-description: Creates or updates the Storybook file for a React component — a CSF Next `.stories.tsx` with one story per visual state and browser-run `.test()` interaction tests; on an existing file it fills missing states and fixes convention violations instead of starting over. Works with no arguments — picks the components changed in this session or the diff. Use for any test of a React component (`.tsx`) — "test this component", "add tests for Button.tsx", "write stories", "add interaction tests", "update the stories", "fix the stories" — and, unasked, right after a component is created or changed without a `.stories.tsx`, or when a story test fails. For a batch of many components, delegate to the storybook-tester agent. NOT for pure functions, hooks or schemas (unit-testing), API endpoints (api-test), full-page E2E (playwright-cli / true-dom-tester), a WCAG audit (accessibility-audit), or mock data alone (builder-factory).
+description: Creates or updates the Storybook file for a React component — a CSF 4 factory `.stories.tsx` with one story per visual state and browser-run `.test()` interaction tests; on an existing file it fills missing states and fixes convention violations instead of starting over. Works with no arguments — picks the components changed in this session or the diff. Use for any test of a React component (`.tsx`) — "test this component", "add tests for Button.tsx", "write stories", "add interaction tests", "update the stories", "fix the stories" — and, unasked, right after a component is created or changed without a `.stories.tsx`, or when a story test fails. For a batch of many components, delegate to the storybook-tester agent. NOT for pure functions, hooks or schemas (unit-testing), API endpoints (api-test), full-page E2E (playwright-cli / true-dom-tester), a WCAG audit (accessibility-audit), or mock data alone (builder-factory).
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git diff:*), Bash(git merge-base:*), Bash(npx vitest:*), Bash(npm run:*), Bash(npx storybook:*)
 argument-hint: "[component path(s) or name(s), optional] — which components to cover; without it, components changed in this session or the git diff"
 ---
@@ -8,7 +8,7 @@ argument-hint: "[component path(s) or name(s), optional] — which components to
 # Create Stories
 
 A story file documents a component's states and proves its behaviour. This skill produces that file
-in one shape: CSF Next, one story per visual state, independent `.test()` checks attached to those
+in one shape: CSF 4 factories, one story per visual state, independent `.test()` checks attached to those
 stories, and mocks chosen by what is being faked. It works the same way whether the file is new or
 already there — on an existing file it converges it onto the convention instead of starting over.
 
@@ -32,8 +32,8 @@ Each step loads only the reference it needs. The rules every story file follows 
 | Tool                                    | Check                     | If missing                                                       |
 | --------------------------------------- | ------------------------- | ---------------------------------------------------------------- |
 | git (target discovery)                  | `git --version`           | pass the component as an argument instead                        |
-| Storybook ≥ 10 with a Vite framework    | `npx storybook --version` | `npm create storybook@latest` — the user's call, never run unasked |
-| Vitest ≥ 3 + `@storybook/addon-vitest`  | `npx vitest --version`    | `npx storybook add @storybook/addon-vitest` (after acceptance)   |
+| Storybook ≥ 11 with a Vite framework    | `npx storybook --version` | `npm create storybook@latest` — the user's call, never run unasked |
+| Vitest ≥ 4 + `@storybook/addon-vitest`  | `npx vitest --version`    | `npx storybook add @storybook/addon-vitest` (after acceptance)   |
 | Playwright Chromium (browser mode)      | `npx playwright --version`| `npx playwright install chromium`                                |
 | `msw` + `msw-storybook-addon` — only if the component makes HTTP requests | `npm ls msw` | `npm i -D msw msw-storybook-addon` (after acceptance) |
 | `mimicry-js` — only if builders are used | `npm ls mimicry-js`      | via the `builder-factory` skill                                  |
@@ -103,15 +103,15 @@ Step 8 reports all of them together.
 ### 2. Check the Storybook setup — [setup.md](./references/setup.md)
 
 Read `setup.md` and inspect each file its checklist names — do not run its fix commands yet:
-framework package, CSF Next `defineMain` / `definePreview`, `features.experimentalTestSyntax`, the
+framework package, CSF 4 `defineMain` / `definePreview`, `features.experimentalTestSyntax`, the
 Vitest addon project, the test script, and the import path existing stories use for the preview.
 
 - **All present** → note the test command and preview import path, continue.
 - **Something missing or still CSF 3** → show the exact diff `setup.md` prescribes and apply it only
   after the user accepts. Large gaps (no Storybook at all) → stop and say what is missing.
 - **Running as a subagent or anywhere you cannot ask** → do not edit config files. Write stories in
-  the convention anyway — CSF Next is the target even when the project is not there yet — and skip
-  step 7 if tests cannot run. When the gap is CSF Next itself (no `definePreview`), open the report
+  the convention anyway — CSF 4 is the target even when the project is not there yet — and skip
+  step 7 if tests cannot run. When the gap is CSF 4 itself (no `definePreview`), open the report
   with a line saying the story files will not load until the setup diff is applied, and include that
   diff.
 

@@ -1,6 +1,6 @@
-# Migrating CSF 3 → CSF Next
+# Migrating CSF 3 → CSF 4
 
-A file is either CSF 3 or CSF Next — never both. When update mode meets a CSF 3 file, migrate the
+A file is either CSF 3 or CSF 4 — never both. When update mode meets a CSF 3 file, migrate the
 whole file before touching individual tests.
 
 ## Automatic (whole project)
@@ -16,12 +16,12 @@ npx storybook automigrate csf-factories
 Monorepos: run once per config directory (`-c apps/admin/.storybook`). CSF 2 files must first go
 to CSF 3: `npx storybook migrate csf-2-to-3 --glob="**/*.stories.tsx" --parser=tsx`.
 
-The codemod converts syntax only. It does not turn `play`-based test stories into `.test()` calls —
+The codemod converts syntax and wraps mock API calls on args in `mocked()`. It does not turn `play`-based test stories into `.test()` calls —
 that is the manual part below.
 
 ## Manual (one file)
 
-| CSF 3                                       | CSF Next                                 |
+| CSF 3                                       | CSF 4                                    |
 | ------------------------------------------- | ---------------------------------------- |
 | `import type { Meta, StoryObj }`            | `import preview from "<preview path>"`   |
 | `const meta = { } satisfies Meta<typeof C>` | `const meta = preview.meta({ })`         |
@@ -64,7 +64,7 @@ export const ClickTest: Story = {
 ```
 
 ```tsx
-// CSF Next
+// CSF 4
 import { expect } from "storybook/test";
 import preview from "~/.storybook/preview";
 import { Toggle } from "./toggle";

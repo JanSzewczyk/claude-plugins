@@ -1,4 +1,4 @@
-# Storybook Testing API Reference (CSF Next)
+# Storybook Testing API Reference (CSF 4)
 
 Lookup only: the `.test()` / `play` context, the role and portal behaviour of common elements, and
 the import paths. Standard Testing Library queries, jest-dom matchers and `userEvent` methods work
