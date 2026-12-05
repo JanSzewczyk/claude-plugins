@@ -2,7 +2,8 @@ name: Plugin Budget Check ⚖️
 description: >
   Fail a plugin whose always-on tokens (skill and agent descriptions, paid in every session) reach
   the fail limit, and warn above the warn limit. Signed out, the CLI only estimates offline, 25-40%
-  low, and the limits scale down to match; pass an api-key for counted figures.
+  low, and the limits scale down to match; pass an api-key for counted figures. Runs its own pinned
+  Claude Code: from 2.1.334 `plugin details` counts agent descriptions too, up to 2.1.333 skills only.
 
 inputs:
   path:
@@ -17,6 +18,9 @@ inputs:
   budget-fail:
     description: Always-on tokens at which the check fails.
     default: "2000"
+  claude-version:
+    description: Claude Code version that measures the budget. From 2.1.334 agent descriptions count against the same limits.
+    default: "2.1.333"
   node-version:
     description: Node.js version the script runs on.
     default: "26"
@@ -31,7 +35,10 @@ runs:
 
     - name: Install Claude Code 🤖
       shell: bash
-      run: command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code
+      env:
+        VERSION: ${{ inputs.claude-version }}
+      # Into its own prefix: an earlier step may already have put another version on PATH.
+      run: npm install --prefix "$RUNNER_TEMP/claude-budget" --no-audit --no-fund "@anthropic-ai/claude-code@$VERSION"
 
     - name: Check the always-on token budget ⚖️
       shell: bash
@@ -41,4 +48,4 @@ runs:
         ANTHROPIC_API_KEY: ${{ inputs.api-key }}
         WARN: ${{ inputs.budget-warn }}
         FAIL: ${{ inputs.budget-fail }}
-      run: node "$SCRIPT" "$ROOT" --budget --warn-at "$WARN" --fail-at "$FAIL"
+      run: PATH="$RUNNER_TEMP/claude-budget/node_modules/.bin:$PATH" node "$SCRIPT" "$ROOT" --budget --warn-at "$WARN" --fail-at "$FAIL"

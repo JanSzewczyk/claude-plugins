@@ -9,7 +9,8 @@
 //            `claude plugin list --json` must show each one enabled. Catches what validate
 //            misses: wrong source paths, reserved names, dependency ranges nothing satisfies.
 //   budget   What does each plugin cost every session? `claude plugin details <plugin>` prints
-//            the always-on tokens (skill and agent descriptions); warn and fail thresholds.
+//            the always-on tokens; warn and fail thresholds. Up to Claude Code 2.1.333 the figure
+//            covers skill descriptions only, from 2.1.334 agent descriptions too.
 //
 // Load and install run in a throwaway HOME and CLAUDE_CONFIG_DIR that is deleted afterwards, so
 // the user's or the runner's own settings, installs and marketplaces are never read or written.

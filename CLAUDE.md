@@ -165,17 +165,22 @@ they apply only if that repo opts in the same way.
 **Load, install and token budget — `check-cli.mjs`.** Asks the CLI itself what validate and the
 drift check can't see: every plugin loads without errors (`claude --plugin-dir <plugin> plugin
 list --json`), installs from the marketplace (`marketplace add ./`, then `plugin install
-<plugin>@szum-tech` for each, then `plugin list`), and keeps its always-on tokens (skill and agent
-descriptions, from `claude plugin details`) under 1,800, failing at 2,000. Load and install run in
+<plugin>@szum-tech` for each, then `plugin list`), and keeps its always-on tokens (from
+`claude plugin details`) under 1,800, failing at 2,000. Load and install run in
 a throwaway `HOME`/`CLAUDE_CONFIG_DIR`, never your own config. Needs Claude Code 2.1.265+:
 
 ```bash
 node plugins/plugin-dev/skills/marketplace-creator/scripts/check-cli.mjs .
 ```
 
-Signed in, the budget is counted through the API (nextjs ~1,735 on 2026-11-05); signed out, as in
-CI without an `ANTHROPIC_API_KEY` secret, the CLI estimates offline 25–40% low and the limits scale
-down by 0.77 to match. CI runs the three checks in the `cli` job.
+Signed in, the budget is counted through the API (nextjs ~1,694 on 2026-12-05, 2.1.309); signed out,
+as in CI without an `ANTHROPIC_API_KEY` secret, the CLI estimates offline 25–40% low and the limits
+scale down by 0.77 to match. CI runs the three checks in the `cli` job.
+
+What the figure covers depends on the CLI: skill descriptions up to 2.1.333, skill and agent
+descriptions from 2.1.334. `plugin-budget-check` pins 2.1.333 (its `claude-version` input), so agent
+descriptions are not budgeted in CI. A local run on 2.1.334+ counts them and fails `nextjs` and
+`python`.
 
 **Skill audit sweep.** CI runs the mechanical half of `/skill-audit` on every skill and fails on
 errors (a description over 1,024 characters, a broken frontmatter contract, a dead link); warnings

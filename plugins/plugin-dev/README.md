@@ -126,14 +126,15 @@ contains the action; the ones marked new ship from the release that follows this
 | `version-bump-check` 🏷️ (new) | a plugin changed and its version did not (marketplace or single-plugin repo; fetches the base history itself, no `fetch-depth: 0`; annotates the manifest, writes a step summary) | `base-ref`, `path`, `strict`, `ignore-plugins`, `node-version` |
 | `plugin-load-check` 🔌 (new) | a plugin loads with errors or not at all | `path`, `node-version` |
 | `plugin-install-check` 📦 (new) | a plugin does not install from the marketplace | `path`, `node-version` |
-| `plugin-budget-check` ⚖️ (new) | a plugin's always-on tokens reach the fail limit | `path`, `api-key`, `budget-warn`, `budget-fail`, `node-version` |
+| `plugin-budget-check` ⚖️ (new) | a plugin's always-on tokens reach the fail limit | `path`, `api-key`, `budget-warn`, `budget-fail`, `claude-version`, `node-version` |
 | `skill-audit` 🔎 (new) | a skill breaks the frontmatter contract, has a too-long description or a dead link | `path`, `skills-glob` (default `plugins/*/skills/*/`), `node-version` |
 | `knowledge-check` 📚 (new) | a knowledge note breaks the contract or a generated rendering is stale; for repos with a `knowledge/` folder | `path`, `strict-lint`, `node-version` |
 | `plugin-evals` 🧪 (new) | a plugin's `claude plugin eval` cases fall below the threshold; skipped with a notice without an `api-key` | `api-key`, `plugins` (default: every plugin with an `evals/` folder), `tag`, `runs`, `model`, `judge-model`, `threshold`, `artifact-name`, `path` |
 | `plugin-checks` ✅ | the bundle of the first five checks in one step, kept for workflows already pinned to it | `node-version`, `install-claude`, `strict`, `check-version-bumps`, `strict-version-bumps`, `ignore-plugins`, `base-ref`, `path`, `check-load`, `check-install`, `check-budget`, `budget-warn`, `budget-fail` |
 
-The CLI actions install Claude Code only when it is not already on the `PATH`, so three of them in
-one job install it once. Each action is a step; give each its own job when you want them in parallel,
+The load and install actions install Claude Code only when it is not already on the `PATH`.
+`plugin-budget-check` installs its own `claude-version` (default 2.1.333, the last one that leaves
+agent descriptions out of the figure) without touching the one on the `PATH`. Each action is a step; give each its own job when you want them in parallel,
 in the house style of the author's other workflows (icons in the workflow, job and step names, a
 `concurrency` group, `permissions: contents: read`):
 

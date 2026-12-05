@@ -279,12 +279,16 @@ source are listed under Not checked. Needs Claude Code 2.1.265 or later.
 | install | `Source path does not exist: <path>` | The entry's relative `source` points at a missing directory | Fix the `source` or move the plugin |
 | install | `Dependency "<p>@<m>" is installed at <v>, which does not satisfy: <range>` | A dependency range no version of that plugin satisfies | Raise the dependency's version or widen the range, in both manifests |
 | install | `` `claude plugin marketplace add` failed `` | A reserved or invalid marketplace name, or a catalog the CLI rejects | Read the CLI output under the message |
-| budget | `~<n> always-on tokens, over <warn>` / `at or over <fail>` | Skill and agent descriptions every session pays for, whether or not the plugin is used. Defaults warn above 1,800 and fail at 2,000, where the official marketplace highlights the cost | Shorten the longest descriptions (the per-component table of `claude plugin details <plugin>` names them), move rarely used skills behind `disable-model-invocation`, or split the plugin |
+| budget | `~<n> always-on tokens, over <warn>` / `at or over <fail>` | Skill and agent descriptions every session pays for, whether or not the plugin is used (agents are counted from Claude Code 2.1.334). Defaults warn above 1,800 and fail at 2,000, where the official marketplace highlights the cost | Shorten the longest descriptions (the per-component table of `claude plugin details <plugin>` names them), move rarely used skills behind `disable-model-invocation`, or split the plugin |
 
 The budget is only as good as the count. A signed-in CLI counts through the API; signed out it
 prints an offline estimate 25–40% lower, so the script scales both limits by `--offline-factor`
 (0.77, the lowest counted-to-offline ratio measured) and says `offline estimate` in the report.
 An offline failure is always a real one; an offline pass near the limit is worth a signed-in run.
+
+Up to Claude Code 2.1.333 `plugin details` leaves agent descriptions out of the figure, offline and
+counted; 2.1.334 added them. A plugin with agents can pass on one version and fail on the next with
+no change of its own. The `plugin-budget-check` action pins 2.1.333 (`claude-version`).
 
 A dependency range with no matching `<plugin>--v*` tag is a drift warning (the dependencies
 contract), not an install error: on Claude Code 2.1.309 a directory or GitHub marketplace
