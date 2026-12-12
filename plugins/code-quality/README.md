@@ -38,11 +38,11 @@ Detects the ecosystems from the repo's manifest files, then reads only the match
 
 | Ecosystem | Tools                                      | Status                 |
 | --------- | ------------------------------------------ | ---------------------- |
-| Node      | npm, pnpm, yarn, bun                       | Verified               |
+| Node      | npm, pnpm, Yarn 1 and Berry, Bun           | Verified for npm       |
 | Python    | uv, Poetry, PDM, Pipenv, pip-tools, pip    | **Beta, to be tested** |
 | Java/JVM  | Maven, Gradle                              | **Beta, to be tested** |
 
-Beta means the whole flow has not been run end-to-end: the Python commands were run one by one on throwaway projects, the Java/JVM ones were only checked against documentation. The skill says so when it selects a beta profile, and repeats it in the report and the PR.
+Beta means the whole flow has not been run end-to-end: the Python commands were run one by one on throwaway projects, the Java/JVM ones were only checked against documentation. In the Node profile, the pnpm, Yarn and Bun commands were run one by one; the full flow was run with npm. The skill says so when it selects a beta profile, and repeats it in the report and the PR.
 
 ## Troubleshooting
 

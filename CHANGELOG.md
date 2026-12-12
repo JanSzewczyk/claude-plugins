@@ -15,6 +15,7 @@ newest three versions of each plugin.
 
 - `update-deps` runs the manifest cleanup for Python, and for Java/JVM (not yet verified), not only for Node.
 - The Python profile checks that no package moved between dependency sections, groups or extras before verifying.
+- `update-deps` covers every Node package manager with its own commands: npm, pnpm, Yarn 1, Yarn Berry (including Plug'n'Play) and Bun. It reads `packageManager` before the lockfile, updates `catalog:` versions in the catalog, and restores the PnP and pnpm workspace files on rollback.
 
 ### Changed
 
@@ -23,6 +24,7 @@ newest three versions of each plugin.
 ### Fixed
 
 - Python: outdated and audit commands no longer skip extras and dependency groups, and updates keep the existing version range style.
+- Node: the audit no longer suggests a Yarn auto-fix, which Yarn does not have, or bare `pnpm audit --fix`, which writes overrides. Removing an override in a Yarn 1 or Bun project now also clears the old resolution from the lockfile.
 - Python: Pipenv updates no longer use `pipenv update <pkg>`, which rewrote the range to `"*"`, and the audit no longer uses `pipenv audit`, which fails without a terminal.
 
 ## [3.6.0 code-quality] — 2026-12-05

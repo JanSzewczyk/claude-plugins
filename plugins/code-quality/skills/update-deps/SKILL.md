@@ -65,7 +65,7 @@ Open the pull request
 
 | Marker                                                                                       | Ecosystem   | Profile                                                            | Status                 |
 | -------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------ | ---------------------- |
-| `package.json`                                                                               | Node        | [references/ecosystems/node.md](./references/ecosystems/node.md)     | Verified               |
+| `package.json`                                                                               | Node        | [references/ecosystems/node.md](./references/ecosystems/node.md)     | Verified for npm       |
 | `pyproject.toml`, `requirements*.txt`, `requirements*.in`, `Pipfile`, `setup.py`, `setup.cfg` (only with `install_requires`) | Python | [references/ecosystems/python.md](./references/ecosystems/python.md) | **Beta, to be tested** |
 | `pom.xml`, `build.gradle(.kts)`, `settings.gradle(.kts)`, `libs.versions.toml`                | Java/JVM    | [references/ecosystems/java.md](./references/ecosystems/java.md)     | **Beta, to be tested** |
 | `go.mod`, `Cargo.toml`, `composer.json`, `Gemfile`                                            | unsupported | none                                                               | —                      |
