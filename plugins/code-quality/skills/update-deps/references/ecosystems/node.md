@@ -69,7 +69,7 @@ Preserve each entry's semver range operator (`^`, `~`, or exact) and its depende
 | Tool       | Command                                  |
 | ---------- | ---------------------------------------- |
 | npm        | `npm install <pkg>@<range> …`            |
-| pnpm       | `pnpm add <pkg>@<range> …`               |
+| pnpm       | `pnpm update <pkg>@<range> …`            |
 | Yarn 1     | `yarn upgrade <pkg>@<range> …`           |
 | Yarn Berry | `yarn up <pkg>@<range> …`                |
 | Bun        | `bun add <pkg>@<range> …`                |
@@ -80,7 +80,7 @@ Don't rewrite these specifiers; update their source instead:
 
 | Specifier                                  | What to do                                                                                                        |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `catalog:`, `catalog:<name>`               | pnpm: `pnpm add`/`pnpm update` writes the catalog in `pnpm-workspace.yaml`. Yarn Berry: `yarn up` **replaces `catalog:` with a plain range**, so edit `catalog` in `.yarnrc.yml` and run `yarn install`. Bun: `bun update` leaves the catalog unchanged, so edit `workspaces.catalog` in `package.json` and run `bun install` |
+| `catalog:`, `catalog:<name>`               | pnpm: `pnpm update` writes the catalog in `pnpm-workspace.yaml`, while `pnpm add` replaces `catalog:` with a plain range. Yarn Berry: `yarn up` **replaces `catalog:` with a plain range**, so edit `catalog` in `.yarnrc.yml` and run `yarn install`. Bun: `bun update` leaves the catalog unchanged, so edit `workspaces.catalog` in `package.json` and run `bun install` |
 | `workspace:`, `link:`, `file:`, git URLs   | Leave them. They are not registry versions                                                                        |
 | `npm:<name>@<range>` aliases               | Keep the alias and change only its range: `<alias>@npm:<name>@<range>`                                            |
 | `patch:` (Yarn), entries in `patchedDependencies` (pnpm, Bun) | A bump can break the patch: see Edge cases                                    |
@@ -88,7 +88,7 @@ Don't rewrite these specifiers; update their source instead:
 Then, before verifying, compare each section's package names with `HEAD`. This must print nothing (repeat for every `package.json` the group touched):
 
 ```bash
-node -e 'const fs=require("fs");const a=JSON.parse(require("child_process").execSync("git show HEAD:package.json")),b=JSON.parse(fs.readFileSync("package.json"));for(const s of ["dependencies","devDependencies","peerDependencies","optionalDependencies"]){const x=Object.keys(a[s]||{}).sort().join(),y=Object.keys(b[s]||{}).sort().join();if(x!==y)console.log("section changed:",s)}'
+node -e 'const fs=require("fs");const a=JSON.parse(require("child_process").execSync("git show HEAD:./package.json")),b=JSON.parse(fs.readFileSync("package.json"));for(const s of ["dependencies","devDependencies","peerDependencies","optionalDependencies"]){const x=Object.keys(a[s]||{}).sort().join(),y=Object.keys(b[s]||{}).sort().join();if(x!==y)console.log("section changed:",s)}'
 ```
 
 A printed section means a package moved: roll the group back and re-apply. Type-check, build and tests don't catch this, because a local install includes `devDependencies`. A package that a migration deliberately adds or removes is the only expected difference.
@@ -163,8 +163,8 @@ Removing the entry is not enough for npm, Yarn 1 and Bun: they keep the overridd
 | Tool       | Make the lockfile re-resolve                                                                                                    |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | npm        | `node -e 'const fs=require("fs"),l=require("./package-lock.json");for(const k of Object.keys(l.packages))if(k.endsWith("node_modules/<pkg>"))delete l.packages[k];fs.writeFileSync("package-lock.json",JSON.stringify(l,null,2))'` |
-| Yarn 1     | `node -e 'const fs=require("fs"),t=fs.readFileSync("yarn.lock","utf8");fs.writeFileSync("yarn.lock",t.split(/\n\n/).filter(b=>!/^"?<pkg>@/m.test(b)).join("\n\n"))'` |
-| Bun        | `node -e 'const fs=require("fs"),t=fs.readFileSync("bun.lock","utf8");fs.writeFileSync("bun.lock",t.split("\n").filter(l=>!/^\s*"<pkg>": \[/.test(l)).join("\n"))'` (text `bun.lock` only) |
+| Yarn 1     | `node -e 'const fs=require("fs"),p=process.argv[1],t=fs.readFileSync("yarn.lock","utf8");fs.writeFileSync("yarn.lock",t.split(/\n\n/).filter(b=>!b.split("\n").some(l=>l.replace(/^"/,"").startsWith(p+"@"))).join("\n\n"))' <pkg>` |
+| Bun        | `node -e 'const fs=require("fs"),p=process.argv[1],t=fs.readFileSync("bun.lock","utf8");fs.writeFileSync("bun.lock",t.split("\n").filter(l=>!l.includes("\": [\""+p+"@")).join("\n"))' <pkg>` (text `bun.lock` only) |
 | pnpm, Yarn Berry | Nothing: removing the entry re-resolves                                                                                   |
 
 List where it resolves with `npm ls <pkg>`, `pnpm why <pkg>`, `yarn why <pkg>` or `bun pm ls --all | grep <pkg>`.
