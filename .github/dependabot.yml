@@ -1,0 +1,20 @@
+# GitHub Actions is the only ecosystem with something to update: the repo has no package manifest
+# or lockfile. The Claude Code CLI that the composite actions install with `npm install` is not
+# tracked by Dependabot.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    # "/" reads only .github/workflows and a root action.yml, so the composite actions are listed
+    # separately.
+    directories:
+      - "/"
+      - "/.github/actions/*"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      github-actions:
+        patterns:
+          - "*"
