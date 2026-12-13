@@ -48,6 +48,11 @@ If no name was provided, ask for one before running.
 2. **Report** the created tree to the user and point them at the next step: filling in tables,
    types, components, etc., then re-exporting them from each zone's `index`.
 
+3. **Check for `ServiceError`** (`grep -rn "class ServiceError" --include="*.ts" . --exclude-dir=node_modules`).
+   When the project has none and no error type of its own, say that services need it and that
+   `/nextjs:setup-app-infrastructure errors` installs it (the `nextjs-developer` agent does this on
+   the first service).
+
 Do not run `npm run type-check`/`lint` afterwards — empty barrels use `export {};`, which is valid,
 but there is nothing to type-check yet.
 

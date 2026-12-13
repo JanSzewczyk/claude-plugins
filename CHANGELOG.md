@@ -9,6 +9,16 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [2.3.0 nextjs] — 2026-12-13
+
+### Added
+
+- `nextjs-developer` installs a missing shared module (env, logging, `ServiceError` and retry, action result types, toasts) when the code needs it, and reports what it added. A project that already solves the same thing its own way keeps it.
+
+### Changed
+
+- `run-nextjs-task` treats those packages as part of the task and lists them in its report; `generate-feature-package` says when `ServiceError` is missing; `nextjs-rules` asks the same of the main session.
+
 ## [3.7.0 code-quality] — 2026-12-05
 
 ### Added

@@ -21,6 +21,25 @@ the steps and the copy-in files; how to use what it installs is in `env-rules`, 
 
 No argument or `all`: every module that is missing. Ask nothing unless the argument names none of these.
 
+## When code needs a module
+
+Whoever writes the code (the `nextjs-developer` agent or the main session) installs a missing module
+without being asked, before the first code that uses it, and tells the user what was added and why.
+Install the module the code needs, never `all`.
+
+| Module | Needed before |
+| --- | --- |
+| `env` | the first environment variable the code reads |
+| `logging` | the first log call |
+| `errors` | the first function that can fail (service, data access, API call, route handler), or the first page in a project with no `app/error.tsx` |
+| `actions` | the first server action |
+| `toast` | the first toast the task asks for |
+
+A project that already solves the same thing its own way in code (its own error class or result type,
+logger or env validation) keeps it: follow it, install nothing for that module and say so. A rules
+file or doc that names a module the project does not contain is not such a solution: install the
+module and report the mismatch.
+
 Copy-in files are in `assets/`: `action-types.ts`, `service-error.ts`, `with-retry.ts`, `lib/toast/`.
 
 ## Steps
