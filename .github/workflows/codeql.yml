@@ -1,0 +1,49 @@
+name: CodeQL 🛡️
+
+# Code scanning for what the repo can execute: the workflows and composite actions, and the
+# JavaScript, TypeScript and Python that skills and hooks ship. This is CodeQL "advanced setup", so
+# default setup must stay off in the repository settings.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly, so new CodeQL queries also reach code that has not changed.
+    - cron: "27 4 * * 1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze 🔬 (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript, python]
+    steps:
+      - name: Checkout code 📚
+        uses: actions/checkout@v7
+      - name: Initialize CodeQL 🧰
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          # The fixtures are broken on purpose, to test the workflow checker.
+          config: |
+            paths-ignore:
+              - "**/tests/fixtures/**"
+      - name: Analyze 🔍
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
