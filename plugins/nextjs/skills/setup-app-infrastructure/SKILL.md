@@ -25,7 +25,9 @@ No argument or `all`: every module that is missing. Ask nothing unless the argum
 
 Whoever writes the code (the `nextjs-developer` agent or the main session) installs a missing module
 without being asked, before the first code that uses it, and tells the user what was added and why.
-Install the module the code needs, never `all`.
+Install the module the code needs, never `all`, and install that module whole: every file in its
+reference, also the ones the current change does not use yet (`errors` is `ServiceError`, `withRetry`
+and `app/error.tsx`).
 
 | Module | Needed before |
 | --- | --- |
