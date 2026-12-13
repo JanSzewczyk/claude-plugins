@@ -27,7 +27,7 @@ export async function withRetry<T, E extends ServiceError<string> = ServiceError
   for (let attempt = 1; ; attempt++) {
     const result = await fn();
     const [error] = result;
-    if (!error || !error.isRetryable || attempt >= maxAttempts) return result;
+    if (!error?.isRetryable || attempt >= maxAttempts) return result;
 
     const backoff = Math.min(baseDelayMs * 2 ** (attempt - 1), maxDelayMs);
     const wait = error.retryAfterMs !== undefined ? Math.min(error.retryAfterMs, maxDelayMs) : backoff;

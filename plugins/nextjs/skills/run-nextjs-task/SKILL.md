@@ -69,8 +69,9 @@ Run the agents one at a time, as `nextjs:nextjs-developer`, `nextjs:nextjs-teste
 
 1. **Build.** The brief, the environment note from step 0, and "return the files by kind, each
    `'use client'` with its reason, each acceptance criterion with its test file and layer, which
-   checks you ran with their summary lines", plus the brief's commit instructions: only the task's
-   files, committed with `git` (never a commit skill: it may stop to ask), the hash back. Gate:
+   checks you ran with their summary lines, and the shared infrastructure you added (or none)", plus
+   the brief's commit instructions: only the task's
+   files, the added infrastructure included, committed with `git` (never a commit skill: it may stop to ask), the hash back. Gate:
    step-gates.md, Build.
 2. **Test.** One pass: the tester lists the cases from the criteria, adds only what the developer's
    tests miss, runs each touched layer once with a non-watching command, reports defects as red
@@ -87,7 +88,8 @@ Run the agents one at a time, as `nextjs:nextjs-developer`, `nextjs:nextjs-teste
 
 Disagreements you cannot settle (the criteria and a team rule differ, two agents give opposite
 findings, a step wants a new dependency, a Node or framework version change, or a CI edit): do not
-ask. Take the option that follows the team rule and the stricter reading, state it as a decision
+ask. A module the developer installs with `setup-app-infrastructure`, with its packages, is not
+such a disagreement: it stays in the change and is reported. Take the option that follows the team rule and the stricter reading, state it as a decision
 taken in the report, and where no safe option exists leave the criterion unmet and stop the chain.
 
 Never edit anything under `specs/`: a change the spec needs goes into the report.
@@ -102,7 +104,7 @@ brief: a Conventional Commits commit, no push, no pull request, and the report s
 
 ## 7. Report
 
-Short, in this order: files changed; test result per layer (command and outcome); criteria not met,
+Short, in this order: files changed; infrastructure added (modules, packages), or "none"; test result per layer (command and outcome); criteria not met,
 or "none"; the pull request link if one was opened; open findings; decisions taken; what was not
 checked (E2E, a skipped build); Proposals, collected as in
 [proposals.md](../../references/proposals.md). The caller verifies the branch itself, so the report

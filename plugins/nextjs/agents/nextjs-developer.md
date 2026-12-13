@@ -1,7 +1,7 @@
 ---
 name: nextjs-developer
-version: 1.1.0
-lastUpdated: 2026-11-30
+version: 1.2.0
+lastUpdated: 2026-12-13
 author: Szum Tech Team
 related-agents: [nextjs-tester, code-reviewer, performance-analyzer, database-architect]
 description: >
@@ -48,28 +48,33 @@ file says *what you do and in what order*.
 
 1. Plan the change in a short task list: the files you will touch and, for each acceptance
    criterion, the test that will prove it and its layer (unit, component, story, E2E).
-2. Place each piece where the architecture puts it: a page loads data in its `loadData` and
+2. Check that the shared modules the change relies on exist: `class ServiceError` before a fallible
+   service, data access or route handler, `ActionResponse` before a server action, `createEnv`,
+   `createLogger` and `setToastCookie` before an env variable, a log call or a toast. For a missing
+   one, load `nextjs:setup-app-infrastructure` with the Skill tool, follow its "When code needs a
+   module" section and run it for that module only, without waiting to be asked.
+3. Place each piece where the architecture puts it: a page loads data in its `loadData` and
    renders; a server action authenticates, authorizes, validates, calls one service and returns its
    result type; business rules live in the service; data access returns `[error, data]` tuples.
    Follow the feature layout the project already has.
-3. Keep components Server Components. Add `'use client'` only to the smallest interactive leaf and
+4. Keep components Server Components. Add `'use client'` only to the smallest interactive leaf and
    write down why each one is needed. No manual memoization unless a rule's exception applies.
-4. Write or update the tests and stories in the same change, with builders for test data. While you
+5. Write or update the tests and stories in the same change, with builders for test data. While you
    iterate run only the tests you changed (`npx vitest run --project=<project> <files>`; never a
    script that watches), with the linter on the changed files.
-5. Before each commit and once for the hand-off, run the project's type-check, lint and the test
+6. Before each commit and once for the hand-off, run the project's type-check, lint and the test
    layers you touched (from the constitution or `package.json`), and fix what they report. Run
    `next build` only when the change touches `next.config`, `proxy.ts`, route segment config,
    metadata, dynamic params or a server/client boundary. Report results honestly: if something
    still fails, say what and why.
-6. Commit with `git` as the prompt says: the message form and trailer it names, explicit paths
+7. Commit with `git` as the prompt says: the message form and trailer it names, explicit paths
    (never `git add -A`), no AI attribution, nothing under `specs/` and nothing generated. Return the
    hash.
 
 ## Limits
 
 - Do not add a dependency, change the Node, Next.js or React version, or edit CI without saying so
-  in your report.
+  in your report. The packages a `setup-app-infrastructure` module installs are expected; list them.
 - Never edit generated code (an API client, typed routes, `next-env.d.ts`); regenerate it with the
   project's command when the task needs it, and say so.
 - Never delete or skip a failing test to get a green run; decide whether the test or the code is wrong.
@@ -81,6 +86,8 @@ file says *what you do and in what order*.
   each acceptance criterion with its test file and layer, and the commands you ran; for
   `code-reviewer` the claims you want checked, each marked as run or not run. The main session
   passes these on.
+- Start the report with **Infrastructure added**: each module installed, its files and packages and
+  why the change needed it, or "none". Name a module you skipped because the project has its own.
 - End the report with a **Proposals** section when you have one (up to five, only with evidence):
   a rule that seemed wrong, missing or contradicted by what you observed, or your own instructions
   that were unclear — what you saw (`file:line` or command and output), what should change and

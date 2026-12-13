@@ -22,7 +22,7 @@ Next.js full-stack development — agents and skills for building modern web app
 | **nextjs-server-action-rules** | — (preloaded) | Generated background knowledge: auth and permissions inside every action, Zod validation, the `ActionResponse<T>` result, revalidation, forms. Preloaded by the developer and the reviewer; the tester loads it on demand. |
 | **loglayer-rules** | — (on demand) | Generated background knowledge: LogLayer and Pino logging, module loggers, constant messages, errors, levels, redaction, request id. The developer and the reviewer load it when a task touches logging. |
 | **env-rules** | — (on demand) | Generated background knowledge: T3 Env server and client schemas, public variables, coercion, defaults, env in tests. The developer and the reviewer load it when a task touches env. |
-| **setup-app-infrastructure** | `/setup-app-infrastructure` | Adds validated env (T3 Env), LogLayer logging, ServiceError and retry helper, server action result types and cookie toasts to a project. |
+| **setup-app-infrastructure** | `/setup-app-infrastructure` | Adds validated env (T3 Env), LogLayer logging, ServiceError and retry helper, server action result types and cookie toasts to a project. `nextjs-developer` installs a missing module when the code needs it and says so. |
 | **generate-feature-package** | `/generate-feature-package` | Scaffolds a new `features/<name>/` domain package — zone folders and barrel files following the feature-architecture spec |
 | **devlogs** | `/devlogs` | Audits a LogLayer + Pino dev-session log (`tmp/app.log`) for missing context, sensitive-data leaks, and logging-rule violations |
 | **api-test** | `/api-test` | Testing Next.js Route Handlers with Playwright — real HTTP requests, response validation |
