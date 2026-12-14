@@ -599,6 +599,14 @@ describe("move", () => {
     assert.deepEqual(target.include, ["testing/builders/principles/*", "typescript/mimicry-js/**", "testing/**/factory-boy/**"]);
   });
 
+  test("leaves a glob alone when it already matches the new id", () => {
+    const targetsBefore = readFileSync(join(root, "knowledge/targets.json"), "utf8");
+    const { rewritten } = move(root, "testing/storybook/portal-content-via-screen", "testing/storybook/query-portal-content-via-screen");
+    assert.equal(rewritten.includes("knowledge/targets.json"), false);
+    assert.equal(readFileSync(join(root, "knowledge/targets.json"), "utf8"), targetsBefore);
+    assert.ok(byId("testing/storybook/query-portal-content-via-screen"));
+  });
+
   test("rewrites an id quoted in another note's body", () => {
     edit(note("testing/storybook/portal-content-via-screen"), "## Why", "## Why\n\nSee `testing/principles/query-like-a-user`.");
     move(root, "testing/principles", "principles/testing");
