@@ -9,6 +9,30 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [2.4.0 nextjs] — 2026-12-14
+
+### Added
+
+- `loglayer-rules` and `devlogs`: create the root `LogLayer` with `errorSerializer: serializeError` from `serialize-error`, and log an error through a level method with a message, never through `errorOnly` or `copyMsgOnOnlyError`.
+- `nextjs-rules`: a feature that lacks the `server/db/` file or `server/permissions.ts` its code needs gets it at the path the rules name, shaped as `generate-feature-package` scaffolds it, never inline.
+
+## [1.4.0 shared-rules] — 2026-12-14
+
+### Added
+
+- `nextjs-logging.md`: the two new LogLayer rules, root `errorSerializer: serializeError` and no `errorOnly` or `copyMsgOnOnlyError`.
+
+## [1.7.1 knowledge-dev] — 2026-12-14
+
+### Changed
+
+- `librarian` 1.0.3 no longer preloads the `knowledge-author` skill; its review procedure is in the agent, so each parallel review starts with less context.
+- `knowledge-author ingest`: reads a docs page that has no `.md` form, records a source that states no version, keeps a merge from adding a second decision to a note, marks a convention that goes beyond the source in the note's Why, and keeps an outer plan's file from being overwritten unnoticed.
+
+### Fixed
+
+- `knowledge.mjs move` no longer adds an explicit `include` for a note renamed inside a folder that a `targets.json` glob already selects.
+
 ## [1.10.0 react] — 2026-12-14
 
 ### Added
