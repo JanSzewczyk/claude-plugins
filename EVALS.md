@@ -15,9 +15,10 @@ appears in `claude plugin --help`, but running it is gated per organization: whe
 closed both `eval` and `eval init` print `` `plugin eval` is currently in early access `` and exit
 1.
 
-**The cases in this repo have therefore been authored against the documented case format but have
-not yet been executed.** Treat the first real run as a shakedown of the suite itself: expect to
-adjust prompts that turn out to be ambiguous, and `max_turns` where a case runs out of room.
+The gate is open for this account: the `evals/nextjs-agents` cases ran on 2026-11-30 and
+`routing-knowledge-ingest` on 2026-12-14 (3/3, Claude Code 2.1.309). Most other cases have not run
+yet. Treat a case's first run as a shakedown of the case itself: expect to adjust prompts that turn
+out to be ambiguous, and `max_turns` where a case runs out of room.
 
 Enablement arrives automatically on first-party clients after `claude update` and a fresh session.
 Clients that route through Bedrock, Vertex, an LLM gateway, or a custom `ANTHROPIC_BASE_URL` — and
