@@ -925,11 +925,13 @@ async function probe(url, fetchImpl) {
 const under = (id, prefix) => id === prefix || id.startsWith(`${prefix}/`);
 
 // What one glob becomes. A glob inside the moved folder moves with it; a broader glob that matched
-// moved notes gains the new location, and is dropped once no note that stays behind matches it.
+// moved notes gains the new location, and is dropped once no note that stays behind matches it. A
+// glob that already matches every new id (a rename inside `typescript/loglayer/**`) stays as it is.
 function moveGlob(glob, from, to, movedIds, stayingIds) {
   if (under(glob, from)) return [to + glob.slice(from.length)];
   const regex = globToRegExp(glob);
   if (!movedIds.some((id) => regex.test(id))) return [glob];
+  if (movedIds.every((id) => regex.test(to + id.slice(from.length)))) return [glob];
   const added = movedIds.length === 1 && movedIds[0] === from ? to : `${to}/**`;
   return stayingIds.some((id) => regex.test(id)) ? [glob, added] : [added];
 }
