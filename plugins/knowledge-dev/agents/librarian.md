@@ -1,7 +1,7 @@
 ---
 name: librarian
-version: 1.0.2
-lastUpdated: 2026-12-05
+version: 1.0.3
+lastUpdated: 2026-12-14
 author: Szum Tech Team
 related-agents: []
 description: >
