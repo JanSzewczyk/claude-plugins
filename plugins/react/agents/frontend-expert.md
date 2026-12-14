@@ -1,7 +1,7 @@
 ---
 name: frontend-expert
-version: 1.4.0
-lastUpdated: 2026-11-30
+version: 1.5.0
+lastUpdated: 2026-12-14
 author: Szum Tech Team
 related-agents: [storybook-tester, performance-analyzer, code-reviewer]
 description: Implement UI components, style with Tailwind CSS, integrate with design systems, build React components, and fix UI bugs. Use proactively for any frontend-related tasks.

@@ -9,6 +9,23 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.10.0 react] — 2026-12-14
+
+### Added
+
+- Story rules taken from Storybook 11's official agent skills: never fake the network with a module mock or a replaced `fetch`, and without MSW write only the stories that send no request; register `sb.mock()` by its path relative to the preview, with the extension; query `canvas` without `within()`; assert `toBeDisabled()` instead of clicking a disabled control; fix only the accessibility violations your change caused and never change `parameters.a11y.test`; set `title` only where the project's stories do.
+- `create-stories` runs story tests with `npx storybook tools test run` when `@storybook/addon-vitest` is enabled, falling back to vitest.
+- `frontend-expert` 1.5.0 looks up existing components with `npx storybook tools docs list/show` before building UI.
+
+### Changed
+
+- An interactive component gets a story for the state its interaction reaches, whose `play` drives it there and asserts the visible result; independent checks stay in `.test()`.
+- New story files import the preview by its relative path and leave `title` out unless the project's stories set one; existing files keep their import.
+
+### Fixed
+
+- `create-stories/references/mocking.md` registered `sb.mock()` with an alias path, which Storybook does not accept.
+
 ## [2.3.0 nextjs] — 2026-12-13
 
 ### Added
