@@ -3,7 +3,7 @@ title: Attach a caught error with withError, never in withMetadata or the messag
 summary: log.withError(err) keeps the stack through the configured serializer; { error } or err.message loses it.
 impact: high
 applies: [typescript, loglayer]
-sources: [https://loglayer.dev/logging-api/error-handling, https://loglayer.dev/cheatsheet]
+sources: [https://loglayer.dev/logging-api/error-handling, https://loglayer.dev/cheatsheet, https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify]
 ---
 
 ## Rule
