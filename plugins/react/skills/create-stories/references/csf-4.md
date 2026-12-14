@@ -6,8 +6,8 @@
 definePreview (.storybook/preview.tsx) → preview.meta (story file) → meta.story → Story.test()
 ```
 
-- Import the preview object with the path existing stories already use (`~/.storybook/preview`,
-  `#.storybook/preview`, …) — never a deep relative path.
+- In a new story file, import the preview object by its path relative to the story file
+  (`../.storybook/preview`, `../../.storybook/preview`, …). An existing file keeps its import.
 - **Export only stories** — the `meta` object stays local.
 - **Inferred types** — they come from `component` and `args`; annotate nothing.
 - Derive a variant from an existing story with `Story.extend({ args: {...} })` instead of copying
@@ -22,12 +22,11 @@ definePreview (.storybook/preview.tsx) → preview.meta (story file) → meta.st
 // components/submit-button.stories.tsx  — next to the component
 import { expect, fn } from "storybook/test";
 
-import preview from "~/.storybook/preview";
+import preview from "../.storybook/preview";
 
 import { SubmitButton } from "./submit-button";
 
 const meta = preview.meta({
-  title: "Components/Submit Button",
   component: SubmitButton,
   args: { onClick: fn() },
 });
@@ -47,4 +46,4 @@ File name: the component's file name + `.stories.tsx`, in the same directory.
 
 ## `title`
 
-How to write and group it is a rule in `rules.md`, with the story names.
+Whether to set it, and how to group it, is a rule in `rules.md`, with the story names.

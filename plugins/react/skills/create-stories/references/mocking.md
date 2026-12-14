@@ -40,13 +40,16 @@ Registration, in `.storybook/preview.ts`:
 import { definePreview } from "@storybook/nextjs-vite";
 import { sb } from "storybook/test";
 
-sb.mock(import("~/lib/session"), { spy: true }); // real implementation, calls recorded — the default
+sb.mock(import("../lib/session.ts"), { spy: true }); // real implementation, calls recorded — the default
 sb.mock(import("uuid")); // without spy: fully automocked, every export returns undefined
 
 export default definePreview({
   /* ... */
 });
 ```
+
+Register a local module by its path relative to the preview file, with the extension; an alias
+(`~/lib/session`) or subpath import is not resolved.
 
 A richer fake: a hand-written module in a `__mocks__` directory next to the original
 (`lib/__mocks__/session.ts`), or at the project root for packages from `node_modules`.
@@ -97,6 +100,9 @@ export const LoadedUsers = meta.story({
 - **GraphQL** → `graphql.query("OperationName", () => HttpResponse.json({ data }))`, with the client
   provider added as a decorator.
 - Assert on what renders after the response with `findBy*`, not on the request.
+- **No MSW in the project** → never fake the request with `sb.mock()` or a replaced `fetch`. Write
+  only the stories that send no request (a loading story sends one too), and name the skipped ones
+  with the MSW install in the report; install it only after the user accepts.
 
 ## Next.js navigation
 

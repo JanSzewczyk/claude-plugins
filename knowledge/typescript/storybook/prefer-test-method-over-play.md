@@ -1,31 +1,34 @@
 ---
-title: Attach independent checks to one story with .test(), not separate play stories
-summary: One .test() per independent behaviour; play only for a demo or one flow whose steps depend on each other.
+title: Use .test() for independent checks, and play only for the state an interaction reaches
+summary: One .test() per independent behaviour; play drives an interactive component into the state it reaches and asserts it.
 impact: high
 applies: [typescript, storybook@>=11]
-sources: [https://storybook.js.org/docs/writing-tests/interaction-testing]
+sources: [https://storybook.js.org/docs/writing-tests/interaction-testing, https://github.com/storybookjs/storybook/blob/v11.0.5/code/core/src/cli/skills/content/build-write-stories-skill.ts]
 ---
 
 ## Rule
 
-Write every independent assertion as its own `.test()` on the story that has the right args. Use
-`play` only for a demo without assertions, or for one flow whose steps genuinely depend on each
-other, grouped with `step()`.
+Write every independent assertion as its own `.test()` on the story that has the right args. Give
+an interactive component a story for the state its interaction reaches (`SubmittedForm`), whose
+`play` drives it there and asserts the visible result, grouped with `step()` when it has phases.
+Keep the checks of the starting state on a story without `play`, so they do not depend on what
+`play` did.
 
 ## Why
 
-Separate stories per test multiply `meta.story()` boilerplate and fill the sidebar with copies of
-the same state. Assertions packed into one `play` stop at the first failure, so one broken
-behaviour hides the result of every check after it.
+Assertions packed into one `play` stop at the first failure, so one broken behaviour hides the result
+of every check after it. A story reached by an interaction is a state of its own, shown in the docs;
+a story made only to hold one more check is a copy of a state that already exists.
 
 ## Incorrect
 
 ```ts
-export const SubmitClicked = meta.story({
+export const FilledForm = meta.story({
+  args: { defaultValues: filled },
   play: async ({ canvas, userEvent, args }) => {
+    await expect(canvas.getByLabelText(/email/i)).toHaveValue(filled.email);
     await userEvent.click(canvas.getByRole("button", { name: /submit/i }));
-    await expect(args.onSubmit).toHaveBeenCalled();
-    await expect(canvas.getByRole("button")).toBeDisabled();
+    await expect(args.onSubmit).toHaveBeenCalledOnce();
   },
 });
 ```
@@ -40,8 +43,10 @@ FilledForm.test("Clicking submit calls onSubmit", async ({ canvas, userEvent, ar
   await expect(args.onSubmit).toHaveBeenCalledOnce();
 });
 
-FilledForm.test("Disables submit while saving", async ({ canvas, userEvent }) => {
-  await userEvent.click(canvas.getByRole("button", { name: /submit/i }));
-  await expect(canvas.getByRole("button", { name: /submit/i })).toBeDisabled();
+export const SubmittedForm = FilledForm.extend({
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: /submit/i }));
+    await expect(await canvas.findByText(/thanks for signing up/i)).toBeVisible();
+  },
 });
 ```

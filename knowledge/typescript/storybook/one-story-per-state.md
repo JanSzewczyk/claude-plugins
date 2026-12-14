@@ -8,9 +8,10 @@ sources: [https://storybook.js.org/docs/writing-stories]
 
 ## Rule
 
-Create a story for each state the component can render, defined by its args or mocks. When two checks
-need the same args, attach both as tests to one story. Interaction, keyboard and accessibility are
-tests on these stories, never stories of their own.
+Create a story for each state the component can render, defined by its args, its mocks or an
+interaction that leaves it looking different (`SubmittedForm`). When two checks need the same args, attach both as
+tests to one story. Keyboard and accessibility checks are tests on these stories, never stories of
+their own.
 
 ## Why
 

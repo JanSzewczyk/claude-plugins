@@ -2,7 +2,8 @@
 
 `Story.test(name, fn)` attaches an independent test to a story. Each test renders the story fresh,
 runs in the browser through the Vitest addon, and reports on its own in the Storybook UI and the
-test run. It is the default for every assertion — `play` is the exception (last section).
+test run. It is the default for every independent assertion; `play` drives a story into the state
+an interaction reaches (last section).
 
 Requires `features.experimentalTestSyntax: true` in `.storybook/main.ts`.
 
@@ -53,7 +54,7 @@ Group by **category**, not by element. One `.test()` per element is an anti-patt
 
 | Kind | Stories | Tests | Watch for |
 | --- | --- | --- | --- |
-| Button | one per variant, `Disabled`, `Loading` | click calls the `fn()` once; Enter (and Space) activates it from focus; disabled and loading ignore clicks | loading sets `aria-busy="true"`, shows a `progressbar` and disables |
+| Button | one per variant, `Disabled`, `Loading` | click calls the `fn()` once; Enter (and Space) activates it from focus; disabled and loading assert `toBeDisabled()`, never a click | loading sets `aria-busy="true"`, shows a `progressbar` and disables |
 | Dialog / modal | `Open`, `Closed`, one per visual variant | title and message render; `aria-modal="true"`, `aria-labelledby` (and `aria-describedby` with body copy); confirm / cancel call the right callback and not the other; Tab order reaches the actions; Escape calls `onCancel` | focus is trapped while open and returns to the trigger on close (`waitFor` + `toHaveFocus()`); closed case asserts with `queryByRole("dialog")` + `not.toBeInTheDocument()` |
 | Select / combobox (portal) | one | open the trigger in `canvas`, pick the option with `screen.findByRole("option")`, assert `onChange` value | native `<select>` has no portal: `userEvent.selectOptions` + `toHaveValue` |
 | List / table | `EmptyList`, `PopulatedList` (`builder.many(n)`), `LoadingList` | empty message; row count is `items.length` (+1 when there is a header row); clicking a row calls back with that item | count from `args.items`, never a hard-coded number |
@@ -86,19 +87,20 @@ Every test passes alone and in any order, and waits for a condition rather than 
 (`rules.md`). Mocks are configured and reset in
 `beforeEach` — see `mocking.md`.
 
-## `play` — the exception
+## `play` — the state an interaction reaches
 
-`play` runs once after a story renders, in the Storybook UI and in the test run. With `.test()`
-available it has exactly two jobs:
+`play` runs once after a story renders, in the Storybook UI and in the test run, and every `.test()`
+on that story runs after it. So `play` goes on a story of its own, never on the story whose starting
+state other tests check:
 
-| Need                                                            | Use                       |
-| --------------------------------------------------------------- | ------------------------- |
-| An independent check of behaviour                               | `.test()` — always        |
-| Show the component **after** an interaction in the docs (demo)  | `play`, no assertions     |
-| ONE flow whose steps genuinely depend on each other             | `play` with `step()`      |
+| Need                                                             | Use                                                                          |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| An independent check of behaviour                                | `.test()` — always                                                           |
+| An interactive component: the state its main interaction reaches | a story whose `play` drives it there and asserts the visible result — (b)    |
+| Show the component **after** an interaction in the docs (demo)   | `play`, no assertions — (a)                                                  |
 
-Rough split: `.test()` ≈ 90 %, `play` ≈ 10 %. Never put independent assertions in `play` — one
-failing assertion hides every later one, and the story itself turns red in the docs.
+Never put independent assertions in `play` — one failing assertion hides every later one, and the
+story itself turns red in the docs.
 
 ### (a) Demo — a state reached by interaction
 
@@ -116,7 +118,7 @@ FilledForm.test("Enables submit once both fields are filled", async ({ canvas })
 });
 ```
 
-### (b) One dependent narrative
+### (b) Interactive component — the state its interaction reaches
 
 ```tsx
 // onSubmit: fn() is set in meta.args
