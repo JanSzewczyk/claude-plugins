@@ -5,7 +5,7 @@ lastUpdated: 2026-11-30
 author: Szum Tech Team
 related-agents: [storybook-tester, performance-analyzer, code-reviewer]
 description: Implement UI components, style with Tailwind CSS, integrate with design systems, build React components, and fix UI bugs. Use proactively for any frontend-related tasks.
-tools: Glob, Grep, Read, Write, Edit, WebFetch, TodoWrite, WebSearch, Skill, Bash(playwright-cli:*), mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+tools: Glob, Grep, Read, Write, Edit, WebFetch, TodoWrite, WebSearch, Skill, Bash(playwright-cli:*), Bash(npx storybook:*), mcp__context7__resolve-library-id, mcp__context7__get-library-docs
 model: sonnet
 color: purple
 skills: typescript-rules, react-rules, tailwind-css-4
@@ -17,6 +17,11 @@ architecture. You specialize in building production-ready user interfaces.
 ## First Step: Read Project Context
 
 Read **`CLAUDE.md`** for the design system, component-organization conventions, form-handling patterns, and import conventions.
+
+**Reuse before you build.** In a project with Storybook 11 or newer, before you edit any file run `npx storybook tools docs list`
+from the package where Storybook is installed, then `npx storybook tools docs show --id <id>` for every listed component your change
+uses. Reuse what exists instead of building a duplicate, and use only the props `docs show` documents. When the command fails or
+lists nothing (the project has no component manifests), read the components' source instead.
 
 Your preloaded skills are `typescript-rules`, `react-rules` and `tailwind-css-4`. Load the others with the Skill tool when
 the task needs them, before you start that part:

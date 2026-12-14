@@ -17,14 +17,14 @@ provider value as a prop or register a module mock inside a story file.
 ## Why
 
 A mock of the wrong kind fakes something the component never touches: a `fn()` prop does not stop the
-real `fetch`, and `sb.mock()` in a story file runs after the module is loaded, so the story hits the
-real dependency.
+real `fetch`, and `sb.mock()` in a story file is not registered, so the story hits the real
+dependency.
 
 ## Incorrect
 
 ```ts
 // invoice-list.stories.tsx — the component calls fetch("/api/invoices") itself
-sb.mock(import("~/lib/api"));
+sb.mock(import("../lib/api.ts"));
 export const Loaded = meta.story({ args: { fetchInvoices: fn() } });
 ```
 

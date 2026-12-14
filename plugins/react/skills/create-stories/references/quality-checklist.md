@@ -9,8 +9,8 @@ being carried over.
 | Check                                                         | If it fails                                   |
 | ------------------------------------------------------------- | --------------------------------------------- |
 | CSF 4 (`preview.meta` / `meta.story`, no default export)      | rewrite the file as factories, keep behaviour |
-| Preview imported via the project's preview path               | fix the import                                |
-| `title` human-readable and in the project's grouping          | fix                                           |
+| Preview imported (an existing working import stays as it is)  | fix a missing or broken import                |
+| `title` set only where the project's stories set one          | fix                                           |
 | Callback props mocked with `fn()` in `meta.args`              | fix                                           |
 | Mocks match what is faked (MSW for network, `sb.mock` for modules, decorators for context) | fix |
 | No `sb.mock()` inside the story file                          | move to `.storybook/preview` (with approval)  |
@@ -30,7 +30,8 @@ being carried over.
 
 Sound intent, wrong form. Correct the form, keep the behaviour under test.
 
-- `userEvent` / `within` imported instead of destructured
+- `userEvent` imported instead of destructured; `within()` wrapped around the canvas
+- a click on a disabled control (assert `toBeDisabled()` instead)
 - missing `await` on `userEvent` or `expect`
 - `getByTestId` / `querySelector` where a semantic query exists
 - `getBy*` used for an absence check (should be `queryBy*`)
