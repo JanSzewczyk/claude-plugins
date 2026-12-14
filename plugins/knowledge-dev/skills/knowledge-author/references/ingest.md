@@ -23,7 +23,7 @@ Nothing under `knowledge/`, `targets.json` or any plugin changes before review 2
 | Source | How |
 | --- | --- |
 | Local file | `Read`; a long PDF in page ranges until the end |
-| URL | `WebFetch`, asking for the full content. It may condense the page: when it does, `curl -sL` the page (or its `.md` / `llms.txt` form) into a temporary file and read that |
+| URL | `WebFetch` (or the `web-fetch` agent), asking for the full content. It may condense the page: when it does, `curl -sL` the page (or its `.md` / `llms.txt` form) into a temporary file and read that. A docs site often has no `.md` form: keep only the HTML's `<main>` or `<article>` element, strip the tags and read the text |
 | Library docs | Context7 or the docs bundled with the package, when the session has them |
 | Pasted text | as given |
 
@@ -36,7 +36,9 @@ Nothing under `knowledge/`, `targets.json` or any plugin changes before review 2
 ## 2. Draft the guideline
 
 Enter plan mode (`EnterPlanMode`, unless already in it) and write the guideline into the plan file,
-which is the only file plan mode may change.
+which is the only file plan mode may change. When the ingest runs inside a larger approved plan
+(such as a `ship-task` run), that plan's file is the same one and gets overwritten: keep what you
+still need from it in the progress list first.
 
 ```markdown
 # <Topic> guidelines
@@ -48,6 +50,8 @@ Source: <URL or path> · read <YYYY-MM-DD> · version: <as the source states it>
 - <one rule or mechanic per bullet>
 ```
 
+- The version is the one the source states. When it states none, write `not stated` and, if you
+  looked it up, the package's current version labelled with where it came from.
 - English, in your own words. Knowledge only: mechanics, rules, conventions, configuration.
 - Concise, but every important piece of the source is in. There is no line limit: the length follows
   the scope of the source. A source covering several tools keeps each tool's configuration in its own
@@ -96,6 +100,9 @@ Enter plan mode again (the plan file is overwritten, hence step 3 first). Read `
 | drop: fact | an API fact the library's docs state (D9). It stays in the guideline only |
 | drop: covered | `<id>` already says it |
 
+A merge must still fit the target note's title. When it adds a second decision (the title would
+need "and"), merge it into the note whose decision it extends, or make it a new note.
+
 An item that contradicts a note: ask with `AskUserQuestion` which wins before showing the plan.
 
 The plan, written to the plan file in the user's language:
@@ -111,7 +118,9 @@ Show it with `ExitPlanMode`.
 ## 5. Write the notes
 
 Execute the approved table: `new <id> --about "<decision>"` or edit the named note, following
-**Add one rule** and **Write a guide** in the SKILL.md. An `https://` source goes into `sources`.
+**Add one rule** and **Write a guide** in the SKILL.md. An `https://` source goes into `sources`, and
+so does any other page a claim in the note rests on. A note that goes beyond the source, such as a
+ban on an API the source offers, says in Why that it is the team's convention.
 When `new` lists a close note the plan missed, stop and ask. Then `targets.json`, `validate`,
 `build`, `check`.
 

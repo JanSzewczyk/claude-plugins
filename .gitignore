@@ -20,3 +20,7 @@ node_modules/
 
 # Local design workspace for the knowledge base (plan, PoC, A/B runs)
 /claude-plugins-knowledge-base/
+
+# Eval run output (claude plugin eval)
+/plugins/*/evals/results/
+/evals/*/results/
