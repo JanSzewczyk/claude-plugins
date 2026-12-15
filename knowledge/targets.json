@@ -195,6 +195,18 @@
     },
     {
       "kind": "knowledge-skill",
+      "skill": "plugins/typescript/skills/drizzle-rules",
+      "title": "Database rules (Drizzle ORM, Postgres, Supabase)",
+      "description": "Team conventions for the database layer of a TypeScript app on Drizzle ORM 0.x and Postgres or Supabase: foreign key indexes, timestamptz and text columns, committed drizzle-kit migrations, a unique tail in every page order, owner checks and limits enforced in the write, SQLSTATE read from the DrizzleQueryError cause, the postgres.js client on the transaction pooler, and RLS on every exposed table. Use when writing, fixing or reviewing a Drizzle schema, query, migration or database error mapping. Background knowledge that agents preload; not a command.",
+      "intro": "Apply these rules to every Drizzle schema, query, migration and database client you write or review. Transactions in the service, one operation per db function and the [error, data] tuple are in `nextjs-rules` and `typescript-rules`. The first section is always in force; open a rule from the table when the task touches it.",
+      "include": ["principles/database/**", "typescript/drizzle/**"],
+      "where": { "languages": ["typescript"] },
+      "inline": "critical",
+      "profile": "lean",
+      "maxLines": 300
+    },
+    {
+      "kind": "knowledge-skill",
       "skill": "plugins/react/skills/react-rules",
       "title": "React rules",
       "description": "Team conventions for React components and hooks (React 19): namespace import, ternary conditional rendering, stable list keys, no manual memoization under the React Compiler and its four exceptions, hooks at the top level, one context per file, hooks folder, a stories file for every component. Use when writing, fixing or reviewing a React component or hook. Background knowledge that agents preload; not a command.",
