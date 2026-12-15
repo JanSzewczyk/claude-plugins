@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
-version: 3.1.0
-lastUpdated: 2026-11-30
+version: 3.2.0
+lastUpdated: 2026-12-15
 author: Szum Tech Team
 related-agents: [nextjs-developer, nextjs-tester, performance-analyzer]
 description: >

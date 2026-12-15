@@ -9,6 +9,18 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.8.0 typescript] — 2026-12-15
+
+### Added
+
+- `drizzle-rules`: a knowledge skill with the database rules for Drizzle ORM 0.x on Postgres and Supabase: foreign key indexes, `timestamptz` and `text` columns, committed drizzle-kit migrations, a unique tail in every page order, owner and limit checks enforced in the write, the SQLSTATE read from `DrizzleQueryError.cause` and mapped to `ServiceError`, the postgres.js client on the transaction pooler, and RLS on every exposed table.
+
+## [2.5.0 nextjs] — 2026-12-15
+
+### Changed
+
+- `nextjs-developer` 1.3.0 and `code-reviewer` 3.2.0 preload `drizzle-rules`.
+
 ## [2.4.0 nextjs] — 2026-12-14
 
 ### Added

@@ -1,7 +1,7 @@
 ---
 name: nextjs-developer
-version: 1.2.0
-lastUpdated: 2026-12-13
+version: 1.3.0
+lastUpdated: 2026-12-15
 author: Szum Tech Team
 related-agents: [nextjs-tester, code-reviewer, performance-analyzer, database-architect]
 description: >
