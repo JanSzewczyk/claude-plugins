@@ -115,7 +115,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | Plugin | Description | Agents | Skills | Guide |
 | --- | --- | --- | --- | --- |
 | [**testing**](./plugins/testing/) | Technology-agnostic testing core — Playwright, DOM-based test generation, black-box QA engineer agent | 1 | 2 | [README](./plugins/testing/README.md) |
-| [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps, npm package updates | 2 | 6 | [README](./plugins/typescript/README.md) |
+| [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-rules, drizzle-rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps, npm package updates | 2 | 7 | [README](./plugins/typescript/README.md) |
 | [**python**](./plugins/python/) | Python — developer, API-architect, tester and reviewer agents, API architecture guide, team conventions (Ruff, uv, typing, errors, logging, documentation, asyncio, security), pytest and FastAPI rules, and factory_boy test data rules | 4 | 8 | [README](./plugins/python/README.md) |
 | [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook interaction tests, accessibility audits | 2 | 6 | [README](./plugins/react/README.md) |
 | [**design**](./plugins/design/) | Design system & styling — Szum-Tech design system, Tailwind CSS v4, design porting | — | 4 | [README](./plugins/design/README.md) |
@@ -132,7 +132,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**github**](./plugins/github/) | GitHub repository administration — create a repository from your template or audit an existing one, every decision approved | — | 2 | [README](./plugins/github/README.md) |
 | [**writing**](./plugins/writing/) | Prose quality — write, edit or review messages, emails and posts: short, consistent, no AI-sounding filler | — | 1 | [README](./plugins/writing/README.md) |
 
-**Total: 16 agents · 60 skills**
+**Total: 16 agents · 61 skills**
 
 Technology plugins depend only downward, and installing one installs what it depends on:
 
@@ -404,7 +404,7 @@ claude-plugins/
     ├── typescript/                # TypeScript & JavaScript language layer
     │   ├── .claude-plugin/plugin.json
     │   ├── agents/                # unit-tester, library-updater
-    │   └── skills/                # 6 skills (unit-testing, builder-factory, coverage-gaps, dead-code, generated builder-rules-ts, typescript-rules)
+    │   └── skills/                # 7 skills (unit-testing, builder-factory, coverage-gaps, dead-code, generated builder-rules-ts, typescript-rules, drizzle-rules)
     ├── python/                    # Python language layer
     │   ├── .claude-plugin/plugin.json
     │   ├── agents/                # python-developer, python-api-architect, python-tester, python-reviewer

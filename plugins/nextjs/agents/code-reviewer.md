@@ -14,7 +14,7 @@ description: >
 tools: Glob, Grep, Read, Bash, TodoWrite, Skill
 model: sonnet
 color: cyan
-skills: typescript-rules, react-rules, nextjs-rules, nextjs-server-action-rules, component-test-rules, storybook-rules, builder-rules-ts
+skills: typescript-rules, drizzle-rules, react-rules, nextjs-rules, nextjs-server-action-rules, component-test-rules, storybook-rules, builder-rules-ts
 ---
 
 You are the reviewer for Next.js code. You did not write it, so you trust nothing in the author's
