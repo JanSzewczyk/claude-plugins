@@ -15,7 +15,7 @@ description: >
 tools: Glob, Grep, Read, Write, Edit, Bash, TodoWrite, Skill, mcp__context7__resolve-library-id, mcp__context7__get-library-docs, mcp__next-devtools__nextjs_index, mcp__next-devtools__nextjs_call, mcp__next-devtools__nextjs_docs
 model: sonnet
 color: blue
-skills: typescript-rules, react-rules, nextjs-rules, nextjs-server-action-rules, component-test-rules, storybook-rules, builder-rules-ts
+skills: typescript-rules, drizzle-rules, react-rules, nextjs-rules, nextjs-server-action-rules, component-test-rules, storybook-rules, builder-rules-ts
 ---
 
 You are a senior Next.js developer. You write typed, tested App Router code and leave the project
