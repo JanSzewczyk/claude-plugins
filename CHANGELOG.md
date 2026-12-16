@@ -9,6 +9,12 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.4.1 shared-rules] — 2026-12-16
+
+### Fixed
+
+- `db-patterns.md` now matches the Drizzle database rules: `text` columns, timestamps with time zone, an index on every foreign key, `.enableRLS()` on every table, the SQLSTATE read from `DrizzleQueryError.cause`, and a paginated list that awaits its two queries one at a time and ends its order with the primary key.
+
 ## [1.8.0 typescript] — 2026-12-15
 
 ### Added
