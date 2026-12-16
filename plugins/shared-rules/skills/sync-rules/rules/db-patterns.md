@@ -50,20 +50,31 @@ Every table: `$inferSelect` for the read type, no separate type definitions.
 
 ```ts
 // features/{domain}/server/db/schema.ts
-export const {entities} = pgTable("{entities}", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  {parentId}: varchar("{parent_id}", { length: 255 })
-    .notNull()
-    .references(() => {parentEntity}.id, { onDelete: "cascade" }),
-  name: varchar("name", { length: 255 }).notNull(),
-  description: text("description"),
-  items: jsonb("items").$type<Array<{EmbeddedItem}>>().notNull().default([]),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at").defaultNow().notNull()
-});
+export const {entities} = pgTable(
+  "{entities}",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    {parentId}: text("{parent_id}")
+      .notNull()
+      .references(() => {parentEntity}.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    description: text("description"),
+    items: jsonb("items").$type<Array<{EmbeddedItem}>>().notNull().default([]),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull()
+  },
+  (t) => [index("{entities}_{parent_id}_idx").on(t.{parentId})]
+).enableRLS();
 
 export type {Entity} = typeof {entities}.$inferSelect;
 ```
+
+- Strings are `text()`. A real maximum length goes in a named `check()` in the third argument
+  (`` check("{entities}_name_length", sql`char_length(${t.name}) <= 120`) ``), never `varchar(255)` by habit.
+- Every timestamp that records an instant takes `{ withTimezone: true }`.
+- Every `.references()` column gets an `index()` in the third argument; Postgres does not create one.
+- Every table in `public` chains `.enableRLS()`, so the Data API cannot read it with the publishable
+  key. The server keeps working: it connects as `postgres`, which bypasses RLS.
 
 `{Entity}` (the inferred row type) stays in `schema.ts` — but only as an internal implementation
 detail, not because it's forbidden from ever reaching the client. It **can't** be relocated to
@@ -172,6 +183,11 @@ export async function create{Entity}({
 
 Always start the file with a `RESOURCE_NAME` constant (`const RESOURCE_NAME = "{Entity}"`). Use `categorizeSupabaseError` in every `catch` — never throw across layer boundaries.
 
+Drizzle 0.44+ wraps every driver error in a `DrizzleQueryError`, so `categorizeSupabaseError` reads
+the SQLSTATE from `error instanceof DrizzleQueryError ? error.cause : error`, never from `error.code`,
+and never copies the wrapper's message (it holds the SQL and its parameters). Build test fixtures
+with `new DrizzleQueryError(query, params, driverError)`, not a bare `{ code }` object.
+
 ### Upsert pattern
 
 ```ts
@@ -229,13 +245,21 @@ Where `TSchema` comes from `~/lib/supabase/types`. Use this pattern when a query
 
 ### Paginated list
 
-Fetch rows + count in `Promise.all`. Compute derived fields from fetched data, not SQL:
+Fetch rows, then the count, one `await` at a time: postgres.js pipelines concurrent queries, which
+on the Supabase transaction pooler can hang or return mismatched rows, so no `Promise.all`. End the
+`orderBy` with the primary key so rows with the same `updatedAt` never move between pages. Count with
+`count()`, which returns a number; a raw `sql` count needs `.mapWith(Number)`. Compute derived fields
+from fetched data, not SQL:
 
 ```ts
-const [rows, countResult] = await Promise.all([
-  dbClient.select().from({entities}).where(whereClause).orderBy(desc({entities}.updatedAt)).limit(perPage).offset(offset),
-  dbClient.select({ value: count() }).from({entities}).where(whereClause)
-]);
+const rows = await dbClient
+  .select()
+  .from({entities})
+  .where(whereClause)
+  .orderBy(desc({entities}.updatedAt), desc({entities}.id))
+  .limit(perPage)
+  .offset(offset);
+const [countResult] = await dbClient.select({ value: count() }).from({entities}).where(whereClause);
 
 const items = rows.map((row) => ({
   itemsCount: row.items.length,          // computed from jsonb, not a subquery
