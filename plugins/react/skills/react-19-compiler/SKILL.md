@@ -1,7 +1,7 @@
 ---
 name: react-19-compiler
 description: Enable, verify and adopt the React Compiler in a React 19 or Next.js 16 project, and answer whether a useMemo, useCallback or memo is still needed. Use when the user asks about React Compiler setup, its ESLint rules, migrating manual memoization away, "do I still need useMemo", or why a component is not compiled. NOT for general component style (react-rules).
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__context7__get-library-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs
 ---
 
 # React Compiler

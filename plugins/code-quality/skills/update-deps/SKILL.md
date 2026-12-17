@@ -9,7 +9,7 @@ description: >
   or bump packages or libraries in bulk — "update my deps", "upgrade everything to latest", "update the testing
   libraries", "bump the pom.xml dependencies", "update the pyproject / requirements.txt", "zaktualizuj zależności" — even
   if they don't say "update-deps". For one single package, prefer an updater agent if one covers it.
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, TodoWrite, TaskCreate, TaskUpdate, mcp__ccd_turn__update_plan, Skill, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash, TodoWrite, TaskCreate, TaskUpdate, mcp__ccd_turn__update_plan, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__context7__get-library-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs
 argument-hint: "[optional filter: an ecosystem, a package or family, 'minor-only', or 'skip-majors']"
 ---
 
@@ -168,7 +168,7 @@ For every group, in order, finishing one ecosystem before starting the next:
 
 1. **Classify the group.** Risk = max of its members (see above).
 2. **If the group is major (breaking):**
-   - Fetch the migration guide via Context7 (`resolve-library-id` → `get-library-docs`) for the headline package(s) in
+   - Fetch the migration guide via Context7 (`resolve-library-id` → `query-docs`) for the headline package(s) in
      the family. Pull the breaking changes, codemods, and the new minimum peer versions.
    - **Pause and present** a short summary to the user: old → new versions, the breaking changes that look relevant to
      this codebase, and your migration plan. **Wait for confirmation** before applying. If the user declines, mark the

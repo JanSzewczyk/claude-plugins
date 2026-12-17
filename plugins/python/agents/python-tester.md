@@ -12,7 +12,7 @@ description: >
   guard works", "find bugs in this API", "test the contract". It reports defects as failing tests.
   NOT for the tests written together with the code (python-developer does those), for reviewing
   code (use python-reviewer) or for fixing what it finds.
-tools: Glob, Grep, Read, Write, Edit, Bash, TodoWrite, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+tools: Glob, Grep, Read, Write, Edit, Bash, TodoWrite, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__context7__get-library-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs
 model: sonnet
 color: green
 skills: python-rules, fastapi-rules, pytest-rules, builder-rules
