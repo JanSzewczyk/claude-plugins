@@ -5,7 +5,7 @@ lastUpdated: 2026-10-27
 author: Szum Tech Team
 related-agents: [database-architect, code-reviewer]
 description: Update npm packages, investigate breaking changes, execute migrations, and verify code quality after dependency updates. Use when updating libraries or fixing post-update issues.
-tools: Glob, Grep, Read, Write, Edit, WebFetch, TodoWrite, WebSearch, Bash, Bash(playwright-cli:*), mcp__context7__resolve-library-id, mcp__context7__get-library-docs, mcp__next-devtools__nextjs_docs
+tools: Glob, Grep, Read, Write, Edit, WebFetch, TodoWrite, WebSearch, Bash, Bash(playwright-cli:*), mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__context7__get-library-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs, mcp__next-devtools__nextjs_docs
 model: sonnet
 color: yellow
 skills: playwright-cli, unit-testing
@@ -38,8 +38,8 @@ Read **`CLAUDE.md`** for the project's tech stack, key files, development comman
    - Key configuration files that may need updates
    - Project-specific patterns
 2. **Fetch documentation via context7** (always follow this two-step process):
-   - First call `mcp__context7__resolve-library-id` with the library name to get the Context7-compatible library ID
-   - Then call `mcp__context7__get-library-docs` with the resolved library ID to retrieve:
+   - First call Context7's `resolve-library-id` with the library name to get the Context7-compatible library ID
+   - Then call `query-docs` (`get-library-docs` on older Context7 servers) with the resolved library ID to retrieve:
      - Latest stable version number and release notes
      - Migration guides and breaking changes documentation
      - Known issues or compatibility concerns
@@ -112,7 +112,7 @@ Proceeding with migration...
 
 - **Patch updates (x.x.X)**: Apply immediately, low risk
 - **Minor updates (x.X.0)**: Apply with caution, check for new features and deprecations
-- **Major updates (X.0.0)**: ALWAYS fetch migration guides via context7 (`resolve-library-id` → `get-library-docs`) first, notify user of breaking changes
+- **Major updates (X.0.0)**: ALWAYS fetch migration guides via context7 (`resolve-library-id` → `query-docs`) first, notify user of breaking changes
 - **Pre-release versions**: Only update if explicitly requested
 - **Peer dependency conflicts**: Resolve by updating related packages or notify user if manual intervention needed
 
@@ -154,7 +154,7 @@ If an update causes failures that cannot be resolved through migration:
 - Breaking changes affecting database schemas → hand off to `database-architect`
 - Security vulnerabilities that need immediate patching beyond package updates
 - Updates that conflict with other dependencies and require design decisions
-- Frontend component breakages after UI library updates → hand off to `frontend-expert`
+- Frontend component breakages after UI library updates → hand off to `typescript-developer`
 
 ## Self-Verification
 

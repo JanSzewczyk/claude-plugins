@@ -3,7 +3,7 @@ name: unit-tester
 version: 1.2.0
 lastUpdated: 2026-11-30
 author: Szum Tech Team
-related-agents: [nextjs-tester, storybook-tester, nextjs-developer]
+related-agents: [nextjs-tester, storybook-tester, typescript-developer]
 description: >
   Use when: writing Vitest unit tests for TypeScript logic — utilities, pure functions,
   Zod schemas, custom hooks, and Server Actions with mocked dependencies; adding test
@@ -11,7 +11,7 @@ description: >
   "test the server action", "test my schema/hook" for a specific non-UI target.
   NOT for React component rendering/interaction (use storybook-tester) or full-page
   E2E flows (use playwright-cli / true-dom-tester).
-tools: Glob, Grep, Read, Write, Edit, Bash, TodoWrite, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+tools: Glob, Grep, Read, Write, Edit, Bash, TodoWrite, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__context7__get-library-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs
 model: sonnet
 color: green
 skills: unit-testing, builder-rules-ts, typescript-rules

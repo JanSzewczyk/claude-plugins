@@ -1,7 +1,7 @@
 ---
 name: run-nextjs-task
 description: "Run one already-planned task in a Next.js (App Router, React, TypeScript) project through developer, tester and reviewer, with no planning and no questions, and report back to whoever handed it over. Use when a task orchestrator such as the SDD implement flow hands over a task brief or a task id, when `skill:nextjs:run-nextjs-task` is configured as the implementation flow, or the user says 'run this task', 'implement task T2 with tests and review', 'wykonaj to zadanie z briefu' for a Next.js app. The plan, the branch and the pull request belong to the caller; this skill builds, tests, reviews and follows the brief's git instructions. NOT for Python (run-python-task), a single step (call the agent) or a loose request that still needs planning."
-allowed-tools: Agent(nextjs:nextjs-developer, nextjs:nextjs-tester, nextjs:code-reviewer), Read, Glob, Grep, Bash(npm ci:*), Bash(npm run:*), Bash(npm exec:*), Bash(npx:*), Bash(pnpm:*), Bash(yarn:*), Bash(node:*), Bash(lsof:*), Bash(git:*), Bash(gh pr:*), Skill, TodoWrite
+allowed-tools: Agent(typescript:typescript-developer, nextjs:nextjs-tester, nextjs:code-reviewer), Read, Glob, Grep, Bash(npm ci:*), Bash(npm run:*), Bash(npm exec:*), Bash(npx:*), Bash(pnpm:*), Bash(yarn:*), Bash(node:*), Bash(lsof:*), Bash(git:*), Bash(gh pr:*), Skill, TodoWrite
 argument-hint: "[task brief | task id]"
 ---
 
@@ -64,10 +64,12 @@ local env file. Prepare it once, before step 1:
 
 ## 1–5. Build, test, review
 
-Run the agents one at a time, as `nextjs:nextjs-developer`, `nextjs:nextjs-tester` and
-`nextjs:code-reviewer`.
+Run the agents one at a time, as `typescript:typescript-developer` (the developer),
+`nextjs:nextjs-tester` and `nextjs:code-reviewer`.
 
-1. **Build.** The brief, the environment note from step 0, and "return the files by kind, each
+1. **Build.** The brief, the environment note from step 0, "this is a Next.js App Router project:
+   load the Next.js rules your instructions name before you write code, and list them under Rules
+   loaded", and "return the files by kind, each
    `'use client'` with its reason, each acceptance criterion with its test file and layer, which
    checks you ran with their summary lines, and the shared infrastructure you added (or none)", plus
    the brief's commit instructions: only the task's
