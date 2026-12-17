@@ -1,6 +1,6 @@
 ---
 name: knowledge-author
-description: Write, extract and maintain knowledge notes, the one-decision-per-file rules in the marketplace's knowledge/ folder that skills and agents receive as generated renderings, and evolve the format and build behind them. Use when the user wants to add a rule or convention, write a guide that explains a choice, turn an existing SKILL.md or agent into notes, turn an outside source (article, docs page, spec, PDF) into a reviewed guideline document and then into notes, change or retire a rule, rebuild and check the generated files, or change how notes are written or rendered ("add a rule that…", "extract the rules from this skill", "make guidelines from this page", "zrób guideline z tego artykułu", "this convention changed", "knowledge build", "why does check fail", "why is the knowledge base built this way"). Works on the repo checkout, not on an installed plugin. NOT for copying rules into a project (sync-rules).
+description: Write, extract and maintain knowledge notes, the one-decision-per-file rules in the marketplace's knowledge/ folder that skills and agents receive as generated renderings, and evolve the format and build behind them. Use when the user wants to add a rule or convention, write a guide that explains a choice, turn an existing SKILL.md or agent into notes, turn an outside source (article, docs page, spec, PDF) into a reviewed guideline document and then into notes, change or retire a rule (also from the Proposals an agent reported), rebuild and check the generated files, or change how notes are written or rendered ("add a rule that…", "extract the rules from this skill", "make guidelines from this page", "zrób guideline z tego artykułu", "this convention changed", "knowledge build", "why does check fail", "why is the knowledge base built this way"). Works on the repo checkout, not on an installed plugin. NOT for copying rules into a project (sync-rules).
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Agent, WebFetch, TaskCreate, TaskUpdate, TodoWrite, mcp__ccd_turn__update_plan, ToolSearch, EnterPlanMode, ExitPlanMode, AskUserQuestion
 argument-hint: "[ingest <path|url> | extract <skill-dir> | new <path> | move <from> <to> | review | build | check | lint | similar <sentence> | map]"
 ---
@@ -161,6 +161,22 @@ new `MAP.md`.
 
 Edit or delete the note, never a generated file. `build` rewrites every consumer; list the plugins
 it touched so their versions can be bumped.
+
+## From an agent's Proposals
+
+Developer, tester and reviewer agents end their reports with a **Proposals** table: a rule that
+looked wrong, missing or contradicted, with evidence. When the user hands one over with the numbers
+to act on:
+
+1. Drop a proposal without evidence (a file and line, or a command and its output), and one the
+   note it cites already answers. Say which and why.
+2. For each remaining one, find the note with `similar "<observation>"`. A wrong or missing rule is
+   a change to that note or a new one (the flows above); a proposal about an agent's steps or
+   limits is not a note, so name the agent file to edit instead.
+3. Check the evidence against the library's docs before changing a decision; an agent that hit
+   one edge case does not overturn a rule on its own.
+4. Finish with `build`, `check` and the review step, and list each proposal number as changed,
+   dropped or sent to an agent file.
 
 ## When check fails
 
