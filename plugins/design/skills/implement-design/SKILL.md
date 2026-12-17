@@ -13,7 +13,7 @@ description: >
   view", "implement this design", "from Claude Design", "Claude Design
   handoff", "design-sync", "create landing page", "port mockup", "recreate
   this UI", "zbuduj ten widok", "zaimplementuj design", "z Claude Design".
-allowed-tools: Read, Write, Edit, Glob, Grep, WebFetch, DesignSync, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+allowed-tools: Read, Write, Edit, Glob, Grep, WebFetch, DesignSync, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__context7__get-library-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs
 argument-hint: '[claude-design-source] ["adjustment notes"]'
 ---
 

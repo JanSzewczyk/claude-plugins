@@ -6,7 +6,7 @@ description: >
   FieldValue.serverTimestamp(), Firestore transactions, "db collection query",
   "implement database queries", "Firestore error handling". Maps Firestore errors onto the
   ServiceError template from typescript-rules.
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, mcp__context7__*
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash, mcp__context7__*, mcp__plugin_context7_context7__*, mcp__claude_ai_Context7__*
 ---
 
 # Firebase Firestore Skill
