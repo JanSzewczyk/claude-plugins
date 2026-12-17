@@ -8,6 +8,7 @@ TypeScript and JavaScript tooling — the `typescript-rules` and `drizzle-rules`
 
 | Agent               | Description                                                                                                                                                                       |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **typescript-developer** | Implements any TypeScript or JavaScript change — scripts, CLIs, libraries, React components, Next.js pages and server actions — with its tests. Preloads `typescript-rules`, detects the stack and loads the test-data, React, Next.js and design rules it needs, then runs the project's checks. |
 | **unit-tester**     | Writes Vitest unit tests for utilities, Zod schemas, hooks, and Server Actions (with mocked dependencies). Phased, autonomous, SDD-aware — derives cases from acceptance criteria. |
 | **library-updater** | Update npm packages safely — investigate breaking changes, execute migrations, verify quality (type-check, lint, build, test) after updates.                                       |
 
@@ -33,7 +34,7 @@ TypeScript and JavaScript tooling — the `typescript-rules` and `drizzle-rules`
 /plugin install typescript@szum-tech
 ```
 
-This also installs the **testing** core (`playwright-cli`), which `library-updater` preloads.
+This also installs the **testing** core (`playwright-cli`), which `library-updater` preloads. For React or Next.js work install **react** or **nextjs** too: `typescript-developer` loads their rules when the project uses them, and reports a missing plugin.
 
 ## Usage
 

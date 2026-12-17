@@ -24,8 +24,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 
 ### 🤖 Specialist Agents
 
-- **✨ [frontend-expert](./plugins/react/)** — React 19 specialist for UI components, Tailwind CSS v4, and design-system integration
-- **✨ [nextjs-developer](./plugins/nextjs/)** — Implements Next.js App Router pages, server actions and services with their tests under the team rules, then runs the project's checks
+- **✨ [typescript-developer](./plugins/typescript/)** — Implements any TypeScript or JavaScript change (scripts, libraries, React components, Next.js pages and server actions) with its tests, loading the React, Next.js and design rules the project needs, then runs the project's checks
 - **🕵️ [qa-engineer](./plugins/testing/)** — Black-box QA of any app (web, API, CLI, library): runs a given list of flows or builds one from the spec, drives the browser with Playwright CLI, reports pass/fail per flow and what to fix
 - **🧪 [nextjs-tester](./plugins/nextjs/)** — Independent tests for a Next.js feature from its acceptance criteria, at the cheapest sensible layer; defects as failing tests
 - **🧪 [storybook-tester](./plugins/react/)** — Writes Storybook CSF 4 stories and play-function interaction tests for component variants and edge cases
@@ -115,11 +114,11 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | Plugin | Description | Agents | Skills | Guide |
 | --- | --- | --- | --- | --- |
 | [**testing**](./plugins/testing/) | Technology-agnostic testing core — Playwright, DOM-based test generation, black-box QA engineer agent | 1 | 2 | [README](./plugins/testing/README.md) |
-| [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-rules, drizzle-rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps, npm package updates | 2 | 7 | [README](./plugins/typescript/README.md) |
+| [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-developer agent, typescript-rules, drizzle-rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps, npm package updates | 3 | 7 | [README](./plugins/typescript/README.md) |
 | [**python**](./plugins/python/) | Python — developer, API-architect, tester and reviewer agents, API architecture guide, team conventions (Ruff, uv, typing, errors, logging, documentation, asyncio, security), pytest and FastAPI rules, and factory_boy test data rules | 4 | 8 | [README](./plugins/python/README.md) |
-| [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook interaction tests, accessibility audits | 2 | 6 | [README](./plugins/react/README.md) |
+| [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook interaction tests, accessibility audits | 1 | 6 | [README](./plugins/react/README.md) |
 | [**design**](./plugins/design/) | Design system & styling — Szum-Tech design system, Tailwind CSS v4, design porting | — | 4 | [README](./plugins/design/README.md) |
-| [**nextjs**](./plugins/nextjs/) | Next.js App Router — SDD task flow with developer, tester and reviewer agents, Next.js rules by topic, app setup, API tests, performance and Lighthouse audits | 4 | 11 | [README](./plugins/nextjs/README.md) |
+| [**nextjs**](./plugins/nextjs/) | Next.js App Router — SDD task flow with tester and reviewer agents, Next.js rules by topic, app setup, API tests, performance and Lighthouse audits | 3 | 11 | [README](./plugins/nextjs/README.md) |
 | [**firebase**](./plugins/firebase/) | Firebase Firestore, database architecture, migrations | 1 | 2 | [README](./plugins/firebase/README.md) |
 | [**code-quality**](./plugins/code-quality/) | Repository maintenance — README generation, template-repository sync, dependency updates across ecosystems | — | 3 | [README](./plugins/code-quality/README.md) |
 | [**product-management**](./plugins/product-management/) | PRD/TDD orchestration, agent coordination | 1 | 1 | [README](./plugins/product-management/README.md) |
@@ -132,7 +131,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**github**](./plugins/github/) | GitHub repository administration — create a repository from your template or audit an existing one, every decision approved | — | 2 | [README](./plugins/github/README.md) |
 | [**writing**](./plugins/writing/) | Prose quality — write, edit or review messages, emails and posts: short, consistent, no AI-sounding filler | — | 1 | [README](./plugins/writing/README.md) |
 
-**Total: 16 agents · 61 skills**
+**Total: 15 agents · 61 skills**
 
 Technology plugins depend only downward, and installing one installs what it depends on:
 
@@ -153,7 +152,8 @@ Earlier versions grouped plugins by domain. Agents and skills keep their names; 
 | `testing:unit-tester`, `unit-testing`, `builder-factory`, `coverage-gaps`, `builder-rules-ts` | `typescript:…` |
 | `testing:storybook-tester`, `create-stories`, `storybook-rules`, `accessibility-audit` | `react:…` |
 | `testing:testing-strategist`, `api-test` | `nextjs:nextjs-tester`, `nextjs:api-test` |
-| `nextjs:nextjs-backend-engineer`, `nextjs:testing-strategist` | `nextjs:nextjs-developer`, `nextjs:nextjs-tester` |
+| `nextjs:nextjs-backend-engineer`, `nextjs:testing-strategist` | `typescript:typescript-developer`, `nextjs:nextjs-tester` |
+| `react:frontend-expert`, `nextjs:nextjs-developer` | `typescript:typescript-developer` |
 | `nextjs:server-actions`, `error-handling`, `structured-logging`, `t3-env-validation`, `toast-notifications` | the `nextjs:nextjs-server-action-rules`, `nextjs:nextjs-rules`, `nextjs:loglayer-rules` and `nextjs:env-rules` knowledge skills and `nextjs:setup-app-infrastructure` |
 | `testing:builder-rules-py` | `python:builder-rules` |
 | `code-quality:code-reviewer`, `performance-analyzer`, `performance-optimization` | `nextjs:…` |
@@ -280,13 +280,12 @@ Once installed, skills are invoked with `/<skill-name>` and agents are reference
 ```
 What are you doing?
 │
-├── Building UI / styling / components
-│   └── Agent: frontend-expert (react)
-│       Skills: react-rules (react, preloaded), tailwind-css-4, design-system-component, szum-tech-design-system (design)
-│
-├── Server actions / API routes / database ops
-│   └── Agent: nextjs-developer (nextjs)
-│       Skills: nextjs-rules, nextjs-server-action-rules (preloaded), loglayer-rules, env-rules (on demand), setup-app-infrastructure
+├── Writing TypeScript / JavaScript: scripts, libraries, UI, server actions, API routes
+│   └── Agent: typescript-developer (typescript)
+│       Preloaded: typescript-rules
+│       Loaded for the stack: drizzle-rules, builder-rules-ts (typescript); react-rules, component-test-rules, storybook-rules (react); nextjs-rules,
+│       nextjs-server-action-rules, loglayer-rules, env-rules, setup-app-infrastructure (nextjs);
+│       tailwind-css-4, design-system-component, szum-tech-design-system (design)
 │
 ├── Scaffolding a new feature / domain / module
 │   └── Skill: generate-feature-package (nextjs)
@@ -350,11 +349,11 @@ What are you doing?
 
 | I want to... | Use this |
 | --- | --- |
-| Build a React component | `frontend-expert` agent |
+| Build a React component | `typescript-developer` agent |
 | Build with @szum-tech/design-system | `/szum-tech-design-system` skill |
 | Create a design system component | `/design-system-component` skill |
 | Scaffold a new feature package | `/generate-feature-package` skill |
-| Create a server action | `nextjs-developer` agent |
+| Create a server action | `typescript-developer` agent |
 | Write Storybook tests | `storybook-tester` agent |
 | Write tests from acceptance criteria | `nextjs-tester` agent |
 | Write unit tests | `unit-tester` agent (or `/unit-testing` skill) |
@@ -403,7 +402,7 @@ claude-plugins/
     │   └── skills/                # 2 skills (playwright-cli, true-dom-tester)
     ├── typescript/                # TypeScript & JavaScript language layer
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # unit-tester, library-updater
+    │   ├── agents/                # typescript-developer, unit-tester, library-updater
     │   └── skills/                # 7 skills (unit-testing, builder-factory, coverage-gaps, dead-code, generated builder-rules-ts, typescript-rules, drizzle-rules)
     ├── python/                    # Python language layer
     │   ├── .claude-plugin/plugin.json
@@ -411,14 +410,14 @@ claude-plugins/
     │   └── skills/                # 8 skills (api-architecture-rules, python-api-team, run-python-task, generated builder-rules, python-rules, python-project-rules, pytest-rules, fastapi-rules)
     ├── react/                     # React 19 UI development
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # frontend-expert, storybook-tester
+    │   ├── agents/                # storybook-tester
     │   └── skills/                # 6 skills (react-19-compiler, create-stories, accessibility-audit, generated storybook-rules, component-test-rules, react-rules)
     ├── design/                    # Design system & styling
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 4 skills (szum-tech-design-system, tailwind-css-4, design-system-component, implement-design)
     ├── nextjs/                    # Next.js full-stack development
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # nextjs-developer, nextjs-tester, code-reviewer, performance-analyzer
+    │   ├── agents/                # nextjs-tester, code-reviewer, performance-analyzer
     │   └── skills/                # 11 skills (run-nextjs-task, setup-app-infrastructure, generated nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules, api-test, …)
     ├── firebase/                  # Firebase & database architecture
     │   ├── .claude-plugin/plugin.json

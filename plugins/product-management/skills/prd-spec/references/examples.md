@@ -42,10 +42,10 @@ Users need visibility into which categories are over/under budget.
 | #   | Task                                                                          | Agent                      | Depends on | Priority |
 | --- | ----------------------------------------------------------------------------- | -------------------------- | ---------- | -------- |
 | 1   | Define `Budget` Firestore schema + TypeScript types                           | `database-architect`       | —          | P0       |
-| 2   | Implement Server Actions: `createBudget`, `updateBudget`, `deleteBudget`      | `nextjs-developer`  | #1         | P0       |
-| 3   | Build `BudgetForm` component with Zod validation                              | `frontend-expert`          | #2         | P1       |
-| 4   | Build `BudgetList` component with progress bars                               | `frontend-expert`          | #2         | P1       |
-| 5   | Build `DeleteConfirmDialog` component                                         | `frontend-expert`          | #2         | P1       |
+| 2   | Implement Server Actions: `createBudget`, `updateBudget`, `deleteBudget`      | `typescript-developer`  | #1         | P0       |
+| 3   | Build `BudgetForm` component with Zod validation                              | `typescript-developer`          | #2         | P1       |
+| 4   | Build `BudgetList` component with progress bars                               | `typescript-developer`          | #2         | P1       |
+| 5   | Build `DeleteConfirmDialog` component                                         | `typescript-developer`          | #2         | P1       |
 | 6   | Write Storybook stories for `BudgetForm`, `BudgetList`, `DeleteConfirmDialog` | `storybook-tester` | #3, #4, #5 | P1       |
 | 7   | Plan test strategy (unit tests for validation logic)                          | `nextjs-tester`       | #3, #4     | P2       |
 | 8   | Final code review                                                             | `code-reviewer`            | All        | P2       |
@@ -95,11 +95,11 @@ New users see onboarding; returning users go directly to dashboard.
 | #   | Task                                                                  | Agent                      | Depends on | Priority |
 | --- | --------------------------------------------------------------------- | -------------------------- | ---------- | -------- |
 | 1   | Define auth user types + Firestore `users` collection schema          | `database-architect`       | —          | P0       |
-| 2   | Implement middleware for route protection + Firebase Auth integration | `nextjs-developer`  | #1         | P0       |
-| 3   | Implement Server Actions: `signUp`, `signIn`, `resetPassword`         | `nextjs-developer`  | #1         | P0       |
-| 4   | Build `SignInForm` component                                          | `frontend-expert`          | #3         | P1       |
-| 5   | Build `SignUpForm` component                                          | `frontend-expert`          | #3         | P1       |
-| 6   | Build `ResetPasswordForm` component                                   | `frontend-expert`          | #3         | P1       |
+| 2   | Implement middleware for route protection + Firebase Auth integration | `typescript-developer`  | #1         | P0       |
+| 3   | Implement Server Actions: `signUp`, `signIn`, `resetPassword`         | `typescript-developer`  | #1         | P0       |
+| 4   | Build `SignInForm` component                                          | `typescript-developer`          | #3         | P1       |
+| 5   | Build `SignUpForm` component                                          | `typescript-developer`          | #3         | P1       |
+| 6   | Build `ResetPasswordForm` component                                   | `typescript-developer`          | #3         | P1       |
 | 7   | Write Storybook stories for all auth forms                            | `storybook-tester` | #4, #5, #6 | P1       |
 | 8   | Write E2E tests for sign-in → dashboard flow                          | `nextjs-tester`       | #4, #5     | P2       |
 | 9   | Final code review                                                     | `code-reviewer`            | All        | P2       |
@@ -130,7 +130,7 @@ New users see onboarding; returning users go directly to dashboard.
 For each task in the breakdown, `product-owner` generates a ready-to-paste prompt:
 
 ```
-**Task #3 → @frontend-expert**
+**Task #3 → @typescript-developer**
 
 Context: We are building a Budget Tracker feature. The Firestore schema and Server Actions
 are already implemented (Tasks #1 and #2 are done).

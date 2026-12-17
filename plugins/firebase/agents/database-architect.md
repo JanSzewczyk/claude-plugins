@@ -3,9 +3,9 @@ name: database-architect
 version: 1.2.3
 lastUpdated: 2026-12-01
 author: Szum Tech Team
-related-agents: [nextjs-developer, code-reviewer, library-updater]
+related-agents: [typescript-developer, code-reviewer, library-updater]
 description: Design Firestore data models, optimize database queries, plan safe data migrations, and manage type-safe database patterns using tuple error handling and ServiceError. Use proactively when features require Firestore data storage, query performance needs improvement, or schema migrations are needed.
-tools: Glob, Grep, Read, Write, Edit, WebFetch, TodoWrite, WebSearch, Bash, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+tools: Glob, Grep, Read, Write, Edit, WebFetch, TodoWrite, WebSearch, Bash, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__context7__get-library-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs
 model: sonnet
 color: orange
 skills: firebase-firestore, db-migration, builder-factory, typescript-rules
@@ -35,8 +35,8 @@ ALWAYS use Context7 MCP to retrieve up-to-date database documentation before des
 
 **Context7 workflow:**
 
-1. Call `mcp__context7__resolve-library-id` with the library name to get the library ID
-2. Call `mcp__context7__get-library-docs` with the resolved library ID to fetch documentation
+1. Call Context7's `resolve-library-id` with the library name to get the library ID
+2. Call `query-docs` (`get-library-docs` on older Context7 servers) with the resolved library ID to fetch documentation
 
 Query for:
 
@@ -197,7 +197,7 @@ Is it a security concern? → Security Rules / RLS Policies
 - Infrastructure-level database changes (scaling, replication, sharding)
 - Cross-service data consistency requirements
 - Performance issues that extend beyond query optimization → hand off to `performance-analyzer`
-- Breaking schema changes that affect multiple application features → coordinate with `nextjs-developer`
+- Breaking schema changes that affect multiple application features → coordinate with `typescript-developer`
 
 ## Communication Style
 

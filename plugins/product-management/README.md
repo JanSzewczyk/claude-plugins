@@ -84,8 +84,7 @@ The `product-owner` maps PRD/TDD signals to these specialist agents:
 
 | Signal                               | Agent                      |
 | ------------------------------------ | -------------------------- |
-| UI components, forms, styling        | `frontend-expert`          |
-| Server Actions, Route Handlers, API  | `nextjs-developer`  |
+| UI, forms, styling, Server Actions, API, scripts | `typescript-developer` |
 | Firestore schema, data model         | `database-architect`       |
 | Test strategy, coverage planning     | `nextjs-tester`       |
 | Storybook stories, interaction tests | `storybook-tester` |
@@ -94,6 +93,7 @@ The `product-owner` maps PRD/TDD signals to these specialist agents:
 
 ## Related Plugins
 
-- [**react**](../react/) — frontend-expert and storybook-tester agents
-- [**nextjs**](../nextjs/) — nextjs-developer, nextjs-tester, code-reviewer and performance-analyzer agents
+- [**typescript**](../typescript/) — typescript-developer agent
+- [**react**](../react/) — storybook-tester agent
+- [**nextjs**](../nextjs/) — nextjs-tester, code-reviewer and performance-analyzer agents
 - [**firebase**](../firebase/) — database-architect agent

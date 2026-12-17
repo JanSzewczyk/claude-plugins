@@ -42,6 +42,8 @@ Storybook skill; it has since become `create-stories`.
 - [D28 Rules files for .claude/rules are a third rendering](#d28-rules-files-for-clauderules-are-a-third-rendering)
 - [D29 Folders by technology, then concern; a generated map](#d29-folders-by-technology-then-concern-a-generated-map)
 - [D30 Large knowledge skills split by topic; rare topics load on demand](#d30-large-knowledge-skills-split-by-topic-rare-topics-load-on-demand)
+- [D31 An outside source becomes a reviewed guideline first, then notes](#d31-an-outside-source-becomes-a-reviewed-guideline-first-then-notes)
+- [D32 One developer agent per language; stack rules load on demand](#d32-one-developer-agent-per-language-stack-rules-load-on-demand)
 - [Open questions](#open-questions)
 
 ## D1 Plain files, not RAG
@@ -665,6 +667,10 @@ so read it as "no regression", not as a gain.
 **Revisit when** the evals show an on-demand skill skipped on tasks that need it (preload it again),
 or another knowledge skill passes about 20 KB.
 
+**Superseded in part 2026-12-17** by [D32](#d32-one-developer-agent-per-language-stack-rules-load-on-demand):
+`nextjs-developer` and `frontend-expert` are gone; their successor preloads only `typescript-rules`
+and loads the Next.js core on demand too.
+
 ## D31 An outside source becomes a reviewed guideline first, then notes
 
 **Decision.** `ingest` is a mode of `knowledge-author` (2026-12-05). It reads a source, drafts one
@@ -691,9 +697,53 @@ notes (the drift D1 and D3 avoid elsewhere), bounded by treating it as a dated r
 
 **Revisit when** the saved guidelines are never opened again, or one is mistaken for current rules.
 
+## D32 One developer agent per language; stack rules load on demand
+
+**Decision.** One implementation agent per language: `typescript:typescript-developer` replaces
+`react:frontend-expert` and `nextjs:nextjs-developer`, and `python:python-developer` stays. Each
+preloads only the rules every change in its language follows (`typescript-rules`; `python-rules`,
+`python-project-rules`, `pytest-rules`) and loads the rest with the Skill tool in two passes: the
+stack, from the dependencies (`next` → `nextjs:nextjs-rules` and `react:react-rules`; FastAPI →
+`python:fastapi-rules`), then the task (server actions, logging, env, stories, test data). Its first
+tool call reads `package.json`, and its report opens with **Rules loaded**. Test data rules
+(`builder-rules-ts`, `builder-rules`) load only for a test that needs them. A stamped
+`.claude/rules` file in the project replaces the skill with the same notes.
+
+**Why.** The two TypeScript agents wrote the same React code, and neither covered scripts, CLIs or
+libraries. D23 keeps an agent below every plugin it preloads from, so a single agent in `typescript`
+cannot preload React or Next.js rules; loading them is the only way one agent serves every stack
+without making a plain TypeScript project install Next.js. Probes on 2026-12-17 (Claude Code 2.1.309)
+settled the two delivery questions it depends on: a preloaded skill's `references/` is readable (Open
+questions), and a subagent receives a path-scoped `.claude/rules` file when it reads a matching
+file, so a project after `sync-rules` would otherwise get the same notes twice.
+
+**Evidence.** `evals/nextjs-agents`, Sonnet, three cases × three runs, each commit in its own worktree:
+
+| | Overall | env | logging | server action | `coerces-the-limit` | `nextjs-rules` loaded |
+| --- | --- | --- | --- | --- | --- | --- |
+| `nextjs-developer`, all preloaded (HEAD `071c5c6`) | 0.903 | 1.0 | 0.833 | 0.875 | 0/3 | preloaded |
+| `typescript-developer`, on demand | 0.954 | 1.0 | 0.944 | 0.917 | 1/3 | 5/9 runs |
+
+No grader scored below its baseline. Without the first-call rule the agent skipped reading the
+project and loaded only the topic skill (0/9 runs loaded `nextjs-rules`); with it, 9/9 read
+`package.json` and 5/9 loaded the core. Cost per suite fell from $2.15 to about $1.50. n=3 per case:
+read it as no regression. The cases grade topic rules only, so a missed `nextjs-rules` costs nothing
+here and something in real work.
+
+**Rejected.** Placing the agent in `nextjs` and preloading everything: every TypeScript script pays
+about 23k tokens and needs the `nextjs` plugin. Keeping `nextjs-developer` beside a new agent: two
+agents for the same React work.
+
+**Revisit when** a case that grades a `nextjs-rules` or `react-rules` decision shows the on-demand
+load missing it, or the platform lets an agent preload from a plugin above it.
+
 ## Open questions
 
 Verified neither in the PoC nor in the docs. Settle before relying on them:
+
+- ~~Does a subagent receive a project's path-scoped `.claude/rules` files?~~ Settled 2026-12-17: yes.
+  A probe subagent read `src/a.ts` and had the text of a rule whose `paths:` matched it, without
+  reading the rule file. D32 makes the developer skip a skill when a stamped file carries its notes.
 
 - ~~Does `skills:` in a plugin agent resolve a skill from another plugin by bare name, or does it need
   `plugin:skill`?~~ Settled 2026-11-16 for plugins loaded together: yes. `nextjs:code-reviewer` named
@@ -702,9 +752,11 @@ Verified neither in the PoC nor in the docs. Settle before relying on them:
 - ~~Does `skills:` really load a generated knowledge skill in a live session? The A/B simulated the
   preload with an appended system prompt.~~ Settled 2026-11-30: yes. A live `nextjs-developer` run
   had all six preloaded skills in context, about 91k characters, before its first tool call.
-- Can an agent that preloads a knowledge skill open the `references/rules.md` its injected SKILL.md
-  links to? D11 and D15 assume the medium and low rules are one file away; if the relative link does
-  not resolve for a preloaded skill, those rules never reach the agent.
+- ~~Can an agent that preloads a knowledge skill open the `references/rules.md` its injected SKILL.md
+  links to?~~ Settled 2026-12-17: yes. A probe plugin (Claude Code 2.1.309, Haiku) preloaded a skill
+  whose only path to a codeword was `references/rules.md`; the injected content carried "Base
+  directory for this skill: <absolute path>", and the agent, with `Read` as its only tool, opened
+  the file by that path and answered. The medium and low rules are one file away, as D11 assumes.
 - ~~Is CSF Next supported by the Vue renderer?~~ Settled 2026-11-05: yes, Storybook's docs show
   `preview.meta` and `meta.story` for Vue single-file components. The Vue note
   `testing/storybook/vue/story-file-setup` implements the principle; no skill receives it until a

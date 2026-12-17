@@ -109,8 +109,7 @@ Use this table to determine which specialist agent handles each type of task ext
 
 | Signal in PRD/TDD | Agent |
 |---|---|
-| UI components, forms, styling, client-side state | `frontend-expert` |
-| Server Actions, Route Handlers, API endpoints, middleware | `nextjs-developer` |
+| UI components, forms, styling, client-side state, Server Actions, Route Handlers, API endpoints, middleware | `typescript-developer` |
 | Firestore schema, data model, indexes, migrations | `database-architect` |
 | Test strategy, coverage planning, test type selection | `nextjs-tester` |
 | Unit tests for utilities, schemas, hooks, Server Actions (mocked) | `unit-tester` |
@@ -121,16 +120,16 @@ Use this table to determine which specialist agent handles each type of task ext
 ### Mapping Examples
 
 **PRD signal → agent:**
-- "Users can submit a form with name and email" → `frontend-expert` (form UI) + `nextjs-developer` (Server Action)
+- "Users can submit a form with name and email" → `typescript-developer` (form UI and Server Action, as two tasks)
 - "Data must persist across sessions" → `database-architect` (schema)
 - "Must load in under 2 seconds" → `performance-analyzer`
 - "All form states must be documented" → `storybook-tester`
 
 **TDD signal → agent:**
 - `## Data Model` section with new types → `database-architect`
-- `## API Contracts` section → `nextjs-developer`
-- `## Architecture` with new components → `frontend-expert`
-- `## Security` rules → `nextjs-developer` (middleware/guards)
+- `## API Contracts` section → `typescript-developer`
+- `## Architecture` with new components → `typescript-developer`
+- `## Security` rules → `typescript-developer` (middleware/guards)
 
 ---
 
@@ -155,8 +154,8 @@ When `product-owner` generates a task breakdown, use this format:
 | # | Task | Agent | Depends on | Priority |
 |---|---|---|---|---|
 | 1 | Define Firestore schema for `[entity]` | `database-architect` | — | P0 |
-| 2 | Implement Server Action `create[Entity]` | `nextjs-developer` | #1 | P0 |
-| 3 | Build `[EntityForm]` component | `frontend-expert` | #2 | P1 |
+| 2 | Implement Server Action `create[Entity]` | `typescript-developer` | #1 | P0 |
+| 3 | Build `[EntityForm]` component | `typescript-developer` | #2 | P1 |
 | 4 | Write Storybook stories for `[EntityForm]` | `storybook-tester` | #3 | P1 |
 | 5 | Plan test strategy | `nextjs-tester` | #3 | P2 |
 | 6 | Final code review | `code-reviewer` | All | P2 |

@@ -3,7 +3,7 @@ name: storybook-tester
 version: 2.2.0
 lastUpdated: 2026-12-05
 author: Szum Tech Team
-related-agents: [frontend-expert, nextjs-tester, unit-tester]
+related-agents: [typescript-developer, nextjs-tester, unit-tester]
 description: >
   Use when: writing or updating Storybook stories and interaction tests for a React component,
   adding .test() checks or play functions to stories, covering component variants and edge cases in

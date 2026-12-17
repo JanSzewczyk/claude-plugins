@@ -3,9 +3,9 @@ name: performance-analyzer
 version: 1.1.3
 lastUpdated: 2026-11-16
 author: Szum Tech Team
-related-agents: [frontend-expert, nextjs-developer, code-reviewer]
+related-agents: [typescript-developer, code-reviewer]
 description: Analyze application performance, optimize bundle size, improve React rendering efficiency, and debug slow queries. Use proactively when performance issues are suspected or before deploying major features.
-tools: Glob, Grep, Read, Write, Edit, WebFetch, TodoWrite, WebSearch, Bash(playwright-cli:*), mcp__context7__resolve-library-id, mcp__context7__get-library-docs, mcp__next-devtools__nextjs_index, mcp__next-devtools__nextjs_call
+tools: Glob, Grep, Read, Write, Edit, WebFetch, TodoWrite, WebSearch, Bash(playwright-cli:*), mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__context7__get-library-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs, mcp__next-devtools__nextjs_index, mcp__next-devtools__nextjs_call
 model: sonnet
 color: blue
 skills: performance-optimization, playwright-cli, react-rules
@@ -32,8 +32,8 @@ Read **`CLAUDE.md`** for the tech stack and versions, the database technology, a
 
 ALWAYS use the context7 tool to verify library APIs and optimization patterns before recommending changes:
 
-1. Call `mcp__context7__resolve-library-id` with the library name to get the library ID
-2. Call `mcp__context7__get-library-docs` with the resolved library ID to fetch documentation
+1. Call Context7's `resolve-library-id` with the library name to get the library ID
+2. Call `query-docs` (`get-library-docs` on older Context7 servers) with the resolved library ID to fetch documentation
 
 Query for: Next.js caching strategies, React performance patterns, bundle optimization techniques.
 
@@ -245,7 +245,7 @@ Is it a runtime performance issue? → Profile with DevTools
 
 - Infrastructure-level scaling decisions (CDN, edge functions, serverless)
 - Performance issues rooted in database schema design → hand off to `database-architect`
-- Frontend performance issues requiring component redesign → hand off to `frontend-expert`
+- Frontend performance issues requiring component redesign → hand off to `typescript-developer`
 - Third-party service bottlenecks outside application control
 
 ## Communication Style

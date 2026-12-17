@@ -5,8 +5,7 @@ lastUpdated: 2026-11-16
 author: Szum Tech Team
 related-agents:
   [
-    frontend-expert,
-    nextjs-developer,
+    typescript-developer,
     database-architect,
     nextjs-tester,
     unit-tester,
@@ -161,8 +160,7 @@ Use this prompt: "Review the [feature name] implementation for code quality, con
 
 | Signal                                   | Agent                      |
 | ---------------------------------------- | -------------------------- |
-| UI components, forms, styling            | `frontend-expert`          |
-| Server Actions, Route Handlers, API      | `nextjs-developer`  |
+| UI, forms, styling, Server Actions, API, scripts | `typescript-developer` |
 | Firestore schema, data model, migrations | `database-architect`       |
 | Test strategy, coverage planning         | `nextjs-tester`       |
 | Unit tests (utilities, schemas, actions) | `unit-tester`              |
@@ -182,8 +180,8 @@ Todo format:
 
 ```
 [#1] database-architect: Define Budget Firestore schema — done
-[#2] nextjs-developer: Implement createBudget Server Action — in-progress
-[#3] frontend-expert: Build BudgetForm component — pending
+[#2] typescript-developer: Implement createBudget Server Action — in-progress
+[#3] typescript-developer: Build BudgetForm component — pending
 ```
 
 ---

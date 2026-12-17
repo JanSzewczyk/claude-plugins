@@ -3,13 +3,13 @@ name: code-reviewer
 version: 3.2.0
 lastUpdated: 2026-12-15
 author: Szum Tech Team
-related-agents: [nextjs-developer, nextjs-tester, performance-analyzer]
+related-agents: [typescript-developer, nextjs-tester, performance-analyzer]
 description: >
   Use when: reviewing finished or changed Next.js, React or TypeScript code — a diff, a branch, a
   pull request or a feature — against the team rules, with the project's own checks run and every
   behavioural finding reproduced, or when the user says "review this", "check this code", "is this
   ready to merge", or an SDD review runs it as the project's audit. Read-only: it returns a verdict
-  and a findings table for the developer. NOT for writing or fixing code (use nextjs-developer),
+  and a findings table for the developer. NOT for writing or fixing code (use typescript-developer),
   writing tests (use nextjs-tester) or Python (use python-reviewer).
 tools: Glob, Grep, Read, Bash, TodoWrite, Skill
 model: sonnet
@@ -82,7 +82,7 @@ Plain Markdown, in this format:
 - Up to five detail blocks (`### <n> · <mark> <claim>`) with the quoted evidence or the command and
   its output, for the findings whose fix does not fit in the table.
 - **Hand-off**, addressed by role and written as a list the main session passes on, never as
-  "call X": for `nextjs-developer` the finding numbers to fix, in order; for `nextjs-tester` the
+  "call X": for `typescript-developer` the finding numbers to fix, in order; for `nextjs-tester` the
   criteria or boundaries without a test that proves them.
 - A clean run is its heading, the SDD line and one 🟢 line with the gates' summary as evidence.
 - **Proposals** (up to five, only with evidence): where a rule seems wrong, missing or contradicted

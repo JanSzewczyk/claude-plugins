@@ -11,7 +11,7 @@
     {
       "name": "nextjs",
       "source": "./plugins/nextjs",
-      "description": "Next.js full-stack development — SDD task flow with developer, tester and reviewer agents, Next.js rules by topic, app setup, API tests, performance and Lighthouse audits",
+      "description": "Next.js full-stack development — SDD task flow with tester and reviewer agents, Next.js rules by topic, app setup, API tests, performance and Lighthouse audits",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",
@@ -70,7 +70,7 @@
     {
       "name": "typescript",
       "source": "./plugins/typescript",
-      "description": "TypeScript & JavaScript — Vitest unit tests, mimicry-js test data builders, coverage gaps, dead-code sweeps, and npm package updates",
+      "description": "TypeScript & JavaScript — typescript-developer agent, Vitest unit tests, mimicry-js test data builders, coverage gaps, dead-code sweeps, and npm package updates",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",

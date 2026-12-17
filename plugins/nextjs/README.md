@@ -1,6 +1,6 @@
 # nextjs
 
-Next.js full-stack development — agents and skills for building modern web apps with the Next.js App Router: a task flow for SDD, developer, tester and reviewer agents, knowledge skills split by topic (`nextjs-rules` for routing, feature architecture and errors; `nextjs-server-action-rules`, `loglayer-rules`, `env-rules`), app infrastructure setup, performance and Lighthouse audits, and API route tests. The top layer of the stack: it builds on **react**, **typescript** and the **testing** core.
+Next.js full-stack development — agents and skills for building modern web apps with the Next.js App Router: a task flow for SDD, tester and reviewer agents, knowledge skills split by topic (`nextjs-rules` for routing, feature architecture and errors; `nextjs-server-action-rules`, `loglayer-rules`, `env-rules`), app infrastructure setup, performance and Lighthouse audits, and API route tests. The top layer of the stack: it builds on **react**, **typescript** and the **testing** core.
 
 ## Contents
 
@@ -8,7 +8,6 @@ Next.js full-stack development — agents and skills for building modern web app
 
 | Agent | Description |
 | --- | --- |
-| **nextjs-developer** | Implements pages, layouts, server actions, services and components with their Vitest and Storybook tests; commits as the brief says. |
 | **nextjs-tester** | Writes independent tests from the acceptance criteria at the cheapest sensible layer; reports defects as failing tests. |
 | **code-reviewer** | Reviews a diff against the team rules with the project's checks run and findings reproduced; returns a verdict, a findings table and an `SDD: PASS/FAIL/SKIPPED` line. Works without a hand-off. |
 | **performance-analyzer** | Analyze bundle size, React rendering efficiency, database queries, Core Web Vitals. Uses Next.js DevTools MCP for runtime diagnostics. |
@@ -18,11 +17,11 @@ Next.js full-stack development — agents and skills for building modern web app
 | Skill | Invoke with | Description |
 | --- | --- | --- |
 | **run-nextjs-task** | `/run-nextjs-task` | Runs one planned task (for example handed over by SDD `/sdd:implement`) through developer, tester and reviewer, with no questions. Set `skill:nextjs:run-nextjs-task` in `specs/capabilities.yml`. |
-| **nextjs-rules** | — (preloaded) | Generated background knowledge: Server Components and the client boundary, page and layout data loading, feature folders and layer order, Next.js error handling (interrupts, error boundary, route handlers). Preloaded by the three agents. |
-| **nextjs-server-action-rules** | — (preloaded) | Generated background knowledge: auth and permissions inside every action, Zod validation, the `ActionResponse<T>` result, revalidation, forms. Preloaded by the developer and the reviewer; the tester loads it on demand. |
+| **nextjs-rules** | — (preloaded) | Generated background knowledge: Server Components and the client boundary, page and layout data loading, feature folders and layer order, Next.js error handling (interrupts, error boundary, route handlers). Preloaded by the tester and the reviewer; `typescript-developer` loads it in a Next.js project. |
+| **nextjs-server-action-rules** | — (preloaded) | Generated background knowledge: auth and permissions inside every action, Zod validation, the `ActionResponse<T>` result, revalidation, forms. Preloaded by the reviewer; `typescript-developer` and the tester load it on demand. |
 | **loglayer-rules** | — (on demand) | Generated background knowledge: LogLayer and Pino logging, module loggers, constant messages, errors, levels, redaction, request id. The developer and the reviewer load it when a task touches logging. |
 | **env-rules** | — (on demand) | Generated background knowledge: T3 Env server and client schemas, public variables, coercion, defaults, env in tests. The developer and the reviewer load it when a task touches env. |
-| **setup-app-infrastructure** | `/setup-app-infrastructure` | Adds validated env (T3 Env), LogLayer logging, ServiceError and retry helper, server action result types and cookie toasts to a project. `nextjs-developer` installs a missing module when the code needs it and says so. |
+| **setup-app-infrastructure** | `/setup-app-infrastructure` | Adds validated env (T3 Env), LogLayer logging, ServiceError and retry helper, server action result types and cookie toasts to a project. `typescript-developer` installs a missing module when the code needs it and says so. |
 | **generate-feature-package** | `/generate-feature-package` | Scaffolds a new `features/<name>/` domain package — zone folders and barrel files following the feature-architecture spec |
 | **devlogs** | `/devlogs` | Audits a LogLayer + Pino dev-session log (`tmp/app.log`) for missing context, sensitive-data leaks, and logging-rule violations |
 | **api-test** | `/api-test` | Testing Next.js Route Handlers with Playwright — real HTTP requests, response validation |
@@ -47,9 +46,9 @@ review:
     "@my-org/web": agent:nextjs:code-reviewer
 ```
 
-**Backend work** — the `nextjs-developer` handles server-side tasks:
+**Implementation** — the `typescript:typescript-developer` agent (from **typescript**, installed as a dependency) detects Next.js and loads `nextjs-rules`, `nextjs-server-action-rules`, `loglayer-rules` and `env-rules` from here as the task needs:
 
-> "Use nextjs-developer to create a server action for updating user settings"
+> "Use typescript-developer to create a server action for updating user settings"
 
 **Skills** — invoke any skill directly:
 
