@@ -1,7 +1,7 @@
 ---
 name: database-architect
-version: 1.2.3
-lastUpdated: 2026-12-01
+version: 1.2.4
+lastUpdated: 2026-12-17
 author: Szum Tech Team
 related-agents: [typescript-developer, code-reviewer, library-updater]
 description: Design Firestore data models, optimize database queries, plan safe data migrations, and manage type-safe database patterns using tuple error handling and ServiceError. Use proactively when features require Firestore data storage, query performance needs improvement, or schema migrations are needed.

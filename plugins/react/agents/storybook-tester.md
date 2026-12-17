@@ -1,7 +1,7 @@
 ---
 name: storybook-tester
-version: 2.2.0
-lastUpdated: 2026-12-05
+version: 2.2.1
+lastUpdated: 2026-12-17
 author: Szum Tech Team
 related-agents: [typescript-developer, nextjs-tester, unit-tester]
 description: >

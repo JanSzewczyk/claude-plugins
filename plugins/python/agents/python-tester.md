@@ -1,7 +1,7 @@
 ---
 name: python-tester
-version: 1.4.0
-lastUpdated: 2026-11-09
+version: 1.4.1
+lastUpdated: 2026-12-17
 author: Szum Tech Team
 related-agents: [python-developer, python-reviewer, python-api-architect]
 description: >

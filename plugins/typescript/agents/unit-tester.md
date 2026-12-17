@@ -1,7 +1,7 @@
 ---
 name: unit-tester
-version: 1.2.0
-lastUpdated: 2026-11-30
+version: 1.2.1
+lastUpdated: 2026-12-17
 author: Szum Tech Team
 related-agents: [nextjs-tester, storybook-tester, typescript-developer]
 description: >

@@ -1,7 +1,7 @@
 ---
 name: product-owner
-version: 1.0.2
-lastUpdated: 2026-11-16
+version: 1.0.3
+lastUpdated: 2026-12-17
 author: Szum Tech Team
 related-agents:
   [
