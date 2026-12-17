@@ -9,6 +9,91 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [3.0.0 nextjs] — 2026-12-17
+
+### Removed
+
+- The `nextjs-developer` agent. Use `typescript:typescript-developer`, which loads the Next.js rules when the project depends on `next`.
+
+### Changed
+
+- `run-nextjs-task` hands the build to `typescript:typescript-developer` and sends a build back once when its **Rules loaded** line lists no `nextjs:nextjs-rules`.
+- Requires `react` ^2.0.0 and `typescript` ^1.9.0.
+
+### Fixed
+
+- `nextjs-tester`, `performance-analyzer` and `api-test` list every Context7 tool name (`query-docs` and the plugin and claude.ai prefixes), so they reach the docs again.
+
+## [2.0.0 react] — 2026-12-17
+
+### Removed
+
+- The `frontend-expert` agent. Use `typescript:typescript-developer`, which loads the React, Storybook, Tailwind and design-system skills the task needs.
+
+### Fixed
+
+- `react-19-compiler` lists every Context7 tool name.
+
+## [1.9.0 typescript] — 2026-12-17
+
+### Added
+
+- `typescript-developer` agent: writes TypeScript and JavaScript code with its tests: scripts, CLIs, libraries, Node services, React components and Next.js App Router code. It preloads `typescript-rules`, reads `package.json` first and loads the React, Next.js, Drizzle, test-data and design rules the stack and the task need. It skips a skill whose notes the project already has in a stamped `.claude/rules` file, and its report opens with the rules it loaded.
+
+### Fixed
+
+- `unit-tester`, `library-updater` and `unit-testing` list every Context7 tool name.
+
+## [3.5.0 python] — 2026-12-17
+
+### Changed
+
+- `python-developer` preloads only `python-rules`, `python-project-rules` and `pytest-rules`. It loads `fastapi-rules` for an API and `builder-rules` for test data when needed, and its report opens with the rules it loaded. `run-python-task` sends a build back once when an API change lists no `fastapi-rules`.
+
+### Fixed
+
+- `python-developer` and `python-tester` list every Context7 tool name.
+
+## [1.8.0 knowledge-dev] — 2026-12-17
+
+### Added
+
+- `knowledge-author` turns an agent's **Proposals** table into note changes: it drops proposals without evidence, finds the note each one concerns, checks the evidence against the docs, and reports each number as changed, dropped or sent to an agent file.
+
+## [1.1.1 design] — 2026-12-17
+
+### Fixed
+
+- `implement-design` and `tailwind-css-4` list every Context7 tool name.
+
+## [3.1.2 testing] — 2026-12-17
+
+### Changed
+
+- README points to `typescript-developer` instead of the removed agents.
+
+## [3.7.1 code-quality] — 2026-12-17
+
+### Fixed
+
+- `update-deps` lists every Context7 tool name and calls `query-docs`.
+
+## [1.2.3 firebase] — 2026-12-17
+
+### Changed
+
+- Requires `nextjs` ^3.0.0.
+
+### Fixed
+
+- `database-architect` and `firebase-firestore` list every Context7 tool name, and `database-architect` coordinates schema changes with `typescript-developer`.
+
+## [1.0.11 product-management] — 2026-12-17
+
+### Changed
+
+- `product-owner` and `prd-spec` route UI, forms, styling, Server Actions, APIs and scripts to `typescript-developer`.
+
 ## [1.4.1 shared-rules] — 2026-12-16
 
 ### Fixed

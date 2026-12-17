@@ -1,7 +1,7 @@
 ---
 name: library-updater
-version: 1.2.0
-lastUpdated: 2026-10-27
+version: 1.2.1
+lastUpdated: 2026-12-17
 author: Szum Tech Team
 related-agents: [database-architect, code-reviewer]
 description: Update npm packages, investigate breaking changes, execute migrations, and verify code quality after dependency updates. Use when updating libraries or fixing post-update issues.

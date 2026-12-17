@@ -3,7 +3,7 @@
   "name": "react",
   "displayName": "React 19",
   "description": "React development — the rules, tests and audits for React 19 UIs that typescript-developer loads: the react-rules knowledge skill, enabling the React Compiler, Storybook stories and interaction tests in CSF 4, and WCAG accessibility audits.",
-  "version": "1.10.0",
+  "version": "2.0.0",
   "author": {
     "name": "Szum Tech Team",
     "email": "szum.tech@gmail.com",
