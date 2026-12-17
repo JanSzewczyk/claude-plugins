@@ -52,7 +52,8 @@ request and into what) and quote them in the steps below.
 Run the agents one at a time, as `python:python-developer`, `python:python-tester` and
 `python:python-reviewer`.
 
-1. **Build.** The brief and "return the exported OpenAPI path, the state-dependent rules with their
+1. **Build.** The brief, "load the stack rules your instructions name before you write code" (for a
+   FastAPI service: `python:fastapi-rules`), and "return the exported OpenAPI path, the state-dependent rules with their
    guards, the test files with the cases each covers, which checks you ran", plus the brief's
    commit instructions: only the task's files, the commit hash back. Gate: step-gates.md, Build.
 2. **Test.** One pass: the tester lists the cases from the criteria and the contract, adds only what
