@@ -8,7 +8,7 @@ Python development — the language layer for Python projects. It carries four a
 
 | Agent                    | Description                                                                                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **python-developer**     | Writes and fixes Python code and its pytest tests under the team rules (`python-rules`, `python-project-rules`, `fastapi-rules`, `pytest-rules`, `builder-rules`), then runs Ruff, the type checker and the tests |
+| **python-developer**     | Writes and fixes Python code and its pytest tests under the team rules (preloads `python-rules`, `python-project-rules`, `pytest-rules`; loads `fastapi-rules` for an API and `builder-rules` for test data), then runs Ruff, the type checker and the tests |
 | **python-api-architect** | Read-only: places a Python API as domain modules or hexagonal modules, recommends the smallest step and returns a layout plus a hand-off for the developer |
 | **python-tester**        | Writes black-box tests from the API contract: documented statuses, Schemathesis with no check excluded, parallel race tests proved by removing the guard, flakiness and branch coverage; reports defects as failing tests and fixes none |
 | **python-reviewer**      | Read-only: runs the project's checks, reviews the code against the team rules, reproduces each finding and returns a verdict with a numbered findings table and a hand-off per role |
