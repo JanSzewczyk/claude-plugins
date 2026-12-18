@@ -1,9 +1,7 @@
 # Phase 2 — Plan
 
-**Exit:** the plan shown to the user in full (in Plan Mode when the session has it), and
-`02-approved` or `02-cancelled` written. This is the run's only planned stop.
-Nothing in the project changes before `02-approved`: a wrong split, a silent API break or an
-unwanted dependency is cheap to fix here and expensive after phase 03.
+**Exit:** the plan approved by the user and `02-approved` written, or `02-cancelled`. Nothing in the
+project changes before `02-approved`.
 
 **Input:** `00-context.md`, `01-source.md`.
 
@@ -34,34 +32,27 @@ Sections, in this order, each only when it has an item:
 4. **Story renames** (update) — `Default → Horizontal`.
 5. **Registration** — a barrel line or build entry the component does not have yet.
 
-## Show and ask
+## Show and ask — the run's only stop
 
-The user approves the plan where they can read it in full, and changes it by giving feedback. Never
-ask with `AskUserQuestion` alone: its dialog hides the text written before it.
-
-1. **Enter Plan Mode** — unless the session is already in it, call `EnterPlanMode` (load it and
-   `ExitPlanMode` with `ToolSearch` first if they are deferred). Do it without asking in chat; the
-   tool asks for consent itself.
+1. **Plan Mode** — not in it yet → `EnterPlanMode` (load it and `ExitPlanMode` with `ToolSearch` if
+   deferred). Already in it → stay; the next steps still apply.
 2. **Write** the plan into the plan file Plan Mode names, in the format below.
-3. **Show** it with `ExitPlanMode`.
-   - Approved → write `02-plan.md` with the plan file's final content (with any edits the user made)
-     and `02-approved` with the date and the user's feedback, if any. Plan Mode has ended, so the run
-     continues on its own: create the branch (SKILL.md § Branch, commit and pull request).
-   - Rejected with feedback → apply it to the plan file and call `ExitPlanMode` again. Feedback that
-     picks a registry as the source → run phase 01 § Add mode for it, rewrite `01-source.md` and the
-     plan, then call `ExitPlanMode` again.
-   - The user says to stop → write `02-cancelled` with the reason and stop the run with a short
-     report.
+3. **`ExitPlanMode`** and wait for its answer. This ends the turn's work: no project file, branch or
+   phase 03 step before the user approves.
+   - Approved → write `02-plan.md` (the plan file's final content) and `02-approved` (date, feedback),
+     then continue at once: branch (SKILL.md § Branch, commit, pull request), phase 03.
+   - Feedback → revise the plan file, `ExitPlanMode` again. Feedback that picks a registry as the
+     source → redo phase 01 § Add mode first.
+   - Stop → `02-cancelled` with the reason, then SKILL.md § Report.
 
-**Without Plan Mode** (the tools are missing, as in a subagent, or the user declined
-`EnterPlanMode`): the last text of the turn is the full content of `02-plan.md`, verbatim, followed
-by one line: `Reply: approve, change <what>, or cancel.` End the turn and wait. Approved → write
-`02-approved` with the date and any feedback, then continue on your own: create the branch (SKILL.md
-§ Branch, commit and pull request); a change → revise and show it again in full; cancelled →
-`02-cancelled`.
+Never ask for approval with `AskUserQuestion`: its dialog hides the plan.
 
-Plan Mode may refuse writes outside the plan file. If writing a run file is refused while in it,
-write the file right after approval, before the branch is created.
+**Without Plan Mode** (no tools, a subagent, or `EnterPlanMode` declined): the full plan is the
+turn's last message, followed by `Reply: approve, change <what>, or cancel.` End the turn. The user's
+reply is handled as above.
+
+Plan Mode may refuse writes outside the plan file; then write `02-plan.md` and `02-approved` right
+after approval.
 
 ## The artifact — `02-plan.md`
 

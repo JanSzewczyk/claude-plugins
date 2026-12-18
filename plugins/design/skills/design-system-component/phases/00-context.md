@@ -1,8 +1,8 @@
 # Phase 0 — Context
 
 **Exit:** `00-context.md` names the mode, the component, the target folder, the project's conventions
-and the exact check commands phase 06 will run. Every later phase reads this file instead of
-searching again, and a wrong target folder here puts every file in the wrong place.
+and the exact check commands phase 06 will run. Later phases read this file instead of searching
+again.
 
 **Input:** the skill's argument.
 

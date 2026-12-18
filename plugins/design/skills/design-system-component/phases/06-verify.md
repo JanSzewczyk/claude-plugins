@@ -1,8 +1,7 @@
 # Phase 6 — Verify
 
-**Exit:** every check command from `00-context.md` ran and passed, and `06-verify.md` holds each
-command with its exit code and the tail of its output. The output is the proof; a run that says
-"verified" without it has verified nothing.
+**Exit:** every check command from `00-context.md` ran and passed; `06-verify.md` holds each command
+with its exit code and the tail of its output.
 
 **Input:** `00-context.md` § Check commands.
 
@@ -35,8 +34,7 @@ test browser not installed (npx playwright install)` and continue; the report an
 - Never weaken a check (disable a rule, skip a test, add an ignore) to make it pass.
 
 Three attempts at the same failure without progress → write `06-verify.md` with the red row and its
-output, give the phase 07 § Report items that apply (files, checks, the failing output) and stop:
-no docs, no commit, no PR.
+output, skip docs, commit and PR, and send SKILL.md § Report with the failing output under Problems.
 
 ## The artifact — `06-verify.md`
 
