@@ -1,8 +1,9 @@
 # Git workflow conventions
 
 Shared by every skill in the `git-workflow` plugin. This file holds only what **more than one skill**
-needs — the language rule, the type vocabulary, and the attribution ban. A change here changes how
-branches, commits and pull requests are written across all three skills at once.
+needs — the language rule, the type vocabulary, the attribution ban and the stacked-branch key. A
+change here changes how branches, commits and pull requests are written across every skill in the
+plugin at once.
 
 Rules that belong to a single skill live in that skill instead, next to the step that applies them:
 
@@ -36,6 +37,13 @@ One vocabulary, read three ways: `create-commit` uses the type, `create-branch` 
 Note the deliberate asymmetry: the commit type `feat` maps to the branch prefix `feature/`, and
 `build` / `ci` / `chore` all share the `chore/` prefix. Branch prefixes are a coarser grouping than
 commit types on purpose — a branch usually carries several commit types.
+
+## Stacked branches
+
+`create-branch` records a stacked branch's parent with
+`git config branch.<name>.stack-parent <parent>`; `create-pull-request` reads the same key to choose
+the PR base, and skips a candidate base whose `stack-parent` is the current branch. Renaming the key
+in one skill breaks stacked PRs in the other.
 
 ## AI attribution — never
 

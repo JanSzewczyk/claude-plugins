@@ -33,6 +33,16 @@ newest three versions of each plugin.
 
 - `create-pull-request` opens the pull request without asking to approve the draft. Running it, or a plan that included the PR, is the approval; the report shows the published title, body and base, and changes go through `gh pr edit`.
 - `ship-task` no longer pauses for the PR draft.
+- `create-pull-request` fires only when you ask for a PR or an approved plan includes one, never on Claude's own initiative, and may run only the `gh` commands it needs (no `gh pr merge` or `close`).
+- It shows its steps in the task list and checks up front for a GitHub `origin`, a detached HEAD and the default branch.
+- Refreshing an open PR keeps text the skill did not write, such as a reviewer's notes; a merged or closed PR gets a new one instead of an edit.
+- A caller's extra section (`ship-task`'s `pr-extra-section`, used by `update-deps`) is appended after `## Related issues`.
+
+### Fixed
+
+- A branch whose stacked parent was already merged stops before the push and asks for a rebase, instead of opening a PR that repeats the parent's commits.
+- The base-branch guess skips branches cut from the current one.
+- A push rejected because the remote is ahead stops with a message.
 
 ## [3.7.2 code-quality] — 2026-12-18
 
