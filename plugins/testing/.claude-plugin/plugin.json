@@ -3,7 +3,7 @@
   "name": "testing",
   "displayName": "Testing core",
   "description": "Technology-agnostic testing core — Playwright browser automation, accessibility-tree DOM test generation and WCAG 2.2 AA accessibility audits, usable whatever the project's language or framework.",
-  "version": "3.1.2",
+  "version": "4.0.0",
   "author": {
     "name": "Szum Tech Team",
     "email": "szum.tech@gmail.com",
