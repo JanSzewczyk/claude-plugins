@@ -34,7 +34,9 @@ Look, do not assume. Record each answer with the file it came from.
 5. **Barrel** — the components barrel the package exports (e.g. `src/components/index.tsx`) and the
    build entries (`tsup.config.ts`, `package.json` `exports`): globbed or listed by hand.
 6. **Package manager** — from the lockfile.
-7. **Check commands** — read `package.json` `scripts`, the project instructions and the CI workflow
+7. **Dirty at start** — `git status --porcelain`: files already changed stay out of the run's
+   commit.
+8. **Check commands** — read `package.json` `scripts`, the project instructions and the CI workflow
    (`.github/workflows/*`). For each category pick the command the project itself runs:
 
    | Category | Typical script names |
@@ -63,6 +65,7 @@ Then create the run directory with `mkdir -p` and write the artifact.
 - Target folder: <path>/<component>/  (exists: yes/no)
 - Barrel: <path>; build entries: <globbed | listed in <file>>
 - Package manager: <npm | pnpm | yarn | bun>
+- Dirty at start: <paths | none>
 
 ## Conventions
 | Topic | Project | Evidence |

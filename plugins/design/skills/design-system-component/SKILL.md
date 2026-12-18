@@ -16,19 +16,19 @@ print the items as a Markdown checklist and reprint it when a phase finishes:
 [ ] 0 context      → 00-context.md
 [ ] 1 source       → 01-source.md
 [ ] 2 plan         → 02-plan.md + 02-approved | 02-cancelled
-[ ] branch         (ship-task)
+[ ] branch         (create-branch)
 [ ] 3 implement    → 03-files.md
 [ ] 4 stories      → 04-stories.md
 [ ] 5 tests        → 05-tests.md | 05-tests.skipped
 [ ] 6 verify       → 06-verify.md
 [ ] 7 docs         → 07-docs.md
-[ ] commit         (ship-task)
-[ ] pull request   (ship-task)
+[ ] commit         (create-commit)
+[ ] pull request   (create-pull-request)
 ```
 
 One item in progress at a time, finished when its file exists or its step is done. While waiting
-for the user, say so in the item (`2 plan: waiting for your approval`). `ship-task` updates these
-items and adds no list of its own.
+for the user, say so in the item (`2 plan: waiting for your approval`). The `git-workflow` skills
+update these items and add no list of their own.
 
 ## Context
 
@@ -48,7 +48,7 @@ and conventions are found in phase 00 and the project's CLAUDE.md wins over the 
 
 ## The execution contract
 
-**Eight phases, in order, wrapped in `ship-task`.** Each phase ends by writing a file in the run
+**Eight phases, in order, then a branch, a commit and a pull request.** Each phase ends by writing a file in the run
 directory; the next phase reads that file, not the conversation. A phase with no file did not
 happen. Phases 00–02 only read the project; nothing in it changes before `02-approved` exists.
 
@@ -74,34 +74,37 @@ Read each phase file when you reach that phase — not before.
 | 6 | Verify | [phases/06-verify.md](phases/06-verify.md) | `06-verify.md`: every check command green |
 | 7 | Docs | [phases/07-docs.md](phases/07-docs.md) | `07-docs.md`: MDX page written and checked |
 
-## Branch, commit and pull request — `ship-task`
+## Branch, commit and pull request
 
-After `02-approved`, invoke `git-workflow:ship-task` with these fields:
+Invoke the `git-workflow` skills with the `Skill` tool, each at its point in the run. None of them
+asks anything: plan approval covered the branch, the commit and the pull request.
 
-```text
-task: <add | update> the <component> component in the design system
-plan: skip — approved in design-system-component phase 02 (02-approved)
-work: design-system-component phases 03–07, then its report (phase 07 § Report); phase 06 is the verification
-units: one commit for the component — its files, registration, dependencies, stories, tests and docs page
-on-failure: stop
-pr-hint: 02-plan.md § Needs your decision and § Changes, plus the report's unchecked checks and open gaps
-```
+1. **Branch** — right after `02-approved`, before phase 03 writes a file:
+   `git-workflow:create-branch` with the hint `<add | update> <component> component`. Confirm you
+   are on the new branch.
+2. **Phases 03–07.**
+3. **Commit** — after `07-docs.md`, only when `06-verify.md` is green: `git-workflow:create-commit`
+   with the hint `only <paths>`: the files in `03-files.md`, the stories, tests and MDX, and the
+   package manifest, lockfile and theme file when phase 03 changed them. Files listed under § Dirty
+   at start in `00-context.md` stay out.
+4. **Pull request** — `git-workflow:create-pull-request` with a hint from `02-plan.md` § Needs your
+   decision and § Changes, plus the report's unchecked checks and open gaps. It opens the PR without
+   asking; give its URL as the last line of the report.
 
-`ship-task` creates the branch before phase 03 writes a file, commits after phase 07 and opens the
-pull request. Confirm you are on the new branch before phase 03.
+A red check in phase 06 stops the run before the commit: no commit, no PR.
 
-**Without `ship-task`** (the `git-workflow` plugin is not installed or is older): say so, then on
-the default branch run `git fetch origin` and `git checkout -b feat/<component> origin/<default>`,
-on any other branch `git checkout -b feat/<component>`. Run phases 03–07, commit by explicit path as
+**Without `git-workflow`** (the skills are not listed): say so, then on the default branch run
+`git fetch origin` and `git checkout -b feat/<component> origin/<default>`, on any other branch
+`git checkout -b feat/<component>`. Run phases 03–07, commit by explicit path as
 `feat(<scope>): <add | update> <component> component` with no AI attribution, and tell the user to
-open the PR with `/create-pull-request` or `gh pr create`.
+open the PR with `gh pr create`.
 
 ### Resuming
 
 List the run directory and continue from the first missing file. `02-cancelled` → stop and report;
 `02-plan.md` without `02-approved` → show the plan again (phase 02 § Show and ask). `02-approved`
-with later phases missing → invoke `ship-task` as above with `resume-branch: <current branch>` when
-the run's branch already exists. A run directory from another session is gone with its scratchpad:
+with later phases missing → skip the branch step when you are already on the run's branch, then
+continue from the first missing file. A run directory from another session is gone with its scratchpad:
 start over.
 
 ## Ground rules
