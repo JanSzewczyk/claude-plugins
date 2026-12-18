@@ -9,4 +9,4 @@ timeout_seconds: 300
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-We need a Badge component in the design system — variants for info, warning and danger.
+Bring the Dice UI rating component into our design system: https://www.diceui.com/docs/components/rating
