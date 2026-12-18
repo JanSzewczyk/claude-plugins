@@ -15,7 +15,7 @@ newest three versions of each plugin.
 
 - `design-system-component` stops once, for the plan. It enters Plan Mode by itself and shows the plan with `ExitPlanMode`; reject it with feedback to have it revised, approve it to let the run finish on its own. Without Plan Mode the full plan ends the message and you reply in chat.
 - The plan lists only what you decide on: decisions (breaking changes, new packages, tokens, missing registry dependencies, open questions) each with a recommended option, files, changes, story renames and registration. Routine rewrites and empty sections are left out.
-- After approval the run creates a branch, commits and opens a pull request through `git-workflow`'s `ship-task`. Without `git-workflow` it commits on a new branch and leaves the PR to you.
+- After approval the run creates a branch, commits and opens a pull request with `git-workflow`'s `create-branch`, `create-commit` and `create-pull-request`, without further questions. A red check stops it before the commit. Without `git-workflow` it commits on a new branch and leaves the PR to you.
 - Phase 00 picks the components folder itself and phase 07 no longer asks you to review the docs page; the outline goes into the report.
 
 ## [1.8.0 git-workflow] — 2026-12-18

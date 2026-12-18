@@ -52,5 +52,6 @@ Read [docs-template](../references/docs-template.md) now.
 
 After `07-docs.md`, give a short report: the files created or changed (from `03-files.md` plus the
 stories, tests and MDX), dependencies installed, breaking changes approved, the docs outline, checks
-that were unchecked or pre-existing failures, and gaps from `01-source.md` still open. `ship-task`
-then commits and opens the pull request; its report (branch, commit, PR URL) ends the run.
+that were unchecked or pre-existing failures, and gaps from `01-source.md` still open. Then commit
+and open the pull request (SKILL.md § Branch, commit and pull request); the branch, the commit and
+the PR URL end the report.
