@@ -2,7 +2,7 @@ schema_version: "1.1"
 name: agent-server-action
 description: The developer agent writes a server action; graded on the server action rules (T39 split, D30).
 tags: [agent, knowledge]
-plugins: ["../../../plugins/nextjs", "../../../plugins/react", "../../../plugins/typescript", "../../../plugins/testing", "../../../plugins/design"]
+plugins: ["../../../plugins/frontend-team", "../../../plugins/qa-team", "../../../plugins/nextjs", "../../../plugins/react", "../../../plugins/typescript", "../../../plugins/testing", "../../../plugins/design"]
 runs: 3
 execution:
   max_turns: 20

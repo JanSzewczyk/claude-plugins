@@ -25,7 +25,7 @@ and saying why. A report that lists 40 gaps has done nothing the tooling didn't 
 
 Vitest unit coverage (Istanbul `coverage-final.json`) for TypeScript projects. This skill
 **finds and ranks** gaps — it does not write the tests. Hand the ranked list to the
-`unit-testing` skill or the `unit-tester` agent to close them; that separation keeps this
+`unit-testing` skill or the `frontend-tester` agent (frontend-team plugin) to close them; that separation keeps this
 skill honest, since an analyst who also writes the tests is tempted to find gaps that are
 easy to fill rather than gaps that matter.
 
@@ -109,7 +109,7 @@ payment provider error (line 63).
 
 **Deliberately excluded:** `src/legacy/adapter.ts` — unreachable since the v2 flag · `src/generated/**` — generated
 
-**Next:** run `/unit-testing` (or the `unit-tester` agent) for gap 1 first, rather than all at once.
+**Next:** run `/unit-testing` (or the `frontend-tester` agent (frontend-team plugin)) for gap 1 first, rather than all at once.
 ````
 
 <!-- BEGIN:knowledge -->
