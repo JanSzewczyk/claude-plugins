@@ -31,9 +31,10 @@ Read [source-adaptation](../references/source-adaptation.md) § Getting the sour
 ## Add mode from a description
 
 No registry to read. Write the user's description into `01-source.md` as parts, props, variants,
-states and keyboard behaviour; ask with `AskUserQuestion` for what it leaves open. For an interactive
-component, take the keyboard and ARIA facts from the matching WAI-ARIA APG pattern
-(https://www.w3.org/WAI/ARIA/apg/patterns/) and cite it. Skip § Code.
+states and keyboard behaviour. Record what it leaves open under § Gaps; phase 02 turns each gap
+into a decision with a recommended answer. For an interactive component, take the keyboard and ARIA
+facts from the matching WAI-ARIA APG pattern (https://www.w3.org/WAI/ARIA/apg/patterns/) and cite
+it. Skip § Code.
 
 ## Update mode
 

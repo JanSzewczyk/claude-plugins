@@ -1,31 +1,34 @@
 ---
 name: design-system-component
 description: "Adds a component to a React design system from a shadcn-compatible registry (shadcn/ui, Dice UI, ReUI and similar) or a description, or brings an existing one up to the system's conventions, with Storybook stories, tests and an MDX documentation page. React + TypeScript + Tailwind CSS + CVA, Storybook CSF 4. Use when the user gives a component's docs link to bring in, or names a component to check, fix or update, optionally with a reference page: 'add this component to the design system <url>', 'port the shadcn slider', 'we need a Badge component in the design system', 'update the tabs component', 'check the badge against the conventions', 'dodaj komponent z Dice UI', 'przenieś ten komponent do design systemu', 'zaktualizuj komponent tabs', 'sprawdź komponent'. NOT for building screens from the system's components (implement-design), the Szum Tech system's API reference (szum-tech-design-system) or stories for an app component (create-stories)."
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, Agent, AskUserQuestion
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, Agent, AskUserQuestion, Skill, ToolSearch, EnterPlanMode, ExitPlanMode
 argument-hint: "[add <docs-url> | add <name> | update <component> [<reference-url>]]"
 ---
 
 # Design System Component
 
-**Your first tool call in this skill creates the task list, before anything else.** The run stops
-for a decision in phase 02 and for review in phase 07, and the list shows which phase is waiting.
-Use the task-list tool the session has (`mcp__ccd_turn__update_plan` in the Claude desktop app,
-otherwise `TaskCreate`/`TaskUpdate` or `TodoWrite`; load it with `ToolSearch` if it is deferred). With
-none, print the items as a Markdown checklist and reprint it when a phase finishes:
+**Your first tool call in this skill creates the task list, before anything else.** Use the
+task-list tool the session has (`mcp__ccd_turn__update_plan` in the Claude desktop app, otherwise
+`TaskCreate`/`TaskUpdate` or `TodoWrite`; load it with `ToolSearch` if it is deferred). With none,
+print the items as a Markdown checklist and reprint it when a phase finishes:
 
 ```
-[ ] 0 context    → 00-context.md
-[ ] 1 source     → 01-source.md
-[ ] 2 plan       → 02-plan.md + 02-approved | 02-cancelled
-[ ] 3 implement  → 03-files.md
-[ ] 4 stories    → 04-stories.md
-[ ] 5 tests      → 05-tests.md | 05-tests.skipped
-[ ] 6 verify     → 06-verify.md
-[ ] 7 docs       → 07-docs.md
+[ ] 0 context      → 00-context.md
+[ ] 1 source       → 01-source.md
+[ ] 2 plan         → 02-plan.md + 02-approved | 02-cancelled
+[ ] branch         (ship-task)
+[ ] 3 implement    → 03-files.md
+[ ] 4 stories      → 04-stories.md
+[ ] 5 tests        → 05-tests.md | 05-tests.skipped
+[ ] 6 verify       → 06-verify.md
+[ ] 7 docs         → 07-docs.md
+[ ] commit         (ship-task)
+[ ] pull request   (ship-task)
 ```
 
-One item in progress at a time, finished when its file exists. While waiting for the user, say so in
-the item (`2 plan: waiting for your approval`).
+One item in progress at a time, finished when its file exists or its step is done. While waiting
+for the user, say so in the item (`2 plan: waiting for your approval`). `ship-task` updates these
+items and adds no list of its own.
 
 ## Context
 
@@ -45,9 +48,15 @@ and conventions are found in phase 00 and the project's CLAUDE.md wins over the 
 
 ## The execution contract
 
-**Eight phases, in order.** Each ends by writing a file in the run directory; the next phase reads
-that file, not the conversation. A phase with no file did not happen. Phases 00–02 only read; no
-project file changes before `02-approved` exists.
+**Eight phases, in order, wrapped in `ship-task`.** Each phase ends by writing a file in the run
+directory; the next phase reads that file, not the conversation. A phase with no file did not
+happen. Phases 00–02 only read the project; nothing in it changes before `02-approved` exists.
+
+**The run stops once: for the plan in phase 02**, shown in Plan Mode. Everything an approval
+covers (breaking changes, new packages, tokens, missing registry dependencies, open questions) is
+in that plan with a recommended answer. Everything else runs without asking. The only other stops:
+consent to enter Plan Mode (skipped when the session is already in it), the PR draft approval that
+`create-pull-request` owns, and a failure the run cannot fix (phase 06).
 
 Run directory: `<session scratchpad>/design-system-component/<component>-<YYYYMMDD-HHMMSS>/`, created
 in phase 00. Run files never go into the project.
@@ -63,13 +72,37 @@ Read each phase file when you reach that phase — not before.
 | 4 | Stories | [phases/04-stories.md](phases/04-stories.md) | `04-stories.md`: story list with what each shows |
 | 5 | Tests | [phases/05-tests.md](phases/05-tests.md) | `05-tests.md` or `05-tests.skipped` |
 | 6 | Verify | [phases/06-verify.md](phases/06-verify.md) | `06-verify.md`: every check command green |
-| 7 | Docs | [phases/07-docs.md](phases/07-docs.md) | `07-docs.md`: MDX page written and reviewed |
+| 7 | Docs | [phases/07-docs.md](phases/07-docs.md) | `07-docs.md`: MDX page written and checked |
+
+## Branch, commit and pull request — `ship-task`
+
+After `02-approved`, invoke `git-workflow:ship-task` with these fields:
+
+```text
+task: <add | update> the <component> component in the design system
+plan: skip — approved in design-system-component phase 02 (02-approved)
+work: design-system-component phases 03–07, then its report (phase 07 § Report); phase 06 is the verification
+units: one commit for the component — its files, registration, dependencies, stories, tests and docs page
+on-failure: stop
+pr-hint: 02-plan.md § Needs your decision and § Changes, plus the report's unchecked checks and open gaps
+```
+
+`ship-task` creates the branch before phase 03 writes a file, commits after phase 07 and opens the
+pull request. Confirm you are on the new branch before phase 03.
+
+**Without `ship-task`** (the `git-workflow` plugin is not installed or is older): say so, then on
+the default branch run `git fetch origin` and `git checkout -b feat/<component> origin/<default>`,
+on any other branch `git checkout -b feat/<component>`. Run phases 03–07, commit by explicit path as
+`feat(<scope>): <add | update> <component> component` with no AI attribution, and tell the user to
+open the PR with `/create-pull-request` or `gh pr create`.
 
 ### Resuming
 
 List the run directory and continue from the first missing file. `02-cancelled` → stop and report;
-`02-plan.md` without `02-approved` → show the plan in full and ask again (phase 02 § Show and ask). A run directory from another
-session is gone with its scratchpad: start over.
+`02-plan.md` without `02-approved` → show the plan again (phase 02 § Show and ask). `02-approved`
+with later phases missing → invoke `ship-task` as above with `resume-branch: <current branch>` when
+the run's branch already exists. A run directory from another session is gone with its scratchpad:
+start over.
 
 ## Ground rules
 
@@ -79,10 +112,10 @@ session is gone with its scratchpad: start over.
   lists and what the approved plan says; anything else drifts from the docs the user linked.
 - **Approval before change.** A new npm dependency, a theme token, a missing registry dependency and
   any change to an existing public API (a renamed or removed export or prop) are listed in phase 02
-  and need an explicit yes: a design system is a published package and these break consumers.
-- **The user sees what they approve.** The plan (phase 02) and the docs outline (phase 07) are the
-  last text of the turn, in full, and the turn ends there; a question dialog can hide text written
-  before it, so never ask for these approvals with `AskUserQuestion` alone.
+  § Needs your decision: a design system is a published package and these break consumers.
+  Approving the plan approves the recommended option of each, unless the user's feedback changes it.
+- **The user sees what they approve.** The plan is shown in Plan Mode (`ExitPlanMode`), or, without
+  it, as the last text of the turn. Never ask to approve a plan the user has not been shown in full.
 - **The checks are the proof.** "Done" means the project's own check commands passed in phase 06,
   with their output in `06-verify.md`; a check the project lacks is reported as unchecked.
 - **The project wins.** Where its CLAUDE.md or its existing components disagree with the references,

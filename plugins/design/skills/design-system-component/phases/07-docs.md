@@ -1,9 +1,9 @@
 # Phase 7 — Docs
 
 **Exit:** `<component>.mdx` exists beside the stories, renders as the component's only docs page,
-the user has reviewed it, and `07-docs.md` records what each section was built from. Stop if
-`06-verify.md` has a red check: documenting a component that does not pass its checks documents a
-bug.
+and `07-docs.md` records what each section was built from. No review stop: the outline goes into
+the report and the pull request. Stop if `06-verify.md` has a red check: documenting a component
+that does not pass its checks documents a bug.
 
 **Input:** `00-context.md`, `01-source.md`, `04-stories.md`, the component's files.
 
@@ -30,10 +30,7 @@ Read [docs-template](../references/docs-template.md) now.
    rule), not in the MDX, and rebuild. Note where the component lands in the sidebar: MDX files are often
    indexed before stories, so without an alphabetical sort it can jump ahead of its neighbours —
    report it, do not change the project's Storybook config unasked.
-4. **Review** — the last text of the turn is the page's file path and its outline (section headings
-   and the examples under them), then one line: `Reply: accept, or what to change.` End the turn
-   and wait; do not open `AskUserQuestion` for this, since its dialog can hide the outline. Apply
-   what they ask, re-run step 3, show the outline again. The run ends when they accept it.
+4. **Outline** — record the page's section headings and the examples under them in `07-docs.md`.
 
 ## The artifact — `07-docs.md`
 
@@ -48,11 +45,12 @@ Read [docs-template](../references/docs-template.md) now.
 | Examples | 04-stories.md (6 stories) |
 | Keyboard Interactions | 01-source.md + tests in 05-tests.md |
 
-- Review: <user's changes, or "accepted as written">
+- Outline: <section → examples>
 ```
 
 ## Report
 
-After `07-docs.md`, end the run with a short report to the user: the files created or changed (from
-`03-files.md` plus the stories, tests and MDX), dependencies installed, breaking changes approved,
-checks that were unchecked or pre-existing failures, and gaps from `01-source.md` still open.
+After `07-docs.md`, give a short report: the files created or changed (from `03-files.md` plus the
+stories, tests and MDX), dependencies installed, breaking changes approved, the docs outline, checks
+that were unchecked or pre-existing failures, and gaps from `01-source.md` still open. `ship-task`
+then commits and opens the pull request; its report (branch, commit, PR URL) ends the run.
