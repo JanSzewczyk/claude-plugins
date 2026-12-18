@@ -12,7 +12,7 @@
   "homepage": "https://github.com/JanSzewczyk/claude-plugins",
   "license": "MIT",
   "dependencies": [
-    { "name": "testing", "version": "^3.1.2" }
+    { "name": "testing", "version": "^4.0.0" }
   ],
   "keywords": ["qa", "e2e", "accessibility", "wcag", "visual", "playwright", "agents", "team"],
   "agents": [

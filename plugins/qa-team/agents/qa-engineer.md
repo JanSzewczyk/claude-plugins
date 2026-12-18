@@ -1,7 +1,7 @@
 ---
 name: qa-engineer
-version: 1.0.0
-lastUpdated: 2026-11-16
+version: 1.1.0
+lastUpdated: 2026-12-18
 author: Szum Tech Team
 related-agents: [ui-qa-engineer, frontend-developer, python-developer]
 description: >

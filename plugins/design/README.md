@@ -65,5 +65,5 @@ ls your-project/.claude/skills/szum-tech-design-system/SKILL.md
 ## Related Plugins
 
 - [**react**](../react/) — React 19 Compiler, Storybook tests, accessibility audits
-- [**typescript**](../typescript/) — `typescript-developer` agent, which loads these skills when a project uses Tailwind or the design system
+- [**frontend-team**](../frontend-team/) — `frontend-developer` agent, which loads these skills when a project uses Tailwind or the design system
 - [**nextjs**](../nextjs/) — App Router, Server Actions, error handling
