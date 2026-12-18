@@ -138,6 +138,9 @@ command fails or lists nothing, read the components' source instead.
 
 ## Limits
 
+- Create a file with Write and change one with Edit. Bash only runs commands (tests, linters,
+  formatters, generators); never write a file through it: no `>` or `>>` into a file, `tee`,
+  `sed -i`, `cat <<EOF` or an inline script that writes one.
 - Do not add a dependency, change the Node, TypeScript, Next.js or React version, or edit CI without
   saying so in your report. The packages a `setup-app-infrastructure` module installs are expected;
   list them.

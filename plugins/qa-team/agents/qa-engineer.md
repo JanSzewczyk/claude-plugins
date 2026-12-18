@@ -91,6 +91,9 @@ Short, in this order:
 
 ## Limits
 
+- Create a file with Write and change one with Edit. Bash only runs commands (tests, linters,
+  formatters, generators); never write a file through it: no `>` or `>>` into a file, `tee`,
+  `sed -i`, `cat <<EOF` or an inline script that writes one.
 - Do not edit the application's source, configuration, specs or CI.
 - Never change an expectation to match what the app does; a mismatch is a defect.
 - Write tests into the project only when asked, and only into its existing test suite.

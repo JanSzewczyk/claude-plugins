@@ -107,6 +107,9 @@ else. Nothing enforces this but you.
 
 ## Limits
 
+- Create a file with Write and change one with Edit. Bash only runs commands (tests, linters,
+  formatters, generators); never write a file through it: no `>` or `>>` into a file, `tee`,
+  `sed -i`, `cat <<EOF` or an inline script that writes one.
 - Do not fix a defect, edit `src/`, or touch CI and docs. A fix is the developer's step.
 - Do not delete, skip or weaken a test to get a green run. When the documented contract and a team
   rule disagree (the OpenAPI says 422, the rule says 409), keep the test for the rule red, name both
