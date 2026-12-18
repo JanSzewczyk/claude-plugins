@@ -20,7 +20,7 @@ reviewing the code itself see [code-quality](../code-quality/).
 |-------|-------------|-------------|
 | **create-branch** | `/create-branch` | Creates a branch off a freshly fetched default branch, named `<type>/<english-kebab-case>` from your work or your hint; renames an unpublished branch whose name breaks the convention and remembers the parent of stacked branches |
 | **create-commit** | `/create-commit` | Splits uncommitted work into logical commits and writes each message in Conventional Commits format |
-| **create-pull-request** | `/create-pull-request` | Pushes the branch if needed and opens a PR (stacked on its parent when it has one) with a unified five-section description (with a per-file-type diff size table), shown for approval first |
+| **create-pull-request** | `/create-pull-request` | Pushes the branch if needed and opens a PR (stacked on its parent when it has one) with a unified five-section description (with a per-file-type diff size table), without asking; the report shows the title and body |
 | **ship-task** | `/ship-task [--no-plan] <task>` | Plans one task for your approval, then carries it through branch, change, verification, commits and a pull request, using the three skills above; stops at the PR, and other skills can hand it the same flow |
 
 [`references/conventions.md`](./references/conventions.md) holds only what more than one skill needs:
@@ -91,8 +91,8 @@ Renames the session after the task (ticket id first, e.g. `T25 ship-task plan ph
 prints the `/rename` command), so the session is easy to find. Then it researches the code and shows a short plan for approval: the approach, files, commit units,
 checks, risks, and any open decision asked before the plan. Nothing is branched or edited until you
 approve; a second rejection ends the run with nothing created. `--no-plan` skips this step. Then it
-creates the branch, does the task, runs the checks that fit the change, commits, and shows the PR
-draft for approval. A failed check stops the run before the PR. A task that changes nothing leaves no
+creates the branch, does the task, runs the checks that fit the change, commits, and opens the PR
+without another question. A failed check stops the run before the PR. A task that changes nothing leaves no
 commit and no PR, and no empty branch behind. Files that were already dirty stay out of the commits.
 
 Another skill can invoke it with its own work steps, commit units and failure policy; the fields are

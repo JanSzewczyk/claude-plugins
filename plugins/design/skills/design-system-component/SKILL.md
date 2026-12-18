@@ -54,9 +54,9 @@ happen. Phases 00–02 only read the project; nothing in it changes before `02-a
 
 **The run stops once: for the plan in phase 02**, shown in Plan Mode. Everything an approval
 covers (breaking changes, new packages, tokens, missing registry dependencies, open questions) is
-in that plan with a recommended answer. Everything else runs without asking. The only other stops:
-consent to enter Plan Mode (skipped when the session is already in it), the PR draft approval that
-`create-pull-request` owns, and a failure the run cannot fix (phase 06).
+in that plan with a recommended answer. Everything else, the pull request included, runs without
+asking. The only other stops: consent to enter Plan Mode (skipped when the session is already in
+it) and a failure the run cannot fix (phase 06).
 
 Run directory: `<session scratchpad>/design-system-component/<component>-<YYYYMMDD-HHMMSS>/`, created
 in phase 00. Run files never go into the project.
