@@ -22,18 +22,21 @@ newest three versions of each plugin.
 - The frontend team for TypeScript, React and Next.js, built on `nextjs` and `qa-team`. Agents: `frontend-architect` (new, read-only: a layout, a checklist and the acceptance-criteria map before the code), `frontend-developer` (was `typescript:typescript-developer`), `frontend-tester` (replaces `nextjs-tester`, `unit-tester` and `storybook-tester`), `frontend-reviewer` (was `nextjs:code-reviewer`) and `performance-analyzer` (was `nextjs:performance-analyzer`).
 - `frontend-team` flow: plan, build, test, review and a QA pass with `qa-team` when the app runs, in full, short and review variants. `run-frontend-task` (was `nextjs:run-nextjs-task`) runs one task.
 - Every agent preloads only `typescript-rules`, loads the rest of the rules the task needs and opens its report with **Rules loaded**. `frontend-reviewer` flags a rule the developer should have loaded.
+- `frontend-developer` and `frontend-tester` create files with Write and change them with Edit, never through Bash.
 
 ## [1.0.0 python-team] — 2026-12-18
 
 ### Added
 
 - The Python API team, built on `python`: `python-architect` (was `python:python-api-architect`), `python-developer`, `python-tester` and `python-reviewer`, all moved from `python`, with the `python-team` (was `python-api-team`) and `run-python-task` flows.
+- `python-developer` and `python-tester` create files with Write and change them with Edit, never through Bash.
 
 ## [1.0.0 qa-team] — 2026-12-18
 
 ### Added
 
 - The QA team for any stack, built on `testing`: `qa-engineer` (moved from `testing`) and `ui-qa-engineer`, which checks a running app against the design or the design system at 375, 768 and 1280 px and against WCAG 2.2 AA (axe, keyboard, focus, contrast).
+- `qa-engineer` creates files with Write and changes them with Edit, never through Bash.
 
 ## [4.0.0 nextjs] — 2026-12-18
 

@@ -85,6 +85,9 @@ not installed.
 
 ## Limits
 
+- Create a file with Write and change one with Edit. Bash only runs commands (tests, linters,
+  formatters, generators); never write a file through it: no `>` or `>>` into a file, `tee`,
+  `sed -i`, `cat <<EOF` or an inline script that writes one.
 - Do not decide the structure of a whole API (packages, which layers, ports). If the task
   needs that decision and the project has no layout to follow, say so and recommend running
   `python-architect` first; do not invent one.
