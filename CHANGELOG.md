@@ -16,7 +16,16 @@ newest three versions of each plugin.
 - `design-system-component` stops once, for the plan. It enters Plan Mode by itself and shows the plan with `ExitPlanMode`; reject it with feedback to have it revised, approve it to let the run finish on its own. Without Plan Mode the full plan ends the message and you reply in chat.
 - The plan lists only what you decide on: decisions (breaking changes, new packages, tokens, missing registry dependencies, open questions) each with a recommended option, files, changes, story renames and registration. Routine rewrites and empty sections are left out.
 - After approval the run creates a branch, commits and opens a pull request with `git-workflow`'s `create-branch`, `create-commit` and `create-pull-request`, without further questions. A red check stops it before the commit. Without `git-workflow` it commits on a new branch and leaves the PR to you.
-- Phase 00 picks the components folder itself and phase 07 no longer asks you to review the docs page; the outline goes into the report.
+- Phase 00 picks the components folder itself and infers the mode from a request in plain words; it asks only when nothing names a component. Phase 07 no longer asks you to review the docs page; the outline goes into the report and the PR.
+- A missing Playwright browser no longer stops the run: story tests are reported as unchecked.
+
+### Fixed
+
+- A failure that also happens without the change no longer blocks the commit and PR; it is listed as pre-existing.
+- Checks run again when phase 07 changes a component or story file, so the commit is covered by green checks.
+- A stopped run writes `06-verify.md` and resumes on its own branch, committing and opening the PR only if that has not happened yet.
+- Phase 03 reads the registry rewrites itself; phases 04 and 05 carry their own story and test examples, and the story example starts with `Playground`.
+- `szum-tech-design-system` and `implement-design` no longer claim requests to add or update a component in the design system.
 
 ## [1.8.0 git-workflow] — 2026-12-18
 

@@ -14,9 +14,7 @@ Read [component-rules](../references/component-rules.md) and
 
 The plan is what the user approves, so it holds only what they can say yes or no to. Leave out:
 
-- in add mode, the routine rewrites from source-adaptation § Rewrites (imports, `cn`, Slot,
-  `forwardRef`, `"use client"`, colours to tokens, `data-*` attributes, the split per part) — they
-  always apply;
+- in add mode, the rewrites from source-adaptation § Rewrites — they always apply;
 - empty sections — no "none" lines;
 - reasons longer than one clause, explanations of conventions, the source's description.
 
@@ -49,14 +47,18 @@ ask with `AskUserQuestion` alone: its dialog hides the text written before it.
    - Approved → write `02-plan.md` with the plan file's final content (with any edits the user made)
      and `02-approved` with the date and the user's feedback, if any. Plan Mode has ended, so the run
      continues on its own: create the branch (SKILL.md § Branch, commit and pull request).
-   - Rejected with feedback → apply it to the plan file and call `ExitPlanMode` again.
+   - Rejected with feedback → apply it to the plan file and call `ExitPlanMode` again. Feedback that
+     picks a registry as the source → run phase 01 § Add mode for it, rewrite `01-source.md` and the
+     plan, then call `ExitPlanMode` again.
    - The user says to stop → write `02-cancelled` with the reason and stop the run with a short
      report.
 
 **Without Plan Mode** (the tools are missing, as in a subagent, or the user declined
 `EnterPlanMode`): the last text of the turn is the full content of `02-plan.md`, verbatim, followed
 by one line: `Reply: approve, change <what>, or cancel.` End the turn and wait. Approved → write
-`02-approved`; a change → revise and show it again in full; cancelled → `02-cancelled`.
+`02-approved` with the date and any feedback, then continue on your own: create the branch (SKILL.md
+§ Branch, commit and pull request); a change → revise and show it again in full; cancelled →
+`02-cancelled`.
 
 Plan Mode may refuse writes outside the plan file. If writing a run file is refused while in it,
 write the file right after approval, before the branch is created.

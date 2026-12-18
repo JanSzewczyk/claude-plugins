@@ -13,7 +13,10 @@ searching again, and a wrong target folder here puts every file in the wrong pla
   description**: the user's description is the source. A registry with a component of that name is
   offered in the plan as an alternative source, not asked about now.
 - `update <component> [<url>]` → update mode; the component must exist (found below).
-- Anything else, or nothing → ask with `AskUserQuestion`: which mode, which URL or component.
+- A request in other words → infer the mode: fix, update or bring an existing component up to the
+  conventions → update; add, port or build one → add (from the registry when one is named,
+  otherwise from a description).
+- Nothing names a component → ask with `AskUserQuestion`: which mode, which URL or component.
 
 ## Project scan
 

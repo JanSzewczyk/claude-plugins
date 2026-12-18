@@ -29,9 +29,17 @@ A component that only renders its props (a badge, a card) has none of this: writ
 - **Behaviour → story tests**, in the style `00-context.md` recorded (e.g. `Story.test("…", async
   ({ canvas, userEvent }) => …)`). Attach each test to the story that shows that state. Name tests as
   sentences ("Arrow Right moves focus to the next tab"). `userEvent` from the test context, portal
-  content through `screen`, every interaction and assertion awaited.
+  content through `screen`, every interaction and assertion awaited:
+
+  ```tsx
+  LineVariant.test("Clicking a trigger shows its panel", async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("tab", { name: "Reports" }));
+    await expect(canvas.getByText("Reports content.")).toBeVisible();
+  });
+  ```
+
 - **Pure functions → unit tests** in `<component>.utils.test.ts` beside the utils, with the project's
-  unit runner.
+  unit runner and its globals setting (check an existing `*.test.ts`).
 - No component unit tests (React Testing Library) unless the project already writes them for
   components.
 

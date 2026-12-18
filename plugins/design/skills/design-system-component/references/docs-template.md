@@ -5,6 +5,8 @@ the component's whole documentation, in the style of shadcn/ui: a reader learns 
 use it, how to use it, what it can do, its full API and its accessibility contract without leaving
 the page.
 
+Contents: Rules · Template (the full MDX page) · Writing the prose
+
 ## Rules
 
 - **Self-contained.** No links to the source library, the primitive's docs, WAI-ARIA or anything
@@ -12,7 +14,7 @@ the page.
   data attribute. No Installation or Credits section.
 - **The API comes from the code.** Props are shown with `<ArgTypes of={Part} />`, generated from the
   component's types and JSDoc, so a changed prop changes the page. Descriptions and defaults live in
-  the JSDoc (see the component rules), never in the MDX. Data attributes and keyboard tables are
+  the JSDoc (written in phase 03: every public prop gets a JSDoc comment, with `@default` when it has one), never in the MDX. Data attributes and keyboard tables are
   written by hand from the code and the phase-05 tests. A fact you cannot verify stays out.
 - **Section order is fixed:** title and description, Playground, When to use it, Usage, Anatomy,
   Examples, API Reference, Accessibility. A section with nothing true to say is dropped, never filled
@@ -110,8 +112,7 @@ The slider root. Renders a `span` and accepts all its props.
 <ArgTypes of={Slider} />
 
 {/* One subsection per exported part, in anatomy order: one sentence on the part and the element it
-    renders, then <ArgTypes of={Part} />. The table is generated from the part's props and their JSDoc,
-    so it follows the code; never write props by hand here. */}
+    renders, then <ArgTypes of={Part} />. */}
 
 ### Data attributes
 

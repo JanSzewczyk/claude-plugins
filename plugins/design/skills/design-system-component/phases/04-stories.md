@@ -31,7 +31,7 @@ reason.
 ## 2. Write the file
 
 - **`Playground` comes first**: an `args`-driven story with `render(args)` and every prop the
-  consumer sets often in `args`, so the docs page shows it with its controls. It is the one story not
+  consumer sets often in `args`, so the MDX page shows it with its controls. It is the one story not
   named after a state; the rest follow the naming rule below.
 - CSF 4 factories: `preview.meta` / `meta.story`, the preview import and `title` form from
   `00-context.md`, `subcomponents` for every part, `argTypes` for every variant and size prop.
@@ -40,11 +40,42 @@ reason.
 - Name stories after the state or capability they show (`LineVariant`, `Controlled`, `WithForm`), never
   `Default`, `Basic`, `Example` or a behaviour (`ClickTest`).
 - Use `args` and `render(args)` when props drive the story, so controls work.
-- Realistic content (labels, data) instead of "Item 1" — the docs page shows these stories.
+- Realistic content (labels, data) instead of "Item 1" — the MDX page shows these stories.
 - Update mode: apply the approved story renames and keep each story's tests attached to the renamed
   story.
 
 Tests come in phase 05; do not add `.test()` here.
+
+Shape, with the preview import path the project's existing stories use:
+
+```tsx
+import preview from "~/.storybook/preview";
+
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./index";
+
+const meta = preview.meta({
+  component: Tabs,
+  subcomponents: { TabsContent, TabsList, TabsTrigger },
+  args: { defaultValue: "overview" },
+  tags: ["new"],
+  title: "Components/Tabs"
+});
+
+export const Playground = meta.story({
+  render(args) {
+    return (
+      <Tabs {...args}>
+        <TabsList>
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="reports">Reports</TabsTrigger>
+        </TabsList>
+        <TabsContent value="overview">Revenue grew 12% this quarter.</TabsContent>
+        <TabsContent value="reports">3 reports are ready to download.</TabsContent>
+      </Tabs>
+    );
+  }
+});
+```
 
 ## The artifact — `04-stories.md`
 

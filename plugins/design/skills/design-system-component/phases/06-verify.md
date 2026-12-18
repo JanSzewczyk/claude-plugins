@@ -22,7 +22,8 @@ In this order, skipping categories marked `none`:
 Run each command exactly as recorded. A test command that watches never exits (`vitest` outside CI,
 `--watch`): run its single-run form instead (`CI=true <command>`, `vitest run`, the project's `:ci`
 script) and note that in the artifact. Story tests may need a browser installed (e.g.
-`npx playwright install`); if the command fails for that reason, say so and ask before installing.
+`npx playwright install`); if the command fails for that reason, record the row as `unchecked —
+test browser not installed (npx playwright install)` and continue; the report and the PR list it.
 
 ## Red
 
@@ -33,7 +34,9 @@ script) and note that in the artifact. Story tests may need a browser installed 
   import or the export, not the check's config.
 - Never weaken a check (disable a rule, skip a test, add an ignore) to make it pass.
 
-Three attempts at the same failure without progress → stop and show the user the output.
+Three attempts at the same failure without progress → write `06-verify.md` with the red row and its
+output, give the phase 07 § Report items that apply (files, checks, the failing output) and stop:
+no docs, no commit, no PR.
 
 ## The artifact — `06-verify.md`
 
