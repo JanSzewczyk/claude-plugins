@@ -5,6 +5,9 @@ where a primitive exists. The project's own CLAUDE.md (and the code it describes
 rule here: phase 00 records each difference and the run follows the project. Code for each file type
 is in `file-templates.md`.
 
+Contents: File structure · When to use which pattern · Rules by file type · Path aliases ·
+Registration · Accessibility
+
 ## File structure
 
 File names are kebab-case, exported symbols PascalCase. Create only the files a component needs.
@@ -89,7 +92,7 @@ themes keep working. State through data attributes (`data-[state=active]:…`,
 - No `"use client"` when the project's build adds it (check an existing component); otherwise
   follow the existing components.
 - **Every public prop carries JSDoc**: what it does for the user, plus `@default` where it has one.
-  The docs page's API Reference is `<ArgTypes>` generated from these comments, so the code is the only
+  The MDX page's API Reference is `<ArgTypes>` generated from these comments, so the code is the only
   place the API is written down and a changed prop changes the docs. Props forwarded from a primitive
   are redeclared so they can carry the comment:
   `Omit<PrimitiveProps, "min" | "max"> & { /** The lowest value. @default 0 */ min?: PrimitiveProps["min"]; … }`.

@@ -8,8 +8,9 @@ hand-format to match these snippets. Examples use a `Tabs` composite.
 Contents: [index.tsx](#indextsx--barrel) · [styles](#tabs-liststylests) · [types](#tabs-listtypests) ·
 [const enum](#tabstypests--shared-const-enum) · [part with a primitive](#tabs-listtsx--part-wrapping-a-radix-primitive) ·
 [forwarded props](#slidertsx--documenting-forwarded-primitive-props) · [asChild](#buttontsx--element-with-aschild) · [constants](#tabsconstantsts) · [utils](#tabsutilsts) ·
-[context](#tabscontexttsx) · [store](#tabsstoretsx) · [stories](#tabsstoriestsx) ·
-[utils test](#tabsutilstestts)
+[context](#tabscontexttsx) · [store](#tabsstoretsx)
+
+Stories: phase 04. Tests: phase 05.
 
 ## index.tsx — barrel
 
@@ -229,59 +230,3 @@ const store = React.useMemo(() => createStore(listenersRef, stateRef), [listener
 ```
 
 `useLazyRef` comes from the project's shared hooks when it has one.
-
-## tabs.stories.tsx
-
-CSF 4 factories. Import the preview with the path the project's existing stories use.
-
-```tsx
-import { expect } from "storybook/test";
-import preview from "~/.storybook/preview";
-
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./index";
-
-const meta = preview.meta({
-  component: Tabs,
-  subcomponents: { TabsContent, TabsList, TabsTrigger },
-  tags: ["new"],
-  title: "Components/Tabs"
-});
-
-export const LineVariant = meta.story({
-  render() {
-    return (
-      <Tabs defaultValue="overview">
-        <TabsList variant="line">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="reports">Reports</TabsTrigger>
-        </TabsList>
-        <TabsContent value="overview">Overview content.</TabsContent>
-        <TabsContent value="reports">Reports content.</TabsContent>
-      </Tabs>
-    );
-  }
-});
-
-LineVariant.test("Clicking a trigger shows its panel", async ({ canvas, userEvent }) => {
-  await userEvent.click(canvas.getByRole("tab", { name: "Reports" }));
-  await expect(canvas.getByText("Reports content.")).toBeVisible();
-});
-```
-
-## tabs.utils.test.ts
-
-Use the project's unit-test runner and its globals setting (check an existing `*.test.ts`).
-
-```ts
-import { getDataState } from "./tabs.utils";
-
-describe("getDataState", () => {
-  test("returns active when the value matches the item", () => {
-    expect(getDataState("a", "a")).toBe("active");
-  });
-
-  test("returns inactive when no value is selected", () => {
-    expect(getDataState(undefined, "a")).toBe("inactive");
-  });
-});
-```

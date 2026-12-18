@@ -4,8 +4,8 @@ description: >
   Comprehensive reference for building UI with @szum-tech/design-system — a React component library
   built on Tailwind CSS 4+ and Radix UI. Use this skill whenever working in a project that imports
   from @szum-tech/design-system, when building or reviewing UI components, when choosing colors,
-  typography, or layout styles, when deciding which component to use, or when creating new components
-  following this design system's patterns. Covers the full color palette (OKLCH semantic tokens),
+  typography, or layout styles, or when deciding which component to use. NOT for adding or updating a
+  component inside the design system itself (design-system-component). Covers the full color palette (OKLCH semantic tokens),
   all typography utility classes, every available component with its variants and props, animation
   classes, icon imports, and the CVA-based styling system. Always use this skill when the user
   asks about design tokens, Tailwind classes, or component APIs in the context of this library.

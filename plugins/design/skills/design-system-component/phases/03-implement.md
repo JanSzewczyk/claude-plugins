@@ -5,7 +5,8 @@ registered, and `03-files.md` lists them. Stop if `02-approved` is missing.
 
 **Input:** `00-context.md`, `01-source.md` (+ `01-registry.json`), `02-plan.md`, `02-approved`.
 
-Read [file-templates](../references/file-templates.md) now.
+Read [file-templates](../references/file-templates.md) now, and in add mode
+[source-adaptation](../references/source-adaptation.md) § Rewrites.
 
 ## Steps
 

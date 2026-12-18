@@ -2,10 +2,11 @@
 
 **Exit:** `<component>.mdx` exists beside the stories, renders as the component's only docs page,
 and `07-docs.md` records what each section was built from. No review stop: the outline goes into
-the report and the pull request. Stop if `06-verify.md` has a red check: documenting a component
-that does not pass its checks documents a bug.
+the report and the pull request. Stop if `06-verify.md` is not green (SKILL.md § The execution
+contract): documenting a component that does not pass its checks documents a bug.
 
-**Input:** `00-context.md`, `01-source.md`, `04-stories.md`, the component's files.
+**Input:** `00-context.md`, `01-source.md`, `02-plan.md`, `03-files.md`, `04-stories.md`, `05-tests.md`
+(or `05-tests.skipped`), `06-verify.md`, the component's files.
 
 Read [docs-template](../references/docs-template.md) now.
 
@@ -16,18 +17,19 @@ Read [docs-template](../references/docs-template.md) now.
    component fits and the design system's components to use instead (check they exist); the data attributes from the code
    (`grep data-` in the folder); the keyboard and ARIA facts from `01-source.md` § Accessibility,
    checked against the code and the phase-05 tests.
-2. **Write** — `<component>.mdx` following the template: fixed section order, no links out of the
-   page, everything a link would have explained written in the file; the API Reference is
-   `<ArgTypes of={Part} />` per exported part, never a hand-written props table; add `"!autodocs"` to the stories meta's
-   `tags`. Update mode: when an MDX page already exists, keep its hand-written prose that is still
+2. **Write** — `<component>.mdx` following docs-template § Rules and § Template, and add
+   `"!autodocs"` to the stories meta's `tags`. Update mode: when an MDX page already exists, keep its hand-written prose that is still
    true and fill the missing sections.
 3. **Check** — run the project's story build or dev index if `00-context.md` found one (e.g.
    `storybook build --test` or the project's `storybook:build`), or the story tests again: a wrong
    `of` reference or a broken import fails there. Then the project's format command on the `.mdx`
    if it covers MDX. In the built index (`storybook-static/index.json`) the component has exactly one
-   docs entry, from the `.mdx`. Open the built page and read each ArgTypes table: a prop with an empty
-   description or a missing default means its JSDoc is missing — add it in the component (phase 03's
-   rule), not in the MDX, and rebuild. Note where the component lands in the sidebar: MDX files are often
+   docs entry, from the `.mdx`. Check each exported part's props in the source (or, with a browser tool such
+   as `playwright-cli`, the built page's ArgTypes tables): a prop with no description or a missing
+   default means its JSDoc is missing — add it in the component (phase 03's rule), not in the MDX, and
+   rebuild. When this step changed a component or story file, run the lint, type-check and
+   story-test commands from `00-context.md` again and add their rows to `06-verify.md`; a red one
+   stops the run before the commit. Note where the component lands in the sidebar: MDX files are often
    indexed before stories, so without an alphabetical sort it can jump ahead of its neighbours —
    report it, do not change the project's Storybook config unasked.
 4. **Outline** — record the page's section headings and the examples under them in `07-docs.md`.
@@ -50,8 +52,9 @@ Read [docs-template](../references/docs-template.md) now.
 
 ## Report
 
-After `07-docs.md`, give a short report: the files created or changed (from `03-files.md` plus the
-stories, tests and MDX), dependencies installed, breaking changes approved, the docs outline, checks
-that were unchecked or pre-existing failures, and gaps from `01-source.md` still open. Then commit
-and open the pull request (SKILL.md § Branch, commit and pull request); the branch, the commit and
-the PR URL end the report.
+After `07-docs.md`, draft the report without sending it: the files created or changed (from
+`03-files.md` plus the stories, tests and MDX), dependencies installed, breaking changes approved,
+the docs outline, unchecked checks and pre-existing failures, and gaps from `01-source.md` still
+open. Commit and open the pull request (SKILL.md § Branch, commit and pull request) with the draft's
+outline, checks and gaps in the PR hint. Then send the report as the run's last text, ending with
+the branch, the commit and the PR URL.

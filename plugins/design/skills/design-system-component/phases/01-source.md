@@ -3,7 +3,7 @@
 **Exit:** `01-source.md` holds everything later phases need from outside the project: the source
 code (add), the examples, the API reference, data attributes and keyboard/ARIA facts, each with the
 URL it came from. Phases 04 and 07 build on these facts; a thin read here gives thin stories and a
-docs page that guesses.
+MDX page that guesses.
 
 **Input:** `00-context.md`.
 
