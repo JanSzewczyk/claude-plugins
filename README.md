@@ -18,33 +18,31 @@
 
 This repository is a [Claude Code](https://claude.com/claude-code) marketplace — a curated collection of **skills** and **agents** that extend Claude Code with domain-specific knowledge for modern full-stack development. Install a plugin once and every project you open gets access to specialist assistants that know your stack's conventions, patterns, and pitfalls.
 
-Technology plugins are layered — a technology-agnostic **testing** core, the **typescript** and **python** language layers, then **react**, **nextjs** and **firebase** on top, with **design** for Tailwind CSS and the design system — so you install only the stack you work in, and a new technology is a new plugin. Alongside them sit technology-agnostic plugins: repository maintenance, product management orchestration, AI tool integrations, Git workflow on GitHub, prose quality for messages and posts, and Claude Code plugin authoring itself. Each plugin ships with ready-to-use agents and slash-command skills that Claude Code picks up automatically.
+Technology plugins are layered — a technology-agnostic **testing** core, the **typescript** and **python** language layers, then **react**, **nextjs** and **firebase** on top, with **design** for Tailwind CSS and the design system — so you install only the stack you work in, and a new technology is a new plugin. They hold the knowledge and procedures; the agents live in three team plugins on top: **frontend-team**, **python-team** and **qa-team**. Alongside them sit technology-agnostic plugins: repository maintenance, product management orchestration, AI tool integrations, Git workflow on GitHub, prose quality for messages and posts, and Claude Code plugin authoring itself. Each plugin ships with ready-to-use agents and slash-command skills that Claude Code picks up automatically.
 
 ## ✨ Features
 
 ### 🤖 Specialist Agents
 
-- **✨ [typescript-developer](./plugins/typescript/)** — Implements any TypeScript or JavaScript change (scripts, libraries, React components, Next.js pages and server actions) with its tests, loading the React, Next.js and design rules the project needs, then runs the project's checks
-- **🕵️ [qa-engineer](./plugins/testing/)** — Black-box QA of any app (web, API, CLI, library): runs a given list of flows or builds one from the spec, drives the browser with Playwright CLI, reports pass/fail per flow and what to fix
-- **🧪 [nextjs-tester](./plugins/nextjs/)** — Independent tests for a Next.js feature from its acceptance criteria, at the cheapest sensible layer; defects as failing tests
-- **🧪 [storybook-tester](./plugins/react/)** — Writes Storybook CSF 4 stories and play-function interaction tests for component variants and edge cases
-- **🐍 [python-developer](./plugins/python/)** — Writes and fixes Python code with its pytest tests under the team rules, then runs Ruff, the type checker and the tests
-- **🏛️ [python-api-architect](./plugins/python/)** — Read-only architecture advice for Python APIs: domain modules or hexagonal modules, with a layout and a hand-off
-- **🧪 [python-tester](./plugins/python/)** — Black-box tests for a Python API from its contract: every documented status, Schemathesis, guards proved by removing them, flaky and coverage checks; reports defects as failing tests
-- **🔎 [python-reviewer](./plugins/python/)** — Read-only review of Python code against the team rules: runs the checks, reproduces each finding and returns a verdict with a findings table
-- **🧪 [unit-tester](./plugins/typescript/)** — Writes Vitest unit tests for utilities, schemas, hooks, and Server Actions (with mocked dependencies)
-- **🧹 [code-reviewer](./plugins/nextjs/)** — Review of Next.js/React/TypeScript changes against the team rules: runs the checks, reproduces each finding, returns a verdict with a findings table
-- **⚡ [performance-analyzer](./plugins/nextjs/)** — Bundle size, React rendering efficiency, and slow query analysis
-- **📦 [library-updater](./plugins/typescript/)** — Updates npm packages, investigates breaking changes, and verifies code quality post-update
-- **🔥 [database-architect](./plugins/firebase/)** — Firebase Firestore schema design, data modeling, and architecture guidance
-- **📋 [product-owner](./plugins/product-management/)** — Multi-phase PRD/TDD orchestrator that coordinates specialist agents across implementation phases
+- **🏛️ [frontend-architect](./plugins/frontend-team/)** — Read-only: places a feature in a TypeScript, React or Next.js app — folders, server/client split, data loading and mutations, data model — with a criteria map and open decisions
+- **✨ [frontend-developer](./plugins/frontend-team/)** — Implements any TypeScript or JavaScript change (scripts, libraries, React components, Next.js pages and server actions) with its tests, loading only the rules the project and the task need, then runs the project's checks
+- **🧪 [frontend-tester](./plugins/frontend-team/)** — Independent tests from the acceptance criteria, or for existing code, at the cheapest layer: Vitest, React Testing Library, Storybook, Playwright; defects as failing tests
+- **🧹 [frontend-reviewer](./plugins/frontend-team/)** — Read-only review of TypeScript, React and Next.js changes against the team rules: runs the checks, reproduces each finding, returns a verdict with a findings table
+- **⚡ [performance-analyzer](./plugins/frontend-team/)** — Read-only: measures bundle, rendering, data fetching and Web Vitals and ranks fixes by measured impact
+- **🏛️ [python-architect](./plugins/python-team/)** — Read-only architecture advice for Python APIs: domain modules or hexagonal modules, with a layout and a hand-off
+- **🐍 [python-developer](./plugins/python-team/)** — Writes and fixes Python code with its pytest tests under the team rules, then runs Ruff, the type checker and the tests
+- **🧪 [python-tester](./plugins/python-team/)** — Black-box tests for a Python API from its contract: every documented status, Schemathesis, guards proved by removing them, flaky and coverage checks; reports defects as failing tests
+- **🔎 [python-reviewer](./plugins/python-team/)** — Read-only review of Python code against the team rules: runs the checks, reproduces each finding and returns a verdict with a findings table
+- **🕵️ [qa-engineer](./plugins/qa-team/)** — Black-box QA of any app (web, API, CLI, library): runs a given list of flows or builds one from the spec, drives the browser with Playwright CLI, reports pass/fail per flow and what to fix
+- **👁️ [ui-qa-engineer](./plugins/qa-team/)** — Checks screens against the mockup or design system at three widths and against WCAG 2.2 AA (axe, keyboard, focus, contrast), with screenshots as evidence
 - **📚 [librarian](./plugins/knowledge-dev/)** — Reviews knowledge notes for what scripts cannot judge: duplicates, contradictions, API facts posing as decisions and unsupported sources
 
 ### 🛠️ Slash-Command Skills
 
 - **⚛️ [react-19-compiler](./plugins/react/skills/react-19-compiler/)** — Enable and verify the React Compiler, migrate off manual memoization
 - **🎨 [tailwind-css-4](./plugins/design/skills/tailwind-css-4/)** — Tailwind CSS v4 CSS-first config, migration guide, and utility patterns
-- **🚀 [run-nextjs-task](./plugins/nextjs/skills/run-nextjs-task/)** — Runs one planned task (an SDD brief or task id) through developer, tester and reviewer agents for a Next.js app, with no questions
+- **👥 [frontend-team](./plugins/frontend-team/skills/frontend-team/)** — Runs the frontend team as one flow: architect with a plan you approve, developer, tester, reviewer and the QA agents, ending with a verdict and rule proposals
+- **🚀 [run-frontend-task](./plugins/frontend-team/skills/run-frontend-task/)** — Runs one planned task (an SDD brief or task id) through developer, tester and reviewer agents for a Next.js app, with no questions
 - **🔐 [setup-app-infrastructure](./plugins/nextjs/skills/setup-app-infrastructure/)** — Adds T3 Env validation, LogLayer logging, ServiceError and retry, server action result types and cookie toasts to a Next.js project
 - **🎨 [design-system-component](./plugins/design/skills/design-system-component/)** — CVA-based component architecture following design system conventions
 - **🎨 [szum-tech-design-system](./plugins/design/skills/szum-tech-design-system/)** — Reference for `@szum-tech/design-system` — OKLCH tokens, Radix UI components, Tailwind CSS v4
@@ -58,7 +56,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 - **🧪 [unit-testing](./plugins/typescript/skills/unit-testing/)** — Vitest unit test patterns, mocking strategies, and examples
 - **🎯 [coverage-gaps](./plugins/typescript/skills/coverage-gaps/)** — Ranks the coverage gaps worth closing, weighting uncovered branches, critical paths, and git churn over line percentages
 - **🔌 [api-test](./plugins/nextjs/skills/api-test/)** — API endpoint testing patterns and examples
-- **♿ [accessibility-audit](./plugins/react/skills/accessibility-audit/)** — WCAG accessibility audits, screen-reader testing, and motion/animation checks
+- **♿ [accessibility-audit](./plugins/testing/skills/accessibility-audit/)** — WCAG 2.2 AA audits of a page or component: axe scans, keyboard, focus, screen-reader and motion checks
 - **⚡ [performance-optimization](./plugins/nextjs/skills/performance-optimization/)** — Bundle analysis, React rendering optimization, and database query tuning
 - **📦 [update-deps](./plugins/code-quality/skills/update-deps/)** — Sequential, theme-grouped dependency updates for Node, and in beta for Python and Java/JVM: detects the ecosystem, loads only its profile, verifies per group, commits on its own branch and ships a pull request with the final report
 - **🧹 [dead-code](./plugins/typescript/skills/dead-code/)** — Finds unused files, exports, types, and dependencies via Knip's reachability graph, then ranks and verifies before proposing removals
@@ -75,14 +73,14 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 - **🪜 [workflow-skill-creator](./plugins/skill-dev/skills/workflow-skill-creator/)** — Creates, reworks and audits multi-step workflow skills, choosing the lightest tier (prose guide to gated pipeline) that keeps the step order
 - **🔥 [firebase-firestore](./plugins/firebase/skills/firebase-firestore/)** — Firestore patterns, security rules, data types, and seeding
 - **🔄 [db-migration](./plugins/firebase/skills/db-migration/)** — Firebase data migration scripts and patterns
-- **📋 [prd-spec](./plugins/product-management/skills/prd-spec/)** — PRD and TDD document templates and generation
+- **📋 [prd-spec](./plugins/product-management/skills/prd-spec/)** — PRD and TDD document templates and their breakdown into tasks for the team agents
 - **📓 [notebooklm](./plugins/ai-tools/skills/notebooklm/)** — NotebookLM automation via CLI and Python API
 - **🎬 [youtube-scraper](./plugins/ai-tools/skills/youtube-scraper/)** — YouTube content extraction and transcript processing
 - **🏠 [kw-lookup](./plugins/ai-tools/skills/kw-lookup/)** — Looks up a Polish property by land register (KW) number: address, parcels, owners, rights and mortgages
 - **🔦 [lighthouse-audit](./plugins/nextjs/skills/lighthouse-audit/)** — Automated Lighthouse audit with scored report and prioritized Next.js fix plan
 - **📚 [knowledge-author](./plugins/knowledge-dev/skills/knowledge-author/)** — Writes and extracts one-decision-per-file rule notes in `knowledge/` (also from an outside source, through a reviewed guideline document), builds them into the skills and agents that apply them, and checks for drift
-- **🔁 [python-api-team](./plugins/python/skills/python-api-team/)** — Runs the architect, developer, tester and reviewer in turn with hand-offs, decision stops and a collected list of rule proposals
-- **▶️ [run-python-task](./plugins/python/skills/run-python-task/)** — Runs one already-planned task (an orchestrator brief or a task id) through developer, tester and reviewer with no questions, following the brief's git instructions
+- **🔁 [python-team](./plugins/python-team/skills/python-team/)** — Runs the architect, developer, tester and reviewer in turn with hand-offs, decision stops and a collected list of rule proposals
+- **▶️ [run-python-task](./plugins/python-team/skills/run-python-task/)** — Runs one already-planned task (an orchestrator brief or a task id) through developer, tester and reviewer with no questions, following the brief's git instructions
 - **🏗️ [api-architecture-rules](./plugins/python/skills/api-architecture-rules/)** — Chooses and lays out the architecture of a Python (FastAPI) API: domain modules, and hexagonal layers where a module needs them
 - **🔗 [sync-rules](./plugins/shared-rules/skills/sync-rules/)** — Pulls canonical `.claude/rules/` files into any repo from a single source of truth, with hash-based drift detection
 - **🌿 [create-branch](./plugins/git-workflow/skills/create-branch/)** — Creates a branch off a freshly fetched default branch, named `<type>/<english-kebab-case>` from your work or your hint
@@ -113,15 +111,18 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 
 | Plugin | Description | Agents | Skills | Guide |
 | --- | --- | --- | --- | --- |
-| [**testing**](./plugins/testing/) | Technology-agnostic testing core — Playwright, DOM-based test generation, black-box QA engineer agent | 1 | 2 | [README](./plugins/testing/README.md) |
-| [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-developer agent, typescript-rules, drizzle-rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps, npm package updates | 3 | 7 | [README](./plugins/typescript/README.md) |
-| [**python**](./plugins/python/) | Python — developer, API-architect, tester and reviewer agents, API architecture guide, team conventions (Ruff, uv, typing, errors, logging, documentation, asyncio, security), pytest and FastAPI rules, and factory_boy test data rules | 4 | 8 | [README](./plugins/python/README.md) |
-| [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook interaction tests, accessibility audits | 1 | 6 | [README](./plugins/react/README.md) |
+| [**testing**](./plugins/testing/) | Technology-agnostic testing core — Playwright, DOM-based test generation, WCAG 2.2 AA accessibility audits | — | 3 | [README](./plugins/testing/README.md) |
+| [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-rules, drizzle-rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps | — | 7 | [README](./plugins/typescript/README.md) |
+| [**python**](./plugins/python/) | Python — API architecture guide, team conventions (Ruff, uv, typing, errors, logging, documentation, asyncio, security), pytest and FastAPI rules, and factory_boy test data rules | — | 6 | [README](./plugins/python/README.md) |
+| [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook stories and interaction tests, component test rules | — | 5 | [README](./plugins/react/README.md) |
 | [**design**](./plugins/design/) | Design system & styling — Szum-Tech design system, Tailwind CSS v4, design porting | — | 4 | [README](./plugins/design/README.md) |
-| [**nextjs**](./plugins/nextjs/) | Next.js App Router — SDD task flow with tester and reviewer agents, Next.js rules by topic, app setup, API tests, performance and Lighthouse audits | 3 | 11 | [README](./plugins/nextjs/README.md) |
-| [**firebase**](./plugins/firebase/) | Firebase Firestore, database architecture, migrations | 1 | 2 | [README](./plugins/firebase/README.md) |
+| [**nextjs**](./plugins/nextjs/) | Next.js App Router — Next.js rules by topic, app setup, feature scaffolding, API tests, performance and Lighthouse audits | — | 10 | [README](./plugins/nextjs/README.md) |
+| [**firebase**](./plugins/firebase/) | Firebase Firestore patterns, migrations | — | 2 | [README](./plugins/firebase/README.md) |
+| [**frontend-team**](./plugins/frontend-team/) | Frontend team — architect, developer, tester, reviewer and performance agents for TypeScript, React and Next.js, the team flow and the SDD task flow | 5 | 2 | [README](./plugins/frontend-team/README.md) |
+| [**python-team**](./plugins/python-team/) | Python API team — architect, developer, tester and reviewer agents for FastAPI, the team flow and the SDD task flow | 4 | 2 | [README](./plugins/python-team/README.md) |
+| [**qa-team**](./plugins/qa-team/) | QA team for any stack — black-box QA engineer and UI QA engineer (design, layout, WCAG 2.2 AA) | 2 | — | [README](./plugins/qa-team/README.md) |
 | [**code-quality**](./plugins/code-quality/) | Repository maintenance — README generation, template-repository sync, dependency updates across ecosystems | — | 3 | [README](./plugins/code-quality/README.md) |
-| [**product-management**](./plugins/product-management/) | PRD/TDD orchestration, agent coordination | 1 | 1 | [README](./plugins/product-management/README.md) |
+| [**product-management**](./plugins/product-management/) | PRD/TDD formats and their breakdown into tasks for the team agents | — | 1 | [README](./plugins/product-management/README.md) |
 | [**ai-tools**](./plugins/ai-tools/) | NotebookLM automation, YouTube search, Polish land register (KW) lookup | — | 3 | [README](./plugins/ai-tools/README.md) |
 | [**plugin-dev**](./plugins/plugin-dev/) | Plugin and marketplace authoring — create and audit plugins and marketplaces, mods, semver tagging, project setup | — | 5 | [README](./plugins/plugin-dev/README.md) |
 | [**skill-dev**](./plugins/skill-dev/) | Skill authoring craft — quality audits of one skill, and A/B testing wording changes, dynamic workflow scripts, workflow skills | — | 4 | [README](./plugins/skill-dev/README.md) |
@@ -131,21 +132,45 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**github**](./plugins/github/) | GitHub repository administration — create a repository from your template or audit an existing one, every decision approved | — | 2 | [README](./plugins/github/README.md) |
 | [**writing**](./plugins/writing/) | Prose quality — write, edit or review messages, emails and posts: short, consistent, no AI-sounding filler | — | 1 | [README](./plugins/writing/README.md) |
 
-**Total: 15 agents · 61 skills**
+**Total: 12 agents · 62 skills**
 
-Technology plugins depend only downward, and installing one installs what it depends on:
+Technology plugins depend only downward, and installing one installs what it depends on. Team
+plugins sit on top of their stack and hold all the agents:
 
 ```
 testing  ←  typescript  ←  react  ←  nextjs  ←  firebase
-                              ↑         ↑
-                            design ─────┘
-python (standalone)
+   ↑                          ↑         ↑
+   │                        design ─────┘
+   │                                    ↑
+qa-team  ←──────────────────────── frontend-team
+python  ←  python-team
 ```
+
+### Migrating to team plugins (D33)
+
+Every agent moved to a team plugin; three testers became one and three agents were removed. Update
+`specs/capabilities.yml` and anything else that names an agent with its plugin prefix.
+
+| Was | Now |
+| --- | --- |
+| `typescript:typescript-developer` | `frontend-team:frontend-developer` |
+| `typescript:unit-tester`, `react:storybook-tester`, `nextjs:nextjs-tester` | `frontend-team:frontend-tester` |
+| `nextjs:code-reviewer` | `frontend-team:frontend-reviewer` |
+| `nextjs:performance-analyzer` | `frontend-team:performance-analyzer` |
+| `nextjs:run-nextjs-task` | `frontend-team:run-frontend-task` |
+| `python:python-api-architect` | `python-team:python-architect` |
+| `python:python-developer`, `python-tester`, `python-reviewer`, `run-python-task` | `python-team:…` |
+| `python:python-api-team` | `python-team:python-team` |
+| `testing:qa-engineer` | `qa-team:qa-engineer` |
+| `react:accessibility-audit` | `testing:accessibility-audit` |
+| `firebase:database-architect` | removed — `frontend-team:frontend-architect` loads `firebase-firestore` |
+| `typescript:library-updater` | removed — `/update-deps <package>` (code-quality) |
+| `product-management:product-owner` | removed — `/prd-spec` for the breakdown, the team flows to run it |
 
 ### Migrating from the domain layout
 
-Earlier versions grouped plugins by domain. Agents and skills keep their names; only the plugin
-(the namespace prefix) changed. The `performance` plugin is gone — `lighthouse-audit` is in `nextjs`.
+Earlier versions grouped plugins by domain. Agents and skills kept their names; only the plugin
+(the namespace prefix) changed. Agents have since moved again (table above). The `performance` plugin is gone — `lighthouse-audit` is in `nextjs`.
 
 | Was | Now |
 | --- | --- |
@@ -176,8 +201,8 @@ Earlier versions grouped plugins by domain. Agents and skills keep their names; 
 #### 2. Install a plugin
 
 ```bash
-/plugin install testing@szum-tech
-/plugin install typescript@szum-tech
+/plugin install frontend-team@szum-tech
+/plugin install python-team@szum-tech
 /plugin install python@szum-tech
 /plugin install react@szum-tech
 /plugin install design@szum-tech
@@ -280,57 +305,57 @@ Once installed, skills are invoked with `/<skill-name>` and agents are reference
 ```
 What are you doing?
 │
+├── Building a whole frontend feature: plan, code, tests, review, QA
+│   └── Skill: frontend-team (frontend-team)
+│
 ├── Writing TypeScript / JavaScript: scripts, libraries, UI, server actions, API routes
-│   └── Agent: typescript-developer (typescript)
+│   └── Agent: frontend-developer (frontend-team)
 │       Preloaded: typescript-rules
-│       Loaded for the stack: drizzle-rules, builder-rules-ts (typescript); react-rules, component-test-rules, storybook-rules (react); nextjs-rules,
-│       nextjs-server-action-rules, loglayer-rules, env-rules, setup-app-infrastructure (nextjs);
-│       tailwind-css-4, design-system-component, szum-tech-design-system (design)
+│       Loaded for the stack and the task: drizzle-rules, builder-rules-ts (typescript); react-rules, component-test-rules,
+│       storybook-rules (react); nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules,
+│       setup-app-infrastructure (nextjs); firebase-firestore (firebase); tailwind-css-4, design-system-component,
+│       szum-tech-design-system (design)
 │
-├── Scaffolding a new feature / domain / module
-│   └── Skill: generate-feature-package (nextjs)
+├── Planning a feature's structure or data model
+│   ├── Agent: frontend-architect (frontend-team)
+│   └── Scaffolding a feature package → Skill: generate-feature-package (nextjs)
 │
-├── Database design / data modeling / migrations
-│   └── Agent: database-architect (firebase)
-│       Skills: firebase-firestore, db-migration
+├── Database migrations → Skill: db-migration (firebase)
 │
-├── QA of a running app / feature / flows → Agent: qa-engineer (testing)
+├── QA of a running app
+│   ├── Flows (web, API, CLI)       → Agent: qa-engineer (qa-team)
+│   └── Look, layout, WCAG 2.2 AA   → Agent: ui-qa-engineer (qa-team)
 │
 ├── Writing tests
-│   ├── Tests from criteria         → Agent: nextjs-tester (nextjs)
-│   ├── Component / Storybook tests → Agent: storybook-tester (react)
-│   │                                  Skills: create-stories (react), builder-factory (typescript)
+│   ├── Tests for TS / React / Next.js → Agent: frontend-tester (frontend-team)
+│   │                                  Skills: unit-testing, builder-factory (typescript), create-stories (react)
 │   ├── DOM-based browser tests    → Skill: true-dom-tester (testing)
-│   ├── Unit tests (Vitest)        → Agent: unit-tester (typescript)
-│   │                                  Skills: unit-testing, builder-factory (typescript)
 │   ├── API tests                  → Skill: api-test (nextjs)
 │   ├── E2E / browser automation   → Skill: playwright-cli (testing)
 │   ├── What's untested / gaps?    → Skill: coverage-gaps (typescript)
-│   └── Accessibility audit        → Skill: accessibility-audit (react)
+│   └── Accessibility audit        → Skill: accessibility-audit (testing)
 │
 ├── Writing Python code, or structuring a Python API
-│   ├── Implementation + tests     → Agent: python-developer (python)
-│   ├── Full build + verify flow   → Skill: python-api-team (python)
-│   ├── One planned task           → Skill: run-python-task (python)
-│   ├── Black-box tests / guards   → Agent: python-tester (python)
-│   ├── Review against the rules   → Agent: python-reviewer (python)
-│   └── Architecture / layout      → Agent: python-api-architect, Skill: api-architecture-rules (python)
+│   ├── Implementation + tests     → Agent: python-developer (python-team)
+│   ├── Full build + verify flow   → Skill: python-team (python-team)
+│   ├── One planned task           → Skill: run-python-task (python-team)
+│   ├── Black-box tests / guards   → Agent: python-tester (python-team)
+│   ├── Review against the rules   → Agent: python-reviewer (python-team)
+│   └── Architecture / layout      → Agent: python-architect (python-team), Skill: api-architecture-rules (python)
 │
 ├── Code review / quality check
-│   └── Agent: code-reviewer (nextjs)
+│   └── Agent: frontend-reviewer (frontend-team), python-reviewer (python-team)
 │
 ├── Performance analysis / bundle optimization
-│   └── Agent: performance-analyzer (nextjs)
-│       Skills: performance-optimization, lighthouse-audit
+│   └── Agent: performance-analyzer (frontend-team)
+│       Skills: performance-optimization, lighthouse-audit (nextjs)
 │
 ├── Updating dependencies / removing dead code
-│   ├── Several packages, any ecosystem → Skill: update-deps (code-quality)
-│   ├── One npm package            → Agent: library-updater (typescript)
+│   ├── One or many packages, any ecosystem → Skill: update-deps (code-quality)
 │   └── Unused code                → Skill: dead-code (typescript)
 │
-├── Coordinating a full feature from PRD/TDD
-│   └── Agent: product-owner (product-management)
-│       Skill: prd-spec
+├── Breaking a PRD/TDD into tasks
+│   └── Skill: prd-spec (product-management), then the team flows
 │
 ├── Keeping shared .claude/rules/ files in sync across repos
 │   └── Skill: sync-rules (shared-rules)
@@ -349,31 +374,32 @@ What are you doing?
 
 | I want to... | Use this |
 | --- | --- |
-| Build a React component | `typescript-developer` agent |
+| Build a whole feature with tests, review and QA | `/frontend-team` skill |
+| Build a React component | `frontend-developer` agent |
 | Build with @szum-tech/design-system | `/szum-tech-design-system` skill |
 | Create a design system component | `/design-system-component` skill |
 | Scaffold a new feature package | `/generate-feature-package` skill |
-| Create a server action | `typescript-developer` agent |
-| Write Storybook tests | `storybook-tester` agent |
-| Write tests from acceptance criteria | `nextjs-tester` agent |
-| Write unit tests | `unit-tester` agent (or `/unit-testing` skill) |
+| Plan where a feature goes | `frontend-architect` agent |
+| Create a server action | `frontend-developer` agent |
+| Write unit, component or Storybook tests, or tests from acceptance criteria | `frontend-tester` agent (or `/unit-testing`, `/create-stories`) |
 | Write Python code and its tests | `python-developer` agent |
-| Decide how a Python API is structured | `python-api-architect` agent (or `/api-architecture-rules` skill) |
-| Build and verify a Python API end to end | `/python-api-team` skill |
+| Decide how a Python API is structured | `python-architect` agent (or `/api-architecture-rules` skill) |
+| Build and verify a Python API end to end | `/python-team` skill |
 | Run one planned task (SDD brief or task id) with tests and review | `/run-python-task` skill |
 | Test a Python API from its contract, prove a guard | `python-tester` agent |
 | Review Python code against the team rules | `python-reviewer` agent |
 | Find out what's untested and what to test first | `/coverage-gaps` skill |
-| Review code quality | `code-reviewer` agent |
+| Review code quality | `frontend-reviewer` or `python-reviewer` agent |
 | Optimize performance | `performance-analyzer` agent |
 | Run an accessibility audit | `/accessibility-audit` skill |
-| Design a database schema | `database-architect` agent |
+| Check a screen against the design and WCAG | `ui-qa-engineer` agent |
+| QA a feature end to end | `qa-engineer` agent |
+| Design a database schema | `frontend-architect` agent |
 | Write a migration script | `/db-migration` skill |
-| Update npm packages | `library-updater` agent |
+| Update one or many packages | `/update-deps` skill |
 | Add environment variables, logging or ServiceError | `/setup-app-infrastructure` skill |
-| Run one planned Next.js task (SDD brief or task id) with tests and review | `/run-nextjs-task` skill |
+| Run one planned Next.js task (SDD brief or task id) with tests and review | `/run-frontend-task` skill |
 | Test an API endpoint | `/api-test` skill |
-| Orchestrate a feature from PRD/TDD | `product-owner` agent |
 | Write a PRD or TDD document | `/prd-spec` skill |
 | Automate NotebookLM | `/notebooklm` skill |
 | Scrape YouTube content | `/youtube-scraper` skill |
@@ -398,37 +424,43 @@ claude-plugins/
 └── plugins/
     ├── testing/                   # Technology-agnostic testing core
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # qa-engineer
-    │   └── skills/                # 2 skills (playwright-cli, true-dom-tester)
+    │   └── skills/                # 3 skills (playwright-cli, true-dom-tester, accessibility-audit)
     ├── typescript/                # TypeScript & JavaScript language layer
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # typescript-developer, unit-tester, library-updater
     │   └── skills/                # 7 skills (unit-testing, builder-factory, coverage-gaps, dead-code, generated builder-rules-ts, typescript-rules, drizzle-rules)
     ├── python/                    # Python language layer
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # python-developer, python-api-architect, python-tester, python-reviewer
-    │   └── skills/                # 8 skills (api-architecture-rules, python-api-team, run-python-task, generated builder-rules, python-rules, python-project-rules, pytest-rules, fastapi-rules)
+    │   └── skills/                # 6 skills (api-architecture-rules, generated builder-rules, python-rules, python-project-rules, pytest-rules, fastapi-rules)
     ├── react/                     # React 19 UI development
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # storybook-tester
-    │   └── skills/                # 6 skills (react-19-compiler, create-stories, accessibility-audit, generated storybook-rules, component-test-rules, react-rules)
+    │   └── skills/                # 5 skills (react-19-compiler, create-stories, generated storybook-rules, component-test-rules, react-rules)
     ├── design/                    # Design system & styling
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 4 skills (szum-tech-design-system, tailwind-css-4, design-system-component, implement-design)
     ├── nextjs/                    # Next.js full-stack development
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # nextjs-tester, code-reviewer, performance-analyzer
-    │   └── skills/                # 11 skills (run-nextjs-task, setup-app-infrastructure, generated nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules, api-test, …)
-    ├── firebase/                  # Firebase & database architecture
+    │   └── skills/                # 10 skills (setup-app-infrastructure, generated nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules, api-test, …)
+    ├── firebase/                  # Firestore patterns & migrations
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # database-architect
     │   └── skills/                # 2 skills (firebase-firestore, db-migration)
+    ├── frontend-team/             # Frontend agents and flows
+    │   ├── .claude-plugin/plugin.json
+    │   ├── agents/                # frontend-architect, frontend-developer, frontend-tester, frontend-reviewer, performance-analyzer
+    │   ├── references/            # prompts, gates, budgets shared by the flows
+    │   └── skills/                # 2 skills (frontend-team, run-frontend-task)
+    ├── python-team/               # Python API agents and flows
+    │   ├── .claude-plugin/plugin.json
+    │   ├── agents/                # python-architect, python-developer, python-tester, python-reviewer
+    │   ├── references/            # prompts, gates, budgets shared by the flows
+    │   └── skills/                # 2 skills (python-team, run-python-task)
+    ├── qa-team/                   # QA agents
+    │   ├── .claude-plugin/plugin.json
+    │   └── agents/                # qa-engineer, ui-qa-engineer
     ├── code-quality/              # Repository maintenance
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 3 skills (repository-documentation, template-sync, update-deps)
-    ├── product-management/        # PRD/TDD orchestration & coordination
+    ├── product-management/        # PRD/TDD formats and task breakdown
     │   ├── .claude-plugin/plugin.json
-    │   ├── agents/                # product-owner
     │   └── skills/                # 1 skill (prd-spec)
     ├── ai-tools/                  # AI tool integrations & automation
     │   ├── .claude-plugin/plugin.json

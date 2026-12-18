@@ -11,7 +11,7 @@
     {
       "name": "nextjs",
       "source": "./plugins/nextjs",
-      "description": "Next.js full-stack development — SDD task flow with tester and reviewer agents, Next.js rules by topic, app setup, API tests, performance and Lighthouse audits",
+      "description": "Next.js full-stack development — Next.js rules by topic, app infrastructure setup, route handler tests, feature scaffolding, dev logs, performance and Lighthouse audits",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",
@@ -20,16 +20,16 @@
       "homepage": "https://github.com/JanSzewczyk/claude-plugins",
       "license": "MIT",
       "dependencies": [
-        { "name": "react", "version": "^2.0.0" },
-        { "name": "typescript", "version": "^1.9.0" },
-        { "name": "testing", "version": "^3.0.0" },
+        { "name": "react", "version": "^3.0.0" },
+        { "name": "typescript", "version": "^2.0.0" },
+        { "name": "testing", "version": "^4.0.0" },
         { "name": "design", "version": "^1.0.4" }
       ]
     },
     {
       "name": "react",
       "source": "./plugins/react",
-      "description": "React development — React 19 Compiler, Storybook interaction tests, accessibility audits, and component-driven UI architecture",
+      "description": "React development — React 19 rules and Compiler, Storybook stories and interaction tests, component test rules",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",
@@ -38,8 +38,8 @@
       "homepage": "https://github.com/JanSzewczyk/claude-plugins",
       "license": "MIT",
       "dependencies": [
-        { "name": "typescript", "version": "^1.0.0" },
-        { "name": "testing", "version": "^3.0.0" },
+        { "name": "typescript", "version": "^2.0.0" },
+        { "name": "testing", "version": "^4.0.0" },
         { "name": "design", "version": "^1.0.4" }
       ]
     },
@@ -58,7 +58,7 @@
     {
       "name": "testing",
       "source": "./plugins/testing",
-      "description": "Technology-agnostic testing core — Playwright browser automation and DOM-based test generation",
+      "description": "Technology-agnostic testing core — Playwright browser automation, DOM-based test generation and WCAG 2.2 AA accessibility audits",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",
@@ -70,7 +70,7 @@
     {
       "name": "typescript",
       "source": "./plugins/typescript",
-      "description": "TypeScript & JavaScript — typescript-developer agent, Vitest unit tests, mimicry-js test data builders, coverage gaps, dead-code sweeps, and npm package updates",
+      "description": "TypeScript & JavaScript — typescript-rules, Vitest unit tests, mimicry-js test data builders, Drizzle rules, coverage gaps and dead-code sweeps",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",
@@ -79,13 +79,13 @@
       "homepage": "https://github.com/JanSzewczyk/claude-plugins",
       "license": "MIT",
       "dependencies": [
-        { "name": "testing", "version": "^3.0.0" }
+        { "name": "testing", "version": "^4.0.0" }
       ]
     },
     {
       "name": "python",
       "source": "./plugins/python",
-      "description": "Python development — an architecture skill and two agents (python-developer, python-api-architect), team conventions (Ruff, uv, typing, errors, logging, documentation, asyncio, security, API structure), pytest and FastAPI rules, and factory_boy test data rules",
+      "description": "Python language layer — an architecture skill, team conventions (Ruff, uv, typing, errors, logging, asyncio, security), pytest and FastAPI rules, factory_boy test data rules",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",
@@ -109,7 +109,7 @@
     {
       "name": "firebase",
       "source": "./plugins/firebase",
-      "description": "Firebase Firestore database patterns, data migrations, and database architecture",
+      "description": "Firebase Firestore database patterns and safe data migrations",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",
@@ -118,14 +118,64 @@
       "homepage": "https://github.com/JanSzewczyk/claude-plugins",
       "license": "MIT",
       "dependencies": [
-        { "name": "nextjs", "version": "^3.0.0" },
-        { "name": "typescript", "version": "^1.4.0" }
+        { "name": "nextjs", "version": "^4.0.0" },
+        { "name": "typescript", "version": "^2.0.0" }
+      ]
+    },
+    {
+      "name": "frontend-team",
+      "source": "./plugins/frontend-team",
+      "description": "Frontend team for TypeScript, React and Next.js — architect, developer, tester, reviewer and performance agents, the full team flow and the SDD task flow",
+      "author": {
+        "name": "Szum Tech Team",
+        "email": "szum.tech@gmail.com",
+        "url": "https://github.com/JanSzewczyk"
+      },
+      "homepage": "https://github.com/JanSzewczyk/claude-plugins",
+      "license": "MIT",
+      "dependencies": [
+        { "name": "nextjs", "version": "^4.0.0" },
+        { "name": "react", "version": "^3.0.0" },
+        { "name": "typescript", "version": "^2.0.0" },
+        { "name": "testing", "version": "^4.0.0" },
+        { "name": "design", "version": "^1.1.1" },
+        { "name": "qa-team", "version": "^1.0.0" }
+      ]
+    },
+    {
+      "name": "python-team",
+      "source": "./plugins/python-team",
+      "description": "Python API team — architect, developer, tester and reviewer agents for FastAPI, the full team flow and the SDD task flow",
+      "author": {
+        "name": "Szum Tech Team",
+        "email": "szum.tech@gmail.com",
+        "url": "https://github.com/JanSzewczyk"
+      },
+      "homepage": "https://github.com/JanSzewczyk/claude-plugins",
+      "license": "MIT",
+      "dependencies": [
+        { "name": "python", "version": "^4.0.0" }
+      ]
+    },
+    {
+      "name": "qa-team",
+      "source": "./plugins/qa-team",
+      "description": "QA team for any stack — black-box QA against the running app and a UI QA engineer for design, layout and WCAG 2.2 AA",
+      "author": {
+        "name": "Szum Tech Team",
+        "email": "szum.tech@gmail.com",
+        "url": "https://github.com/JanSzewczyk"
+      },
+      "homepage": "https://github.com/JanSzewczyk/claude-plugins",
+      "license": "MIT",
+      "dependencies": [
+        { "name": "testing", "version": "^4.0.0" }
       ]
     },
     {
       "name": "product-management",
       "source": "./plugins/product-management",
-      "description": "Product management orchestration — parse PRD/TDD documents and coordinate specialist agents across implementation phases",
+      "description": "Product management — PRD and TDD formats and the rules for turning them into tasks for the team agents",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",

@@ -9,6 +9,122 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.2.1 design] — 2026-12-18
+
+### Changed
+
+- README points to `frontend-team:frontend-developer` instead of the removed `typescript-developer`.
+
+## [1.0.0 frontend-team] — 2026-12-18
+
+### Added
+
+- The frontend team for TypeScript, React and Next.js, built on `nextjs` and `qa-team`. Agents: `frontend-architect` (new, read-only: a layout, a checklist and the acceptance-criteria map before the code), `frontend-developer` (was `typescript:typescript-developer`), `frontend-tester` (replaces `nextjs-tester`, `unit-tester` and `storybook-tester`), `frontend-reviewer` (was `nextjs:code-reviewer`) and `performance-analyzer` (was `nextjs:performance-analyzer`).
+- `frontend-team` flow: plan, build, test, review and a QA pass with `qa-team` when the app runs, in full, short and review variants. `run-frontend-task` (was `nextjs:run-nextjs-task`) runs one task.
+- Every agent preloads only `typescript-rules`, loads the rest of the rules the task needs and opens its report with **Rules loaded**. `frontend-reviewer` flags a rule the developer should have loaded.
+- `frontend-developer` and `frontend-tester` create files with Write and change them with Edit, never through Bash.
+
+## [1.0.0 python-team] — 2026-12-18
+
+### Added
+
+- The Python API team, built on `python`: `python-architect` (was `python:python-api-architect`), `python-developer`, `python-tester` and `python-reviewer`, all moved from `python`, with the `python-team` (was `python-api-team`) and `run-python-task` flows.
+- `python-developer` and `python-tester` create files with Write and change them with Edit, never through Bash.
+
+## [1.0.0 qa-team] — 2026-12-18
+
+### Added
+
+- The QA team for any stack, built on `testing`: `qa-engineer` (moved from `testing`) and `ui-qa-engineer`, which checks a running app against the design or the design system at 375, 768 and 1280 px and against WCAG 2.2 AA (axe, keyboard, focus, contrast).
+- `qa-engineer` creates files with Write and changes them with Edit, never through Bash.
+
+## [4.0.0 nextjs] — 2026-12-18
+
+### Removed
+
+- The `code-reviewer`, `nextjs-tester` and `performance-analyzer` agents and the `run-nextjs-task` skill. Install `frontend-team` and use `frontend-reviewer`, `frontend-tester`, `performance-analyzer` and `run-frontend-task`; update `specs/capabilities.yml`.
+
+### Changed
+
+- Requires `react` ^3.0.0, `typescript` ^2.0.0 and `testing` ^4.0.0.
+
+## [3.0.0 react] — 2026-12-18
+
+### Removed
+
+- The `storybook-tester` agent. Use `frontend-team:frontend-tester`.
+- `accessibility-audit` moved to `testing`; call it as `testing:accessibility-audit`.
+
+### Changed
+
+- Requires `typescript` ^2.0.0 and `testing` ^4.0.0.
+
+## [2.0.0 typescript] — 2026-12-18
+
+### Removed
+
+- The `typescript-developer` agent. Use `frontend-team:frontend-developer`.
+- The `unit-tester` agent. Use `frontend-team:frontend-tester`.
+- The `library-updater` agent. Use `code-quality:update-deps` with the package name.
+
+### Changed
+
+- Requires `testing` ^4.0.0.
+
+## [4.0.0 testing] — 2026-12-18
+
+### Removed
+
+- The `qa-engineer` agent moved to `qa-team`. Use `qa-team:qa-engineer`.
+
+### Added
+
+- `accessibility-audit`, moved from `react` and no longer tied to it: it audits any web page against WCAG 2.2 AA (axe tag `wcag22aa`), with the Storybook addon as an option.
+
+## [4.0.0 python] — 2026-12-18
+
+### Removed
+
+- All agents and the `python-api-team` and `run-python-task` skills moved to `python-team`. Install it and use `python-team:python-architect` (was `python-api-architect`), `python-team:python-developer`, `python-team:python-tester`, `python-team:python-reviewer`, `/python-team` and `/run-python-task`.
+
+## [2.0.0 firebase] — 2026-12-18
+
+### Removed
+
+- The `database-architect` agent. `frontend-team:frontend-architect` designs the data model and loads `firebase-firestore` when the project uses Firebase.
+
+### Changed
+
+- Requires `nextjs` ^4.0.0 and `typescript` ^2.0.0.
+
+## [2.0.0 product-management] — 2026-12-18
+
+### Removed
+
+- The `product-owner` agent. Plan with SDD or the `frontend-team` and `python-team` flows.
+
+### Changed
+
+- `prd-spec` maps work to the `frontend-team`, `python-team` and `qa-team` agents.
+
+## [3.7.2 code-quality] — 2026-12-18
+
+### Changed
+
+- `update-deps` says it updates a single package when given its name, in place of the removed `library-updater`.
+
+## [4.6.0 plugin-dev] — 2026-12-18
+
+### Added
+
+- `plugin-creator` describes the body of a role agent: its role and limits, the first step, the procedure with a budget, the hand-off and a length limit.
+
+## [1.9.0 knowledge-dev] — 2026-12-18
+
+### Added
+
+- Decision D33: team plugins hold the agents and flows; technology plugins hold the knowledge.
+
 ## [1.2.0 design] — 2026-12-18
 
 ### Changed
@@ -19,6 +135,7 @@ newest three versions of each plugin.
 ### Removed
 
 - Calling the skill with a component file path to refactor. Use `update <component>`.
+
 
 ## [3.0.0 nextjs] — 2026-12-17
 

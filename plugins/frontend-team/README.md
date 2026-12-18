@@ -1,0 +1,87 @@
+# frontend-team
+
+Frontend team for TypeScript, React and Next.js — five agents (an architect, a developer, a tester, a reviewer and a performance analyzer) and the two flows that run them. Each agent preloads only `typescript-rules` and loads the React, Next.js, test, design and Firestore rules from the technology plugins when the project and the task need them, listing them under **Rules loaded**.
+
+## Contents
+
+### Agents
+
+| Agent | Description |
+| --- | --- |
+| **frontend-architect** | Read-only: places a feature in the app — folders, pages and layouts, server/client split, data loading and mutations, data model — and returns a layout, a checklist, a criteria-to-layer map and the open decisions with a recommendation |
+| **frontend-developer** | Implements any TypeScript or JavaScript change — scripts, libraries, React components, Next.js pages and server actions — with its tests and stories, then runs the project's checks. Loads the stack rules from `package.json` and the task rules from what it writes |
+| **frontend-tester** | Writes independent tests from the acceptance criteria, or for existing code, at the cheapest layer that proves each case (Vitest, React Testing Library, Storybook, Playwright); reports defects as failing tests and fixes none |
+| **frontend-reviewer** | Read-only: runs the project's checks, reviews the diff against the rules it loads for the stack and the touched files, reproduces each finding and returns a verdict, a findings table and an `SDD: PASS/FAIL/SKIPPED` line |
+| **performance-analyzer** | Read-only: measures bundle, rendering, data fetching and Web Vitals, and returns a baseline and a fix plan ranked by measured impact |
+
+### Skills
+
+| Skill | Invoke with | Description |
+| --- | --- | --- |
+| **frontend-team** | `/frontend-team` | Runs the team as one flow (full, short or review): architect with a plan you approve, developer, tester, reviewer with one fix round, and the QA step (`qa-team` agents) when the app runs; ends with the verdict, QA result, decisions and rule proposals |
+| **run-frontend-task** | `/run-frontend-task` | Runs one planned task (for example handed over by SDD `/sdd:implement`) through developer, tester and reviewer, with no questions. Set `skill:frontend-team:run-frontend-task` in `specs/capabilities.yml` |
+
+Both flows share `references/` (prompts, gates, budgets, proposals, agents side by side). The
+developer writes the tests that go with its code and never reviews its own work: the reviewer starts
+from an empty context, has no write tools and reproduces each finding.
+
+## Installation
+
+```bash
+/plugin install frontend-team@szum-tech
+```
+
+Installs **nextjs**, **react**, **typescript**, **testing**, **design** and **qa-team**. For Firestore rules install **firebase** too; the agents load them when the project depends on `firebase`.
+
+## Usage
+
+**With SDD** — in `specs/capabilities.yml`:
+
+```yaml
+implementation:
+  projects:
+    "@my-org/web": skill:frontend-team:run-frontend-task
+review:
+  projects:
+    "@my-org/web": agent:frontend-team:frontend-reviewer
+```
+
+**Whole feature** — `/frontend-team add a settings page where users change their display name`
+
+**Single step:**
+
+> "Use frontend-architect to plan where the invoice export goes"
+> "Use frontend-developer to create a server action for updating user settings"
+> "Use frontend-tester to test the checkout flow against these acceptance criteria"
+> "Use frontend-tester to write stories for components/Button.tsx"
+> "Use frontend-reviewer to review the changes in features/checkout/"
+> "Use performance-analyzer to check the bundle size after adding the chart library"
+
+## Migration
+
+Moved and merged by D33:
+
+| Before | Now |
+| --- | --- |
+| `typescript:typescript-developer` | `frontend-team:frontend-developer` |
+| `typescript:unit-tester`, `react:storybook-tester`, `nextjs:nextjs-tester` | `frontend-team:frontend-tester` |
+| `nextjs:code-reviewer` | `frontend-team:frontend-reviewer` |
+| `nextjs:performance-analyzer` | `frontend-team:performance-analyzer` |
+| `nextjs:run-nextjs-task` | `frontend-team:run-frontend-task` |
+| `firebase:database-architect` | `frontend-team:frontend-architect` (loads `firebase-firestore`) |
+| `typescript:library-updater` | `code-quality:update-deps` with the package name |
+
+## Troubleshooting
+
+| Problem | Solution |
+| --- | --- |
+| **Rules loaded** misses `nextjs-rules` in a Next.js app | The agent read the wrong `package.json`; name the app's folder in the prompt |
+| An agent reports a rule skill as not installed | Install the technology plugin it names (`nextjs`, `react`, `firebase`) |
+| The QA step is `skipped` | The app has no dev or start script or its port is taken; give the start command and URL |
+| performance-analyzer shows wrong bundle sizes | Run `npm run build` first to generate fresh build output |
+
+## Related Plugins
+
+- [**nextjs**](../nextjs/), [**react**](../react/), [**typescript**](../typescript/), [**design**](../design/) — the rules and procedures these agents load
+- [**qa-team**](../qa-team/) — `qa-engineer` and `ui-qa-engineer`, the QA step of the flow
+- [**firebase**](../firebase/) — Firestore rules, loaded when the project uses Firestore
