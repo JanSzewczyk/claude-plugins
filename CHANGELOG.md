@@ -9,6 +9,28 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.3.0 design] — 2026-12-18
+
+### Changed
+
+- `design-system-component` stops once, for the plan. It enters Plan Mode by itself and shows the plan with `ExitPlanMode`; reject it with feedback to have it revised, approve it to let the run finish on its own. Without Plan Mode the full plan ends the message and you reply in chat.
+- The plan lists only what you decide on: decisions (breaking changes, new packages, tokens, missing registry dependencies, open questions) each with a recommended option, files, changes, story renames and registration. Routine rewrites and empty sections are left out.
+- After approval the run creates a branch, commits and opens a pull request through `git-workflow`'s `ship-task`. Without `git-workflow` it commits on a new branch and leaves the PR to you.
+- Phase 00 picks the components folder itself and phase 07 no longer asks you to review the docs page; the outline goes into the report.
+
+## [1.8.0 git-workflow] — 2026-12-18
+
+### Changed
+
+- `create-pull-request` opens the pull request without asking to approve the draft. Running it, or a plan that included the PR, is the approval; the report shows the published title, body and base, and changes go through `gh pr edit`.
+- `ship-task` no longer pauses for the PR draft.
+
+## [3.7.2 code-quality] — 2026-12-18
+
+### Changed
+
+- `template-sync` opens its pull request right after the sync commit, without a separate draft approval.
+
 ## [1.2.0 design] — 2026-12-18
 
 ### Changed
