@@ -1,0 +1,25 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "python-team",
+  "displayName": "Python Team",
+  "description": "Python API team — architect, developer, tester and reviewer agents for FastAPI services, the full team flow and the task flow for SDD briefs.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Szum Tech Team",
+    "email": "szum.tech@gmail.com",
+    "url": "https://github.com/JanSzewczyk"
+  },
+  "homepage": "https://github.com/JanSzewczyk/claude-plugins",
+  "license": "MIT",
+  "dependencies": [
+    { "name": "python", "version": "^3.5.0" }
+  ],
+  "keywords": ["python", "fastapi", "agents", "team", "sdd", "testing", "review", "architecture"],
+  "agents": [
+    "./agents/python-architect.md",
+    "./agents/python-developer.md",
+    "./agents/python-tester.md",
+    "./agents/python-reviewer.md"
+  ],
+  "skills": "./skills/"
+}

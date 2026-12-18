@@ -2,7 +2,7 @@
   "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
   "name": "react",
   "displayName": "React 19",
-  "description": "React development — the rules, tests and audits for React 19 UIs that typescript-developer loads: the react-rules knowledge skill, enabling the React Compiler, Storybook stories and interaction tests in CSF 4, and WCAG accessibility audits.",
+  "description": "React development — the rules, tests and procedures for React 19 UIs that the frontend-team agents load: the react-rules knowledge skill, enabling the React Compiler, Storybook stories and interaction tests in CSF 4, and component test rules.",
   "version": "2.0.0",
   "author": {
     "name": "Szum Tech Team",
@@ -16,9 +16,6 @@
     { "name": "testing", "version": "^3.0.0" },
     { "name": "design", "version": "^1.0.4" }
   ],
-  "keywords": ["react", "react-19-compiler", "storybook", "accessibility", "ui"],
-  "agents": [
-    "./agents/storybook-tester.md"
-  ],
+  "keywords": ["react", "react-19-compiler", "storybook", "ui"],
   "skills": "./skills/"
 }

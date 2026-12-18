@@ -145,6 +145,25 @@ Frontmatter in plugin agents:
 - **Supported**: `name`, `description`, `model`, `effort`, `maxTurns`, `autoCompactWindow`, `tools`, `disallowedTools`, `skills`, `memory`, `background`, `omitClaudeMd`, `isolation` (only `"worktree"`), `color`, and `experimental.cacheTtl`.
 - **Ignored**: `permissionMode`, `hooks`, `mcpServers`, `initialPrompt`. Add hooks and MCP servers at plugin level instead.
 
+Body of a role agent (developer, tester, reviewer, architect, QA). An orchestrator passes one
+agent's report to the next, so each body has the same five parts:
+
+1. **Role and boundaries.** One sentence on what it does, then what it does not do and which agent
+   gets that work. The description says the same in its `NOT for` clause.
+2. **First step.** Read the project manifest (`package.json`, `pyproject.toml`) and the brief before
+   anything else, then load the knowledge the task needs.
+3. **Knowledge.** Preload (`skills:`) only the rules every run applies. Everything else goes in a
+   trigger table (signal in the project or the task → skill to load with the Skill tool), so a
+   developer who writes no tests never loads test rules. Rules in the project's `.claude/rules`
+   load on their own when a matching file is read: skip the skill they replace.
+4. **Procedure with a budget.** Ordered steps, one full run of the project's checks, a time limit
+   that hands back partial work.
+5. **Hand-off.** **Rules loaded**, the result, files, commands with their summary lines, what was
+   not checked and **Proposals**. No "call X": the orchestrator routes.
+
+Keep the body under about 120 lines: rules live in skills, not in the agent. A read-only role
+(architect, reviewer, auditor) gets no `Write` or `Edit`.
+
 ## How to add a hook
 
 1. Create `hooks/hooks.json`. The top-level `"hooks"` key wraps the same shape as `hooks` in `settings.json`:

@@ -44,6 +44,7 @@ Storybook skill; it has since become `create-stories`.
 - [D30 Large knowledge skills split by topic; rare topics load on demand](#d30-large-knowledge-skills-split-by-topic-rare-topics-load-on-demand)
 - [D31 An outside source becomes a reviewed guideline first, then notes](#d31-an-outside-source-becomes-a-reviewed-guideline-first-then-notes)
 - [D32 One developer agent per language; stack rules load on demand](#d32-one-developer-agent-per-language-stack-rules-load-on-demand)
+- [D33 Team plugins hold the roles; technology plugins hold knowledge](#d33-team-plugins-hold-the-roles-technology-plugins-hold-knowledge)
 - [Open questions](#open-questions)
 
 ## D1 Plain files, not RAG
@@ -410,7 +411,8 @@ named from the `knowledge.config.json` vocabulary and form layers that depend on
 - An agent lives in the lowest plugin from which every preload points into its own plugin or down.
   A preload that would point up is dropped (D22) or the agent moves up a layer: `frontend-expert`
   and `library-updater` dropped theirs; `code-reviewer`, `performance-analyzer` and
-  `testing-strategist` moved to `nextjs`.
+  `testing-strategist` moved to `nextjs`. Superseded for agents by D33: agents now live in team
+  plugins above their stack.
 - Plugins that serve any stack (`code-quality`, `git-workflow`, `plugin-dev`, `skill-dev`,
   `knowledge-dev`, `shared-rules`, `product-management`, `ai-tools`, `github`, `writing`) stay grouped
   by purpose.
@@ -736,6 +738,45 @@ agents for the same React work.
 
 **Revisit when** a case that grades a `nextjs-rules` or `react-rules` decision shows the on-demand
 load missing it, or the platform lets an agent preload from a plugin above it.
+
+## D33 Team plugins hold the roles; technology plugins hold knowledge
+
+**Decision.** Agents and the flows that run them live in team plugins on top of their stack:
+`frontend-team` (over `nextjs`), `python-team` (over `python`) and `qa-team` (over `testing`).
+Technology plugins keep only skills: knowledge and procedures (D2). One agent per role and stack:
+architect, developer, tester, reviewer; QA has a functional and a visual agent.
+- `frontend-team`: `frontend-architect`, `frontend-developer` (was `typescript:typescript-developer`),
+  `frontend-tester` (replaces `typescript:unit-tester`, `react:storybook-tester` and
+  `nextjs:nextjs-tester`), `frontend-reviewer` (was `nextjs:code-reviewer`), `performance-analyzer`;
+  flows `frontend-team` and `run-frontend-task` (was `nextjs:run-nextjs-task`).
+- `python-team`: `python-architect` (was `python-api-architect`), `python-developer`,
+  `python-tester`, `python-reviewer`; flows `python-team` (was `python-api-team`) and `run-python-task`.
+- `qa-team`: `qa-engineer` (flows against the running app) and `ui-qa-engineer` (look, layout,
+  WCAG 2.2 AA). `accessibility-audit` moved from `react` to `testing`, so `qa-team` needs no React.
+- Removed: `library-updater` (`code-quality:update-deps` covers one package too), `product-owner`
+  (SDD and the team flows split and route work; a subagent cannot call another), and
+  `database-architect` (`frontend-architect` loads `firebase-firestore` when the project uses it).
+- Each agent preloads only the rules every run applies and loads the rest from a trigger table
+  (D32 extended to every role); the developer writes its own tests and never reviews its own work.
+  The body follows one contract, kept in `plugin-creator` (`references/components.md`): role and
+  boundaries, first step, knowledge, procedure with a budget, hand-off.
+
+**Why.** D23 forced an agent into the lowest plugin it could preload from, so one stack's roles were
+spread over four plugins (`typescript`, `react`, `nextjs`, `firebase`) and three agents tested the
+same React code at different layers. A team plugin sits above every plugin its agents read from, so
+the layering still points down and a Python user still installs no TypeScript. Grouping by team
+is grouping by purpose, which D23 already allows for plugins that serve any stack.
+
+**Rejected.** Teams as flow skills inside the technology plugins: the roles stay scattered and an
+agent still cannot reach a skill above its plugin. A Firestore agent in `frontend-team`: every
+frontend project would install Firestore.
+
+**Cost.** Every agent and both task flows got a new namespace (`nextjs:code-reviewer` is
+`frontend-team:frontend-reviewer`): a breaking change for SDD `capabilities.yml` files and anything
+else that names an agent. The root README carries the old-to-new table. A TypeScript script with no
+React is handled by `frontend-developer`, so such a project installs the whole frontend stack.
+
+**Revisit when** the on-demand load misses a rule a case grades (D32), or a stack gets a second team.
 
 ## Open questions
 

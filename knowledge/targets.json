@@ -156,7 +156,7 @@
     },
     {
       "kind": "skill-index",
-      "skill": "plugins/react/skills/accessibility-audit",
+      "skill": "plugins/testing/skills/accessibility-audit",
       "include": ["principles/reporting/**"]
     },
     {

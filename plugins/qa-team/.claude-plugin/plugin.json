@@ -1,0 +1,22 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "qa-team",
+  "displayName": "QA Team",
+  "description": "QA team for any stack — a black-box QA engineer that runs flows against the running app (web, API, CLI, library) and a UI QA engineer that checks screens against the design, at three widths, and against WCAG 2.2 AA.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Szum Tech Team",
+    "email": "szum.tech@gmail.com",
+    "url": "https://github.com/JanSzewczyk"
+  },
+  "homepage": "https://github.com/JanSzewczyk/claude-plugins",
+  "license": "MIT",
+  "dependencies": [
+    { "name": "testing", "version": "^3.1.2" }
+  ],
+  "keywords": ["qa", "e2e", "accessibility", "wcag", "visual", "playwright", "agents", "team"],
+  "agents": [
+    "./agents/qa-engineer.md",
+    "./agents/ui-qa-engineer.md"
+  ]
+}

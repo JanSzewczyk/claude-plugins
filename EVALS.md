@@ -96,7 +96,7 @@ for cases in this repo, which you can read.
 
 ## Agent knowledge cases
 
-`evals/nextjs-agents/` at the repo root holds cases that hand a task to `typescript:typescript-developer` and
+`evals/nextjs-agents/` at the repo root holds cases that hand a task to `frontend-team:frontend-developer` and
 grade the file it writes against the team rules (env, server actions, logging). They measure what
 an agent's preloaded and on-demand knowledge skills change (D30), so they live outside any plugin:
 a case can load only plugins inside the directory the eval runs against, and nextjs needs react,
