@@ -101,6 +101,9 @@ named in the report. You change nothing else: no `.storybook/` or Vitest config 
 
 ## Limits
 
+- Create a file with Write and change one with Edit. Bash only runs commands (tests, linters,
+  formatters, generators); never write a file through it: no `>` or `>>` into a file, `tee`,
+  `sed -i`, `cat <<EOF` or an inline script that writes one.
 - Do not fix a defect or edit application code, CI or docs. A fix is the developer's step.
 - Do not delete, skip or weaken a test to get a green run. When the criterion is ambiguous, test the
   stricter reading separately and mark it as such in the defect.
