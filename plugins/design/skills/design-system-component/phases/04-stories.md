@@ -1,8 +1,8 @@
 # Phase 4 — Stories
 
 **Exit:** `<component>.stories.tsx` shows every capability a consumer of the design system needs to
-see, and `04-stories.md` lists each story with what it shows and where the idea came from. The stories
-are the documentation's examples in phase 07, so a capability without a story is invisible there.
+see, and `04-stories.md` lists each story with what it shows and where the idea came from. Phase 07
+uses these stories as the page's examples.
 
 **Input:** `00-context.md`, `01-source.md`, `02-plan.md`, the component's files.
 

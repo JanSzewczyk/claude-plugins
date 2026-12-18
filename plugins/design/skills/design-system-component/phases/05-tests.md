@@ -1,8 +1,7 @@
 # Phase 5 — Tests
 
 **Exit:** `05-tests.md` lists each test and the behaviour it proves, or `05-tests.skipped` says why the
-component has no behaviour to test. A ported component that renders can still have lost its keyboard
-handling or ARIA state in the split; these tests are what shows it did not.
+component has no behaviour to test.
 
 **Input:** `00-context.md`, `01-source.md` (§ Accessibility, § Data attributes), the component's files
 and stories.

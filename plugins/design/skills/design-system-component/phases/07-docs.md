@@ -1,9 +1,8 @@
 # Phase 7 — Docs
 
-**Exit:** `<component>.mdx` exists beside the stories, renders as the component's only docs page,
-and `07-docs.md` records what each section was built from. No review stop: the outline goes into
-the report and the pull request. Stop if `06-verify.md` is not green (SKILL.md § The execution
-contract): documenting a component that does not pass its checks documents a bug.
+**Exit:** `<component>.mdx` beside the stories is the component's only docs page, and `07-docs.md`
+records what each section was built from. No review stop. Skip this phase if `06-verify.md` is not
+green.
 
 **Input:** `00-context.md`, `01-source.md`, `02-plan.md`, `03-files.md`, `04-stories.md`, `05-tests.md`
 (or `05-tests.skipped`), `06-verify.md`, the component's files.
@@ -50,11 +49,7 @@ Read [docs-template](../references/docs-template.md) now.
 - Outline: <section → examples>
 ```
 
-## Report
+## Next
 
-After `07-docs.md`, draft the report without sending it: the files created or changed (from
-`03-files.md` plus the stories, tests and MDX), dependencies installed, breaking changes approved,
-the docs outline, unchecked checks and pre-existing failures, and gaps from `01-source.md` still
-open. Commit and open the pull request (SKILL.md § Branch, commit and pull request) with the draft's
-outline, checks and gaps in the PR hint. Then send the report as the run's last text, ending with
-the branch, the commit and the PR URL.
+`07-docs.md` written → commit, pull request, report (SKILL.md § Branch, commit, pull request and
+§ Report). Do not end the turn before the report.
