@@ -9,6 +9,18 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.4.0 design] — 2026-12-18
+
+### Added
+
+- `design-system-component` ends every run with a short report: what was done (files, branch, commit, PR), checks, problems, and open points with proposed fixes. It is sent also when a run stops early.
+
+### Changed
+
+- The task list names the plan stop and the branch, commit, pull request and report steps, so a run counts as finished only after the report.
+- Plan approval comes only from `ExitPlanMode` or your reply, never from `AskUserQuestion`; a session already in Plan Mode still gets the plan through `ExitPlanMode`.
+- A red verify goes straight to the report. The skill's prose is shorter.
+
 ## [1.3.0 design] — 2026-12-18
 
 ### Changed
