@@ -1,0 +1,80 @@
+# Phase 0 — Context
+
+**Exit:** `00-context.md` names the mode, the component, the target folder, the project's conventions
+and the exact check commands phase 06 will run. Every later phase reads this file instead of
+searching again, and a wrong target folder here puts every file in the wrong place.
+
+**Input:** the skill's argument.
+
+## Mode
+
+- `add <url>` → add mode; the component name comes from the URL's last path segment, kebab-case.
+- `add <name>` with no URL, or a request to build a new component → ask for a docs URL to port from;
+  with none, add mode **from a description**: the user's description is the source.
+- `update <component> [<url>]` → update mode; the component must exist (found below).
+- Anything else, or nothing → ask with `AskUserQuestion`: which mode, which URL or component.
+
+## Project scan
+
+Look, do not assume. Record each answer with the file it came from.
+
+1. **Components folder** — the directory holding component folders that each have an `index.tsx`
+   and a `*.stories.tsx` (e.g. `src/components/`). Several candidates → ask. In update mode, the
+   component's folder in it.
+2. **Project instructions** — CLAUDE.md, AGENTS.md, CONTRIBUTING.md. Note every convention that
+   differs from [component-rules](../references/component-rules.md); the project's wins.
+3. **Conventions from code** — open two or three existing components of different size and note:
+   the `cn` import, the path alias (`tsconfig.json` `paths`), how Radix and `Slot` are imported,
+   whether files carry `"use client"`, JSDoc on props, `data-*` attributes used.
+4. **Stories** — the preview import line, whether `title` is set and its form
+   (`Components/Alert Dialog`), the tags vocabulary in use (`grep` meta `tags:`) and whether
+   `autodocs` is global in `.storybook/preview.*`, the test style (`.test()` on stories or `play`).
+5. **Barrel** — the components barrel the package exports (e.g. `src/components/index.tsx`) and the
+   build entries (`tsup.config.ts`, `package.json` `exports`): globbed or listed by hand.
+6. **Package manager** — from the lockfile.
+7. **Check commands** — read `package.json` `scripts`, the project instructions and the CI workflow
+   (`.github/workflows/*`). For each category pick the command the project itself runs:
+
+   | Category | Typical script names |
+   | --- | --- |
+   | fix | `lint:fix`, `biome:fix`, `format:fix`, `eslint --fix` |
+   | lint | `lint`, `biome:lint`, `eslint` |
+   | format | `format:check`, `biome:format`, `prettier --check` |
+   | type-check | `type-check`, `typecheck`, `tsc --noEmit` |
+   | unused code | `knip`, `lint:unused` |
+   | unit tests | `test:unit`, `test`, `vitest run` |
+   | story tests | `test:storybook`, `test-storybook` |
+   | build | `build` |
+
+   Write the full command (`npm run type-check`), or `none` when the project has nothing for that
+   category. Never invent a command the project does not have.
+
+Then create the run directory with `mkdir -p` and write the artifact.
+
+## The artifact — `00-context.md`
+
+```markdown
+# Context — <component> (<add | update>)
+
+- Source / reference URL: <url | none>
+- Components folder: <path>  (from <evidence>)
+- Target folder: <path>/<component>/  (exists: yes/no)
+- Barrel: <path>; build entries: <globbed | listed in <file>>
+- Package manager: <npm | pnpm | yarn | bun>
+
+## Conventions
+| Topic | Project | Evidence |
+| --- | --- | --- |
+| cn import | `import { cn } from "~/utils"` | src/components/button/button.tsx |
+| …
+
+## Differences from the skill's rules
+- <rule> → project does <x> (<evidence>) — the run follows the project
+
+## Check commands
+| Category | Command |
+| --- | --- |
+| fix | npm run biome:fix |
+| unused code | none |
+| …
+```

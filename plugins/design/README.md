@@ -10,7 +10,7 @@ Design system & styling — skills for building UI with the Szum-Tech design sys
 | --------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | **szum-tech-design-system** | `/szum-tech-design-system` | Complete reference for `@szum-tech/design-system` — color tokens, typography, all components, animations, icons         |
 | **tailwind-css-4**          | `/tailwind-css-4`          | Tailwind CSS v4 — CSS-first config, `@theme` directive, design system integration, responsive patterns                  |
-| **design-system-component** | `/design-system-component` | File structure, types, styles (CVA), context, store, barrel exports, and Storybook for React + TS + Tailwind components |
+| **design-system-component** | `/design-system-component` | Phased workflow: port a component from a shadcn-compatible registry (shadcn/ui, Dice UI, ReUI) or update an existing one — file split, stories, tests, the project's checks, MDX docs page |
 | **implement-design**        | `/implement-design`        | Inventory-first protocol for porting an external design (native Claude Design handoff, `/design-sync`'d project, share URL, mockup, screenshot, pasted JSX) onto DS components instead of reinventing them |
 
 ## Installation
@@ -42,7 +42,8 @@ ls your-project/.claude/skills/szum-tech-design-system/SKILL.md
 
 > `/szum-tech-design-system` — opens the design system reference (tokens, typography, components)
 > `/tailwind-css-4` — opens the Tailwind v4 reference
-> `/design-system-component` — scaffolds a new component following design system conventions
+> `/design-system-component add <docs-url>` — ports a registry component into the design system with stories, tests and docs
+> `/design-system-component update <component> [<reference-url>]` — brings an existing component up to the conventions
 
 ## Tech Stack Compatibility
 
@@ -59,7 +60,7 @@ ls your-project/.claude/skills/szum-tech-design-system/SKILL.md
 | -------------------------------- | -------------------------------------------------------------------------------------------- |
 | Tailwind v4 classes not working  | Verify `@import "tailwindcss"` in your CSS and that `@source` includes your component paths   |
 | Design tokens missing            | Ensure `@szum-tech/design-system` is installed and its theme CSS is imported in your root CSS |
-| Component scaffold paths differ  | Adapt the file structure in `design-system-component` to your project's conventions          |
+| Component scaffold paths differ  | `design-system-component` follows your project's CLAUDE.md and existing components; it lists every difference in its phase-0 context |
 
 ## Related Plugins
 
