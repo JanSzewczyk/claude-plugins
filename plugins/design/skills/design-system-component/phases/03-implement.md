@@ -11,8 +11,8 @@ Read [file-templates](../references/file-templates.md) now.
 
 1. **Dependencies** — install the approved npm packages with the project's package manager; add the
    approved theme tokens to the project's theme file for light and dark. Nothing else.
-2. **Write the files** — from the registry code (add) or the existing files (update), apply exactly
-   the rewrites and fixes in the plan. Split by part as planned; take each part's classes, ARIA and
+2. **Write the files** — from the registry code (add) or the existing files (update), apply the
+   rewrites from source-adaptation § Rewrites and exactly the changes in the plan. Split by part as planned; take each part's classes, ARIA and
    handlers from the source unchanged. Shapes follow the templates; formatting is left to the
    project's fix command.
 3. **Rename and move** (update) — when a file is split or renamed, update every import in the

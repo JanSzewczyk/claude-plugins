@@ -68,7 +68,7 @@ Read each phase file when you reach that phase — not before.
 ### Resuming
 
 List the run directory and continue from the first missing file. `02-cancelled` → stop and report;
-`02-plan.md` without `02-approved` → show the plan and ask again. A run directory from another
+`02-plan.md` without `02-approved` → show the plan in full and ask again (phase 02 § Show and ask). A run directory from another
 session is gone with its scratchpad: start over.
 
 ## Ground rules
@@ -80,6 +80,9 @@ session is gone with its scratchpad: start over.
 - **Approval before change.** A new npm dependency, a theme token, a missing registry dependency and
   any change to an existing public API (a renamed or removed export or prop) are listed in phase 02
   and need an explicit yes: a design system is a published package and these break consumers.
+- **The user sees what they approve.** The plan (phase 02) and the docs outline (phase 07) are the
+  last text of the turn, in full, and the turn ends there; a question dialog can hide text written
+  before it, so never ask for these approvals with `AskUserQuestion` alone.
 - **The checks are the proof.** "Done" means the project's own check commands passed in phase 06,
   with their output in `06-verify.md`; a check the project lacks is reported as unchecked.
 - **The project wins.** Where its CLAUDE.md or its existing components disagree with the references,

@@ -1,8 +1,8 @@
 # Phase 2 — Plan
 
-**Exit:** `02-plan.md` shown to the user, and `02-approved` or `02-cancelled` written. Nothing in the
-project changes before `02-approved`: a wrong split, a silent API break or an unwanted dependency is
-cheap to fix here and expensive after phase 03.
+**Exit:** `02-plan.md` shown to the user in full, and `02-approved` or `02-cancelled` written.
+Nothing in the project changes before `02-approved`: a wrong split, a silent API break or an
+unwanted dependency is cheap to fix here and expensive after phase 03.
 
 **Input:** `00-context.md`, `01-source.md`.
 
@@ -11,54 +11,70 @@ Read [component-rules](../references/component-rules.md) and
 
 ## Write the plan
 
-1. **Target files** — the folder tree, one line per file with what it holds (`tabs-list.tsx —
-   TabsList + TabsListProps`). Follow the project's conventions from `00-context.md`.
-2. **Rewrites** (add) — each rewrite applied to the source, grouped by kind (imports, Slot, colours,
-   `forwardRef`, data attributes). Each **deviation** from the source behaviour with its reason.
-3. **Fixes** (update) — each finding from `01-source.md` turned into a change, or marked "keep" with
-   the reason (a convention the project chose).
-4. **Public API** (update, and add when the component replaces or extends an existing one) — every
-   added, renamed or removed export, prop, default or data attribute. Mark each removal or rename
-   **BREAKING**.
-5. **Story renames** (update) — `Default → <StateName>` and the like.
-6. **Dependencies** — npm packages to install (with the command), theme tokens to add (light and
-   dark), missing registry dependencies with the options: port it first, inline what is used, stop.
-7. **Registration** — the barrel line and any build entry.
+The plan is what the user approves, so it holds only what they can say yes or no to. Leave out:
 
-## Ask
+- in add mode, the routine rewrites from source-adaptation § Rewrites (imports, `cn`, Slot,
+  `forwardRef`, `"use client"`, colours to tokens, `data-*` attributes, the split per part) — they
+  always apply;
+- empty sections — no "none" lines;
+- reasons longer than one clause, explanations of conventions, the source's description.
 
-Show the plan in the reply and ask with `AskUserQuestion`: approve, change (free text), or cancel.
-Ask separately about each BREAKING item and each missing registry dependency — those are decisions,
-not details of one approval.
+Sections, in this order, each only when it has an item:
 
-- Approved → write `02-approved` with the date and the user's words, including any changes they
-  asked for; update `02-plan.md` to match.
+1. **Needs your decision** — every item that breaks or adds to the published package: a removed or
+   renamed export, prop or default (**BREAKING**, with its uses as `file:line`), a new npm package
+   (with the install command), a new theme token, a missing registry dependency (with the options:
+   port it first, inline what is used, stop).
+2. **Files** — the folder tree, one line per file: name and what it exports (`tabs-list.tsx —
+   TabsList, TabsListProps`). Mark changed files in update mode `(changed)`.
+3. **Changes** — add mode: each deviation from the source's behaviour, with its reason. Update mode:
+   each finding from `01-source.md` turned into a change; a finding kept as it is gets one line
+   with the reason. Public API additions go here (`+ size prop`).
+4. **Story renames** (update) — `Default → Horizontal`.
+5. **Registration** — a barrel line or build entry the component does not have yet.
+
+## Show and ask
+
+The user approves what they can see. A question dialog can cover the text above it, so the plan is
+never only in an earlier part of the turn or only in the file.
+
+1. **Show** — the last text of the turn is the full content of `02-plan.md`, verbatim, not a
+   summary and not the file path. Below it, one line: `Reply: approve, change <what>, or cancel.`
+   End the turn and wait for the reply. Do not open `AskUserQuestion` for this approval.
+2. **Decisions** — each item in § Needs your decision also needs its own answer. Ask them in the
+   same message, under the plan, as a numbered list: the item, its uses or cost, the options. Each
+   item stands alone: whoever reads only that line knows what they decide.
+
+Then:
+
+- Approved → write `02-approved` with the date, the user's words and each decision; apply any
+  change they asked for to `02-plan.md`.
 - Cancelled → write `02-cancelled` with the reason and stop the run with a short report.
-- A requested change → revise the plan and ask again.
+- A requested change → revise `02-plan.md` and show it again in full, as in step 1.
 
 ## The artifact — `02-plan.md`
 
+Example (update mode); a section with no item is left out.
+
 ```markdown
-# Plan — <component> (<mode>)
+# Plan — tabs (update)
+
+## Needs your decision
+1. BREAKING: prop `variant="line"` renamed to `variant="underline"` — used in src/app/settings.tsx:41
+2. npm: `@radix-ui/react-use-controllable-state@^1.2.0` — `pnpm add @radix-ui/react-use-controllable-state`
 
 ## Files
-<tree>
+src/components/tabs/
+├── index.tsx — barrel
+├── tabs.tsx — Tabs, TabsProps (changed)
+├── tabs-list.tsx — TabsList, TabsListProps (new, split from tabs.tsx)
+└── tabs.stories.tsx (changed)
 
-## Rewrites / fixes
-- …
-
-## Public API
-- + <added>
-- BREAKING − <removed or renamed> — <who uses it: file:line>
+## Changes
+- tabs.tsx:12 — raw `zinc-500` → `text-muted-foreground`
+- + `size` prop: `sm | md`, default `md`
+- keep `"use client"` — the project's components keep it
 
 ## Story renames
 - Default → Horizontal
-
-## Dependencies
-- npm: <pkg@range> — `<install command>` | none
-- tokens: <name> | none
-- registry: <item> — <decision>
-
-## Registration
-- <barrel line>
 ```

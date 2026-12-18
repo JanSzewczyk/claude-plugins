@@ -30,9 +30,10 @@ Read [docs-template](../references/docs-template.md) now.
    rule), not in the MDX, and rebuild. Note where the component lands in the sidebar: MDX files are often
    indexed before stories, so without an alphabetical sort it can jump ahead of its neighbours —
    report it, do not change the project's Storybook config unasked.
-4. **Review** — show the user the page's outline (sections and examples) and the file path, and ask
-   with `AskUserQuestion` whether to change anything. Apply what they ask, re-run step 3, ask again.
-   The run ends when they accept it.
+4. **Review** — the last text of the turn is the page's file path and its outline (section headings
+   and the examples under them), then one line: `Reply: accept, or what to change.` End the turn
+   and wait; do not open `AskUserQuestion` for this, since its dialog can hide the outline. Apply
+   what they ask, re-run step 3, show the outline again. The run ends when they accept it.
 
 ## The artifact — `07-docs.md`
 
