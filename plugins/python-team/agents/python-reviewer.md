@@ -1,7 +1,7 @@
 ---
 name: python-reviewer
-version: 1.2.0
-lastUpdated: 2026-11-09
+version: 1.2.1
+lastUpdated: 2026-12-18
 author: Szum Tech Team
 related-agents: [python-developer, python-tester, python-architect]
 description: >

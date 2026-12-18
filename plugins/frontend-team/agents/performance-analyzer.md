@@ -1,7 +1,7 @@
 ---
 name: performance-analyzer
-version: 1.1.4
-lastUpdated: 2026-12-17
+version: 2.0.0
+lastUpdated: 2026-12-18
 author: Szum Tech Team
 related-agents: [frontend-developer, frontend-reviewer]
 description: >
