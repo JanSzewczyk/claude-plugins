@@ -1,14 +1,8 @@
 # firebase
 
-Firebase Firestore database patterns, data migrations, and database architecture.
+Firebase Firestore database patterns and safe data migrations for TypeScript apps. The frontend-team agents (`frontend-architect`, `frontend-developer`, `frontend-reviewer`) load `firebase-firestore` when the project depends on `firebase` or `firebase-admin`.
 
 ## Contents
-
-### Agents
-
-| Agent                  | Description                                                                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **database-architect** | Design data models, optimize database queries, plan data migrations, manage type lifecycle patterns (Base, DB, Application, Create DTO, Update DTO). |
 
 ### Skills
 
@@ -19,30 +13,15 @@ Firebase Firestore database patterns, data migrations, and database architecture
 
 ## Installation
 
-### 1. Copy agent
-
 ```bash
-cp plugins/firebase/agents/database-architect.md  your-project/.claude/agents/
+/plugin install firebase@szum-tech
 ```
 
-### 2. Copy skills
-
-```bash
-cp -r plugins/firebase/skills/*  your-project/.claude/skills/
-```
-
-### 3. Verify
-
-```bash
-ls your-project/.claude/agents/database-architect.md
-ls your-project/.claude/skills/firebase-firestore/SKILL.md
-```
+This also installs **nextjs** and **typescript**, whose rules these skills build on.
 
 ## Usage
 
-**Design a data model:**
-
-> "Use database-architect to design the data model for a multi-tenant SaaS app"
+**Design a data model** — "Use frontend-architect to design the data model for a multi-tenant SaaS app" ([**frontend-team**](../frontend-team/); `database-architect` was removed in D33).
 
 **Invoke skills directly:**
 
@@ -71,4 +50,5 @@ Skills work as reference documentation even before installing the dependencies �
 
 ## Related Plugins
 
-- [**nextjs**](../nextjs/) — Server Actions and error handling patterns used with database operations; `code-reviewer` validates database patterns
+- [**frontend-team**](../frontend-team/) — the agents that load these skills
+- [**nextjs**](../nextjs/) — Server Actions and error handling patterns used with database operations

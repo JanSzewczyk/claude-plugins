@@ -50,7 +50,7 @@ If no name was provided, ask for one before running.
 
 3. **Check for `ServiceError`** (`grep -rn "class ServiceError" --include="*.ts" . --exclude-dir=node_modules`).
    When the project has none and no error type of its own, say that services need it and that
-   `/nextjs:setup-app-infrastructure errors` installs it (the `typescript-developer` agent does this on
+   `/nextjs:setup-app-infrastructure errors` installs it (the `frontend-developer` agent does this on
    the first service).
 
 Do not run `npm run type-check`/`lint` afterwards — empty barrels use `export {};`, which is valid,

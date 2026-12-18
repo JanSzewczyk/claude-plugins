@@ -2,7 +2,7 @@
   "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
   "name": "firebase",
   "displayName": "Firebase",
-  "description": "Firebase Firestore database patterns, data migrations, and database architecture agent.",
+  "description": "Firebase Firestore database patterns and safe data migrations for TypeScript apps.",
   "version": "1.2.3",
   "author": {
     "name": "Szum Tech Team",
@@ -16,8 +16,5 @@
     { "name": "typescript", "version": "^1.4.0" }
   ],
   "keywords": ["firebase", "firestore", "database", "migrations"],
-  "agents": [
-    "./agents/database-architect.md"
-  ],
   "skills": "./skills/"
 }

@@ -3,8 +3,8 @@ name: prd-spec
 description: >
   Defines the standard PRD (Product Requirements Document) and TDD (Technical Design Document)
   formats and the rules for mapping document content to specialist agents. Use when writing,
-  reviewing, or parsing a PRD/TDD, breaking a feature spec into agent tasks, or orchestrating
-  the spec-driven development (SDD) flow — including from the product-owner agent.
+  reviewing, or parsing a PRD/TDD, breaking a feature spec into agent tasks, or handing
+  the tasks to the frontend-team, python-team or qa-team agents.
 allowed-tools: Read, Write, Edit
 ---
 
@@ -109,27 +109,31 @@ Use this table to determine which specialist agent handles each type of task ext
 
 | Signal in PRD/TDD | Agent |
 |---|---|
-| UI components, forms, styling, client-side state, Server Actions, Route Handlers, API endpoints, middleware | `typescript-developer` |
-| Firestore schema, data model, indexes, migrations | `database-architect` |
-| Test strategy, coverage planning, test type selection | `nextjs-tester` |
-| Unit tests for utilities, schemas, hooks, Server Actions (mocked) | `unit-tester` |
-| Storybook stories, interaction tests, visual tests | `storybook-tester` |
-| Performance, bundle analysis, Core Web Vitals | `performance-analyzer` |
-| Code review checkpoint, quality gate | `code-reviewer` |
+| Feature structure, folders, server/client split, data model, indexes, migrations | `frontend-team:frontend-architect` |
+| UI components, forms, styling, client-side state, Server Actions, Route Handlers, API endpoints, middleware | `frontend-team:frontend-developer` |
+| Independent tests from the criteria: unit, component, Storybook stories, E2E | `frontend-team:frontend-tester` |
+| Performance, bundle analysis, Core Web Vitals | `frontend-team:performance-analyzer` |
+| Code review checkpoint, quality gate | `frontend-team:frontend-reviewer` |
+| Flows against the running app | `qa-team:qa-engineer` |
+| Look against the design, responsive layout, WCAG 2.2 AA | `qa-team:ui-qa-engineer` |
+| Python (FastAPI) services | the `python-team` agents |
+
+To run a whole breakdown, hand it to the `frontend-team` or `python-team` flow; subagents cannot
+call each other, so the main session routes the tasks.
 
 ### Mapping Examples
 
 **PRD signal → agent:**
-- "Users can submit a form with name and email" → `typescript-developer` (form UI and Server Action, as two tasks)
-- "Data must persist across sessions" → `database-architect` (schema)
+- "Users can submit a form with name and email" → `frontend-developer` (form UI and Server Action, as two tasks)
+- "Data must persist across sessions" → `frontend-architect` (schema)
 - "Must load in under 2 seconds" → `performance-analyzer`
-- "All form states must be documented" → `storybook-tester`
+- "All form states must be documented" → `frontend-tester`
 
 **TDD signal → agent:**
-- `## Data Model` section with new types → `database-architect`
-- `## API Contracts` section → `typescript-developer`
-- `## Architecture` with new components → `typescript-developer`
-- `## Security` rules → `typescript-developer` (middleware/guards)
+- `## Data Model` section with new types → `frontend-architect`
+- `## API Contracts` section → `frontend-developer`
+- `## Architecture` with new components → `frontend-developer`
+- `## Security` rules → `frontend-developer` (middleware/guards)
 
 ---
 
@@ -149,14 +153,14 @@ Dependencies should be explicit in the breakdown: `Depends on: #N`.
 
 ## Breakdown Table Format
 
-When `product-owner` generates a task breakdown, use this format:
+When you generate a task breakdown, use this format:
 
 | # | Task | Agent | Depends on | Priority |
 |---|---|---|---|---|
-| 1 | Define Firestore schema for `[entity]` | `database-architect` | — | P0 |
-| 2 | Implement Server Action `create[Entity]` | `typescript-developer` | #1 | P0 |
-| 3 | Build `[EntityForm]` component | `typescript-developer` | #2 | P1 |
-| 4 | Write Storybook stories for `[EntityForm]` | `storybook-tester` | #3 | P1 |
-| 5 | Plan test strategy | `nextjs-tester` | #3 | P2 |
-| 6 | Final code review | `code-reviewer` | All | P2 |
+| 1 | Define Firestore schema for `[entity]` | `frontend-architect` | — | P0 |
+| 2 | Implement Server Action `create[Entity]` | `frontend-developer` | #1 | P0 |
+| 3 | Build `[EntityForm]` component | `frontend-developer` | #2 | P1 |
+| 4 | Write Storybook stories for `[EntityForm]` | `frontend-tester` | #3 | P1 |
+| 5 | Plan test strategy | `frontend-tester` | #3 | P2 |
+| 6 | Final code review | `frontend-reviewer` | All | P2 |
 ```
