@@ -2,7 +2,8 @@
 
 How code from a shadcn-compatible registry (shadcn/ui, Dice UI, ReUI and others built on the shadcn
 registry format) becomes a component of this project. The behaviour is copied as is; only what this
-table names changes. Every change is listed in `02-plan.md` before phase 03 writes a file.
+table names changes. These rewrites always apply and are not repeated in `02-plan.md`; anything
+beyond them is listed there before phase 03 writes a file.
 
 ## Getting the source
 
