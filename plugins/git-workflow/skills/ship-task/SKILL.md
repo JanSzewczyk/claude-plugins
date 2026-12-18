@@ -17,7 +17,7 @@ Talk to the user in their language. Everything written to Git follows
 ## Progress list
 
 **Your first tool call in this skill creates the task list, before any command below.** The run
-pauses for the plan, the PR draft and sometimes a question, and the user needs to see where it stands.
+pauses for the plan and sometimes a question, and the user needs to see where it stands.
 Keep it current to the last phase. A one-line announcement in chat does not replace it.
 
 Use the task-list tool the session has: `mcp__ccd_turn__update_plan` in the Claude desktop app,
@@ -189,8 +189,8 @@ Then skip to phase 8.
 what is missing (`gh auth login`, or a GitHub `origin`), then to re-run `/create-pull-request`.
 
 **Otherwise** invoke `git-workflow:create-pull-request` with `pr-hint`, or the task and any risk worth
-calling out. Add `pr-extra-section` to the draft after it is written and before it is approved. That
-skill shows the draft for approval; if the user cancels, the branch and commits stay.
+calling out, and `pr-extra-section` to append to the draft before it is published. That skill opens
+the PR without asking; the approved plan, or the caller's own approval, already covered it.
 
 ### 8. Report
 
@@ -207,7 +207,6 @@ a rejected plan, say that nothing was created. For a caller, the PR URL is the l
 - **Never commit a file that was dirty before the run.**
 - **Never open a PR after a `stop`.** Red work does not go up for review.
 - **Never write branch names, commit messages or PR text here.** The three skills own them.
-- **Never bypass PR approval.** It stays in `create-pull-request`, also when a caller runs this skill.
 
 ## Examples
 
@@ -215,7 +214,7 @@ a rejected plan, say that nothing was created. For a caller, the PR URL is the l
 Input: `/ship-task popraw niedziałające linki w docs` on `main`
 Action: the session is renamed `Popraw linki w docs`. The plan, in Polish, lists the broken links, the files and the link check, and the user
 approves it. `create-branch` makes `docs/fix-broken-links` from `origin/main`. The links are fixed and
-checked, `create-commit` commits them, and the PR draft is shown for approval.
+checked, `create-commit` commits them, and `create-pull-request` opens the PR.
 
 **Example 2 — dirty tree**
 Input: `/ship-task add a CONTRIBUTING guide` with `src/app.ts` already edited

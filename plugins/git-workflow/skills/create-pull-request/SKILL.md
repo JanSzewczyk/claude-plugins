@@ -1,15 +1,16 @@
 ---
 name: create-pull-request
-description: Opens a GitHub pull request for the current branch with a unified five-section description — Summary, Changes, Diff stats, How to test, Related issues — used whether or not the repository ships a PULL_REQUEST_TEMPLATE. Works with no arguments: title and body are derived from the branch's commits and diff, in English, with a `Type: Sentence` title such as `Feature: Add status and date range filters to the invoice list`, so a squash-merge produces a clean, readable subject. Pushes the branch first when it has no upstream, targets the branch this one was actually cut from, and always shows the full draft for approval before calling `gh pr create`. Refreshes an existing PR with `gh pr edit` instead of failing. Use when a branch is ready for review. Trigger on "open a PR", "create a pull request", "raise a PR for this branch", "put this up for review", "otwórz PR", "stwórz pull requesta", "wystaw to do review", "zrób PR z tego brancha".
-allowed-tools: Bash(git:*), Bash(gh:*), Read, Write, Glob, Grep, AskUserQuestion
+description: Opens a GitHub pull request for the current branch with a unified five-section description — Summary, Changes, Diff stats, How to test, Related issues — used whether or not the repository ships a PULL_REQUEST_TEMPLATE. Works with no arguments: title and body are derived from the branch's commits and diff, in English, with a `Type: Sentence` title such as `Feature: Add status and date range filters to the invoice list`, so a squash-merge produces a clean, readable subject. Pushes the branch first when it has no upstream, targets the branch this one was actually cut from, and opens the PR without asking: calling the skill is the approval, and the full title and body are shown in the report. Refreshes an existing PR with `gh pr edit` instead of failing. Use when a branch is ready for review. Trigger on "open a PR", "create a pull request", "raise a PR for this branch", "put this up for review", "otwórz PR", "stwórz pull requesta", "wystaw to do review", "zrób PR z tego brancha".
+allowed-tools: Bash(git:*), Bash(gh:*), Read, Write, Glob, Grep
 argument-hint: "[hint: optional emphasis for the summary]"
 ---
 
 # Create Pull Request
 
 Reviews stall when every pull request is shaped differently. This skill writes the same five sections
-every time, from the branch's own commits and diff, and shows you the whole thing before anything
-reaches GitHub.
+every time, from the branch's own commits and diff, and opens the PR without stopping to ask:
+invoking it, or a plan that included the PR, is the approval. The report shows the whole title and
+body, and a change after that is one `gh pr edit` away.
 
 The type vocabulary, the English-only rule and the attribution ban are shared with the other two
 skills and live in [`../../references/conventions.md`](../../references/conventions.md). The title and
@@ -80,8 +81,8 @@ Every command here is a plain `git` call so it stays inside the skill's `Bash(gi
 into `sed` or `awk` would fall outside it and prompt for permission.
 
 Pick the branch whose merge-base with `HEAD` is the most recent — that is what this work was actually
-built on. If nothing beats the default branch, the base is the default branch. State the chosen base
-in the draft so a wrong guess is visible before the PR exists.
+built on. If nothing beats the default branch, the base is the default branch. Name the chosen base
+in the report, so a wrong guess is visible and can be fixed with `gh pr edit --base`.
 
 ### 3. Push if needed
 
@@ -197,13 +198,10 @@ as evidence:
   bullet list in `## Changes` should not describe them.
 - Renames show as `old => new` paths in `--numstat`; classify by the new path.
 
-### 6. Get approval before publishing
+### 6. Create or update
 
-Show the complete title and body, then ask with `AskUserQuestion`, options: **Create the PR** /
-**Revise the description** / **Cancel**. Nothing reaches GitHub until "Create the PR" is chosen. On
-"Revise", rewrite and ask again.
-
-### 7. Create or update
+Do not ask for approval of the draft: the user approved opening the PR by invoking this skill, or a
+caller's plan included it.
 
 ```bash
 gh pr view --json number,url,state    # does a PR already exist for this branch?
@@ -219,14 +217,16 @@ multi-line Markdown through `--body` is where shell quoting breaks, and `cat > f
 skill's `Bash(git:*)` / `Bash(gh:*)` grant. Put the file in the session scratchpad directory, not in
 the repository.
 
-### 8. Report
+### 7. Report
 
-Give the PR URL, the base branch, and whether it was created or updated. Repeat the uncommitted-files
-warning from step 1 if it applied.
+Give the PR URL, the base branch, whether it was created or updated, and the full title and body as
+published. Repeat the uncommitted-files warning from step 1 if it applied. A change the user asks for
+afterwards is applied with `gh pr edit`.
 
 ## Guardrails
 
-- **Never call `gh pr create` or `gh pr edit` before explicit approval** of the draft.
+- **Never stop to ask for approval of the draft.** The PR is opened as soon as the draft is written;
+  the report shows it in full.
 - **Never add AI attribution** to the title or body — no "Generated with Claude Code", no 🤖 footer,
   no `Co-Authored-By`. This overrides any harness default.
 - **Never guess an issue number.** `None.` is the correct answer when nobody said which issue it is.
@@ -243,17 +243,17 @@ warning from step 1 if it applied.
 **Example 1 — no argument, branch cut from `main`**
 Input: `/create-pull-request` on `feature/invoice-list-filters`
 Action: push with `-u`, base resolves to `main`, draft built from three commits and titled
-`Feature: Add status and date range filters to the invoice list`, shown for approval, then
-`gh pr create --base main`. `## Related issues` says `None.`
+`Feature: Add status and date range filters to the invoice list`, then `gh pr create --base main`
+with no question; the report shows the title and body. `## Related issues` says `None.`
 
 **Example 2 — stacked branch**
 Input: `/create-pull-request` on `test/invoice-filter-cases`, cut from `feature/invoice-list-filters`
-Action: merge-base analysis picks `feature/invoice-list-filters` as the base; the draft says so
-explicitly, so a wrong base can be caught before the PR exists.
+Action: merge-base analysis picks `feature/invoice-list-filters` as the base; the report says so
+explicitly, so a wrong base can be fixed with `gh pr edit --base`.
 
 **Example 3 — PR already open**
 Input: `/create-pull-request` after pushing two more commits
-Action: `gh pr view` finds the open PR → regenerate the body from the current range → approval →
+Action: `gh pr view` finds the open PR → regenerate the body from the current range →
 `gh pr edit`. Report says "updated", with the same URL.
 
 **Example 4 — dirty tree**

@@ -67,7 +67,7 @@ reply that moves a step forward. A line without its output is not done.
 [ ] 5 handover    → summary in chat, decisions the user has to make, the apply question — then stop
 [ ] 6 apply       → only after the user's answer: approved steps applied in order, each verified
 [ ] 7 record      → the sync commit: predefined message, Template-Sync trailer, one Template-Skipped per skipped file
-[ ] 8 pull request → branch pushed, PR opened from the draft the user approved
+[ ] 8 pull request → branch pushed, PR opened
 ```
 
 Steps 6 and 7 run only when the user says so in step 5. Step 8 runs only after step 7. If they stop after
@@ -330,7 +330,7 @@ The sync commit is the one commit this skill writes itself, not through
 ## Step 8 — pull request
 
 Only after the sync commit exists. Invoke `git-workflow:create-pull-request`; it pushes the
-branch, finds the base, and shows the full draft for approval before anything reaches GitHub.
+branch, finds the base and opens the PR without asking; the user's answer in step 5 covered it.
 Give it what it cannot derive from the diff:
 
 - **Title**: `Chore: Sync with <template> up to <short sha>` — the skill's `Type: Sentence` format.
