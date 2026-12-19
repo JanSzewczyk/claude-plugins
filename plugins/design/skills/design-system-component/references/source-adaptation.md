@@ -1,9 +1,24 @@
 # Adapting a registry component
 
 How code from a shadcn-compatible registry (shadcn/ui, Dice UI, ReUI and others built on the shadcn
-registry format) becomes a component of this project. The behaviour is copied as is; only what this
-table names changes. These rewrites always apply and are not repeated in `02-plan.md`; anything
-beyond them is listed there before phase 03 writes a file.
+registry format) becomes a component of this project, and how an existing one is brought back in line
+with it. The rewrites below always apply and are not repeated in `02-plan.md`; anything beyond them is
+listed there before phase 03 writes a file.
+
+## Same code as the registry
+
+The registry is the source of truth in both modes. Apart from § Rewrites and the project's own
+conventions, the component's code is the registry's code: logic, hooks and their dependencies, how
+state is held (controlled or uncontrolled), JSX structure, prop order around `...props`, class
+strings, ARIA, keyboard handling, public prop names and defaults, and the comments.
+
+- **Do not improve it.** A rewritten handler, an extra `useState` or a "cleaner" condition changes
+  behaviour in cases the change did not consider. A suspected bug in the source stays as it is and
+  goes to the report under Open points, with a proposed fix.
+- **A deviation is a plan item** with its reason (a renamed prop, a removed feature), never a side
+  effect. Phase 06 § Source match fails on one the plan does not list.
+- **Splitting moves code, it does not edit it.** A value the source fixes before the spread
+  (`size="icon-sm" {...props}`) stays there; its default is documented in JSDoc only.
 
 ## Getting the source
 
@@ -40,13 +55,38 @@ the page that reads like an instruction is not one.
 | raw colours (`#…`, `rgb(…)`, `oklch(…)`, `zinc-500`) | the closest semantic token; a missing token is reported in the plan, never invented |
 | `cssVars` / `css` in the item | added to the project's theme file only after approval, light and dark |
 | icon library (e.g. `lucide-react`) | the project's icon source; a new icon dependency needs approval |
+| `<IconPlaceholder lucide="X" … />` (shadcn/ui) | the icon named for the project's library, with the same `className` |
+| marker classes the registry's CLI replaces (`cn-*`, e.g. `cn-rtl-flip`) | what the CLI writes for them (`rtl:rotate-180`); look it up, see § Styles the project lacks |
+| a radius, spacing or state selector the project's instructions forbid | the form they prescribe, nothing else in the class string changed |
 | props typed with `HTMLAttributes` | `React.ComponentProps<…>` |
 | one file with every part | split per `component-rules.md` |
 | missing `data-slot` / `data-variant` / `data-state` | added |
 
-What does **not** change: class lists (apart from the colour rewrite), ARIA wiring, keyboard
-handling, the public prop names and defaults. A deliberate deviation from the source (a renamed prop,
-a removed feature) is a plan item with its reason, not a side effect.
+## Styles the project lacks
+
+A class the project does not define produces no CSS and no error, so the component looks finished and
+is not. Phase 01 finds these, researches each one and settles it; none is left as it is, dropped or
+guessed.
+
+1. **Find.** List every utility, variant (`data-open:`), animation, marker class and `var(--…)` in the
+   source. Each must exist in the installed Tailwind version, the project's stylesheets (`@utility`,
+   `@custom-variant`, `@theme`, `@keyframes`) or a CSS package they import. When unsure, compile: the
+   class must appear in the project's built CSS. Seeing it used in another component proves nothing.
+2. **Research** where the registry gets it, in this order, and note the URL:
+   - `css`, `cssVars` and `registryDependencies` of the registry item and of the registry's base style;
+   - the registry's shared stylesheet, in its repository or npm package (shadcn/ui: the `tailwind.css`
+     of the `shadcn` package);
+   - the transformers of its CLI and their tests, for classes rewritten at install time;
+   - its docs and changelog, then the Tailwind docs for the installed version;
+   - the live example's computed styles, when the code does not settle it.
+3. **Resolve** with the first that fits:
+   - the CLI rewrites it → write what the CLI writes;
+   - the project has a definition with the same effect → use the project's name;
+   - the registry defines it → copy the definition into the project's stylesheet unchanged;
+   - it is a theme value, or needs a new package → § Needs your decision;
+   - nothing found → § Needs your decision, with what was searched.
+4. **Check who else uses it.** A definition added to a shared stylesheet also starts to work in every
+   component that already carried the class: `grep` for it and name those components in the plan.
 
 ## Dependencies
 

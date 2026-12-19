@@ -6,13 +6,13 @@ project changes before `02-approved`.
 **Input:** `00-context.md`, `01-source.md`.
 
 Read [component-rules](../references/component-rules.md) and
-[source-adaptation](../references/source-adaptation.md) (§ Rewrites, § Dependencies) now.
+[source-adaptation](../references/source-adaptation.md) now.
 
 ## Write the plan
 
 The plan is what the user approves, so it holds only what they can say yes or no to. Leave out:
 
-- in add mode, the rewrites from source-adaptation § Rewrites — they always apply;
+- the rewrites from source-adaptation § Rewrites — they always apply;
 - empty sections — no "none" lines;
 - reasons longer than one clause, explanations of conventions, the source's description.
 
@@ -28,7 +28,10 @@ Sections, in this order, each only when it has an item:
    TabsList, TabsListProps`). Mark changed files in update mode `(changed)`.
 3. **Changes** — add mode: each deviation from the source's behaviour, with its reason. Update mode:
    each finding from `01-source.md` turned into a change; a finding kept as it is gets one line
-   with the reason. Public API additions go here (`+ size prop`).
+   with the reason. A difference from the registry is aligned with it by default; keeping one is a
+   deviation with a reason, and one the project's consumers rely on goes to § Needs your decision.
+   Public API additions go here (`+ size prop`), and each definition added to a stylesheet for a
+   missing class, with the other components it affects.
 4. **Story renames** (update) — `Default → Horizontal`.
 5. **Registration** — a barrel line or build entry the component does not have yet.
 
