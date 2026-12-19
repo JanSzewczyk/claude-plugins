@@ -12,7 +12,9 @@ Contents: Rules · Template (the full MDX page) · Writing the prose
 - **Self-contained.** No links to the source library, the primitive's docs, WAI-ARIA or anything
   outside the page. What a link would have explained is on the page: every prop, every key, every
   data attribute. No Installation or Credits section.
-- **The API comes from the code.** Props are shown with `<ArgTypes of={Part} />`, generated from the
+- **The API comes from the code.** A single element uses `<ArgTypes of={Component} />`. A composite uses one
+  `<ArgTypes of={ComponentStories} />`, which renders a tab per `subcomponents` entry of the meta;
+  `of={Part}` for a subcomponent renders "No docs found" in Storybook 11. Tables are generated from the
   component's types and JSDoc, so a changed prop changes the page. Descriptions and defaults live in
   the JSDoc (written in phase 03: every public prop gets a JSDoc comment, with `@default` when it has one), never in the MDX. Data attributes and keyboard tables are
   written by hand from the code and the phase-05 tests. A fact you cannot verify stays out.
@@ -105,14 +107,21 @@ Pass two values to select a range between a minimum and a maximum.
 
 ## API Reference
 
-### Slider
-
-The slider root. Renders a `span` and accepts all its props.
-
 <ArgTypes of={Slider} />
 
-{/* One subsection per exported part, in anatomy order: one sentence on the part and the element it
-    renders, then <ArgTypes of={Part} />. */}
+{/* Single component: the one table above. Composite: replace it with the block below. */}
+
+Pick a part's tab for its props.
+
+<ArgTypes of={SliderStories} />
+
+### SliderThumb
+
+A draggable handle. Renders a `span`.
+
+{/* Composite: every part in `subcomponents`, in anatomy order: one sentence on the part and the element
+    it renders, no `ArgTypes` under it. Rows of the root can repeat on other tabs; say which in the line
+    above the table. */}
 
 ### Data attributes
 
