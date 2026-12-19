@@ -9,6 +9,23 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.5.0 design] — 2026-12-19
+
+### Added
+
+- `design-system-component` diffs the finished component against the registry, function by function, before it runs the project's checks. A difference that is neither a project convention nor in the approved plan stops the run before the commit.
+- It researches every class, variant and token the project does not define: where the registry gets it, then how to resolve it. New tokens, new packages and anything it cannot trace are decisions in the plan.
+
+### Changed
+
+- The registry is the source of truth when adding and when updating: logic, state, markup, classes, ARIA and comments stay as in the registry. A suspected upstream bug goes to the report with a proposed fix instead of being changed.
+- `update` without a reference URL looks up the registry the component came from.
+- Stories start with every example from the docs page, one to one; own stories only add what those do not show.
+
+### Fixed
+
+- The docs template uses one `<ArgTypes>` table with a tab per part for composite components. Per-part tables render empty in Storybook 11.
+
 ## [1.4.0 design] — 2026-12-18
 
 ### Added
