@@ -98,7 +98,8 @@ themes keep working. State through data attributes (`data-[state=active]:…`,
   `Omit<PrimitiveProps, "min" | "max"> & { /** The lowest value. @default 0 */ min?: PrimitiveProps["min"]; … }`.
   Document the primitive's props a consumer sets (value, callbacks, behaviour flags), not the generic
   HTML ones. Defaults are set in the destructuring (`min = 0`) as well as in `@default`, so the table
-  shows them whichever docgen the project uses.
+  shows them whichever docgen the project uses. In a component with a registry source the code keeps the
+  source's form and only `@default` is added.
 
 **`*.constants.ts`** — SCREAMING_SNAKE_CASE: part display names used in error messages, key maps.
 

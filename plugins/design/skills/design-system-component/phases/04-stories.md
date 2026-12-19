@@ -11,8 +11,13 @@ to this file. The project's conventions from `00-context.md` override it where t
 
 ## 1. Decide what to show — before writing
 
-Start from the source's examples, then look at the component as someone who has never used it and
-must decide whether it fits their screen. Walk through:
+**The source's examples come first, one to one.** Every example on the docs page becomes a story with the
+same structure, content and props, through the same rewrites as the component; its code is in
+`01-examples/`. The docs page's main demo is the `Playground`. Leave one out only when the project lacks
+what it needs, and say so in `04-stories.md`.
+
+Then add only what those examples do not show. Look at the component as someone who has never used it
+and must decide whether it fits their screen:
 
 - **Variants and sizes** — every value of every CVA variant, side by side where that compares better
   than one story each.
@@ -24,9 +29,10 @@ must decide whether it fits their screen. Walk through:
 - **Real use** — one or two scenarios a consumer would build: inside a form with a label and
   validation message, in a list, in a toolbar, with async data.
 
-Drop what adds nothing (a story per size when one "Sizes" story compares them all). Write the list
-into `04-stories.md` before the code, marking each story `docs` (from the source) or `added` with the
-reason.
+Among the added stories, drop what adds nothing (a story per size when one "Sizes" story compares them
+all). In update mode, an existing story the docs page does not have stays only if it passes that test.
+Write the list into `04-stories.md` before the code, marking each story `docs` (from the source) or
+`added` with the reason.
 
 ## 2. Write the file
 
@@ -40,7 +46,7 @@ reason.
 - Name stories after the state or capability they show (`LineVariant`, `Controlled`, `WithForm`), never
   `Default`, `Basic`, `Example` or a behaviour (`ClickTest`).
 - Use `args` and `render(args)` when props drive the story, so controls work.
-- Realistic content (labels, data) instead of "Item 1" — the MDX page shows these stories.
+- Added stories: realistic content (labels, data) instead of "Item 1" — the MDX page shows them.
 - Update mode: apply the approved story renames and keep each story's tests attached to the renamed
   story.
 
