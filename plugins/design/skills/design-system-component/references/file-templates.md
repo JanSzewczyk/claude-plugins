@@ -136,11 +136,28 @@ import { buttonVariants } from "./button.styles";
 import { type ButtonSizeType, type ButtonVariantType } from "./button.types";
 
 export type ButtonProps = React.ComponentProps<"button"> & {
+  /**
+   * Visual weight of the button; use `default` for the main action of a view.
+   * @default "default"
+   */
   variant?: ButtonVariantType;
+  /**
+   * Height and padding of the button.
+   * @default "default"
+   */
   size?: ButtonSizeType;
+  /**
+   * Renders the child element (e.g. a link) with the button's styles instead of a `button`.
+   * @default false
+   */
   asChild?: boolean;
 };
 
+/**
+ * A clickable element that runs an action or, with `asChild`, styles a link.
+ *
+ * @summary Starts an action, such as submitting a form or opening a dialog.
+ */
 export function Button({ asChild = false, variant = "default", size = "default", className, ...props }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button";
 

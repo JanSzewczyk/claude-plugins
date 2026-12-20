@@ -20,7 +20,12 @@ Contents: Rules · Template (the full MDX page) · Writing the prose
   written by hand from the code and the phase-05 tests. A fact you cannot verify stays out.
 - **Section order is fixed:** title and description, Playground, When to use it, Usage, Anatomy,
   Examples, API Reference, Accessibility. A section with nothing true to say is dropped, never filled
-  with a placeholder.
+  with a placeholder — except the subtitle and When to use it, which every page has.
+- **Subtitle and When to use it feed the agent docs.** `<Subtitle>` is the description sentence from
+  the main component's JSDoc. When to use it lists situations, then `Use something else when:` with
+  each alternative named as a component this design system has. Tools that build docs for AI agents
+  copy this section as it is, so it stands on its own: no "see below", no reference to the page's
+  examples.
 - **Attaching.** File name = the stories file's base name, so the page takes the component's "Docs"
   entry. Add `"!autodocs"` to the meta's `tags` so no automatic page is generated as well. Import
   blocks from the package the project's MDX files use (e.g. `@storybook/addon-docs/blocks`).

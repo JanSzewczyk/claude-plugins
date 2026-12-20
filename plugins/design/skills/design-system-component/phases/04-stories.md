@@ -47,6 +47,8 @@ Write the list into `04-stories.md` before the code, marking each story `docs` (
   `Default`, `Basic`, `Example` or a behaviour (`ClickTest`).
 - Use `args` and `render(args)` when props drive the story, so controls work.
 - Added stories: realistic content (labels, data) instead of "Item 1" — the MDX page shows them.
+- Story code is what agents copy as an example: build it only from the design system's components and
+  semantic tokens, with no raw colours, palette classes or inline `style`.
 - Update mode: apply the approved story renames and keep each story's tests attached to the renamed
   story.
 

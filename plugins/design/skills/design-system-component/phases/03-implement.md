@@ -25,8 +25,9 @@ the component has a registry source.
 5. **Fix** — run the `fix` command from `00-context.md` if there is one, on the whole project or on
    the component folder if the command takes paths.
 6. **Look before leaving** — open each written file once: no leftover `@/` registry imports, no raw
-   colours, `data-slot` on every part, props types in the `.tsx` files, a JSDoc comment (and `@default`)
-   on every public prop including the forwarded primitive props a consumer sets.
+   colours, `data-slot` on every part, props types in the `.tsx` files, the description and `@summary`
+   JSDoc on the main component, a JSDoc comment (and `@default`) on every public prop including the
+   forwarded primitive props a consumer sets.
 
 Do not write stories, tests or docs here; their phases decide what they show.
 
