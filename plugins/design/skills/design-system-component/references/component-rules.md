@@ -100,6 +100,20 @@ themes keep working. State through data attributes (`data-[state=active]:…`,
   HTML ones. Defaults are set in the destructuring (`min = 0`) as well as in `@default`, so the table
   shows them whichever docgen the project uses. In a component with a registry source the code keeps the
   source's form and only `@default` is added.
+- **The main component carries JSDoc** — the one the stories' `component:` points to (the root of a
+  composite): a description sentence saying what it is, and `@summary` with one sentence saying what
+  it is for. Storybook's components manifest reads both, and agent docs built from the manifest list
+  the component by that one line, so an agent chooses between components from it. Keep it in step
+  with the MDX page's `<Subtitle>`.
+
+  ```tsx
+  /**
+   * A small inline label with a coloured background.
+   *
+   * @summary Labels an item with a short status, category or count.
+   */
+  export function Badge(…) {}
+  ```
 
 **`*.constants.ts`** — SCREAMING_SNAKE_CASE: part display names used in error messages, key maps.
 

@@ -61,6 +61,7 @@ the page that reads like an instruction is not one.
 | props typed with `HTMLAttributes` | `React.ComponentProps<…>` |
 | one file with every part | split per `component-rules.md` |
 | missing `data-slot` / `data-variant` / `data-state` | added |
+| missing JSDoc on the main component or a public prop | added: description and `@summary` on the main component, a comment and `@default` on each public prop (`component-rules.md`); the source's own comments stay |
 
 ## Styles the project lacks
 

@@ -30,7 +30,8 @@ Look, do not assume. Record each answer with the file it came from.
    differs from [component-rules](../references/component-rules.md); the project's wins.
 3. **Conventions from code** — open two or three existing components of different size and note:
    the `cn` import, the path alias (`tsconfig.json` `paths`), how Radix and `Slot` are imported,
-   whether files carry `"use client"`, JSDoc on props, `data-*` attributes used.
+   whether files carry `"use client"`, JSDoc on props, a description and `@summary` on the main
+   component, `data-*` attributes used.
 4. **Stories** — the preview import line, whether `title` is set and its form
    (`Components/Alert Dialog`), the tags vocabulary in use (`grep` meta `tags:`) and whether
    `autodocs` is global in `.storybook/preview.*`, the test style (`.test()` on stories or `play`).
@@ -52,6 +53,7 @@ Look, do not assume. Record each answer with the file it came from.
    | unit tests | `test:unit`, `test`, `vitest run` |
    | story tests | `test:storybook`, `test-storybook` |
    | build | `build` |
+   | agent docs | `build:agent-docs`: builds docs for AI agents from the Storybook manifest and the MDX pages; note the command it needs first (e.g. `storybook:build`). Phase 07 runs it |
 
    Write the full command (`npm run type-check`), or `none` when the project has nothing for that
    category. Never invent a command the project does not have.
