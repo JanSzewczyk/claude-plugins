@@ -1,7 +1,7 @@
 ---
 name: frontend-developer
-version: 1.0.0
-lastUpdated: 2026-12-18
+version: 1.0.1
+lastUpdated: 2026-12-21
 author: Szum Tech Team
 related-agents: [frontend-architect, frontend-tester, frontend-reviewer, performance-analyzer]
 description: >
