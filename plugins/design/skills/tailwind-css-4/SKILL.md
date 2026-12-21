@@ -152,15 +152,8 @@ This project uses `@szum-tech/design-system`:
 @source "../node_modules/@szum-tech/design-system";
 ```
 
-**Component Usage:**
-
-```tsx
-import { Button, Card } from "@szum-tech/design-system";
-
-// Components come pre-styled
-<Button variant="primary">Click me</Button>
-<Card className="p-6">Custom padding on card</Card>
-```
+Components, variants, tokens and typography come from the installed package's agent docs
+(`node_modules/@szum-tech/design-system/agent/`, 5.4.0+); see [design-system.md](./references/design-system.md).
 
 ## Common Patterns
 
