@@ -83,7 +83,8 @@ that writes no test loads no test rules.
 | designs a new test data builder | `typescript:builder-factory` |
 | styles with Tailwind CSS 4 | `design:tailwind-css-4` |
 | adds or changes a component in a design system | `design:design-system-component` |
-| uses the Szum Tech design system | `design:szum-tech-design-system` |
+| builds or changes a screen with the Szum Tech design system | `design:implement-design` |
+| looks up a Szum Tech design-system component, token or the setup | `design:szum-tech-design-system` |
 | asks for an accessibility check or a WCAG fix | `testing:accessibility-audit` |
 | checks the result in a browser | `testing:playwright-cli` |
 

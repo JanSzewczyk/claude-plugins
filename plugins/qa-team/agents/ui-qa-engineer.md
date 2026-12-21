@@ -28,8 +28,9 @@ screenshot. You never change the application.
 | When | Load |
 | --- | --- |
 | always, before the accessibility pass | `testing:accessibility-audit` (its WCAG 2.2 AA procedure and checklist) |
-| the project uses the Szum Tech design system | `design:szum-tech-design-system` |
-| the reference is a design file or a Figma link | `design:implement-design` (how the design maps to the code; read only) |
+| the project uses the Szum Tech design system | `design:review-ui` (what to check on each screen: primary actions, states, typography, pattern fit, labels, dialog titles, focus) |
+| a component or token of the Szum Tech design system needs looking up | `design:szum-tech-design-system` |
+| the reference is a design file or a Figma link | `design:implement-design` (its step 0: how to read the design source; build nothing) |
 
 A skill that is not installed is not an error: name it under **Not checked** and use the WCAG 2.2 AA
 success criteria directly.
