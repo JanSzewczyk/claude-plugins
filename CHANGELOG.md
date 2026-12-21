@@ -9,6 +9,24 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.7.0 design] — 2026-12-21
+
+### Added
+
+- `review-ui` reviews a screen built with `@szum-tech/design-system` for what lint cannot catch: one primary `Button` per view, loading, empty and error states, typography hierarchy, fit with the pattern, labels, dialog titles and focus. Read-only.
+- A PostToolUse hook runs `szum-ds check` on every `.tsx` file Claude writes in a project with the design system 5.4.0+. Errors go back to Claude to fix; warnings come back as context.
+- Quality evals: eight screens in a fixture app, with and without `ds:check`, including a trap that asks for a date picker the system lacks. `evals/QUALITY.md` explains how to run them.
+
+### Changed
+
+- `szum-tech-design-system` and `implement-design` read component knowledge from the installed package's `agent/` folder. `implement-design` looks at similar screens, picks a pattern, reads the component docs, builds with loading, empty and error states, runs `npm run ds:check` and reports the components used and the gaps. A missing component stops it; it never writes a substitute.
+- `szum-tech-design-system` covers lookup and setup; its CSS snippet imports `tailwindcss`.
+- `tailwind-css-4` points to the design system's agent docs instead of repeating component APIs.
+
+### Removed
+
+- The bundled component docs for design system 3.21: `szum-tech-design-system/references/components.md`, `implement-design/references/` and `VERSION`. Projects on a design system older than 5.4.0 get fallback rules and an upgrade proposal.
+
 ## [1.6.1 design] — 2026-12-21
 
 ### Changed
