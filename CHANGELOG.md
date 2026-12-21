@@ -9,6 +9,18 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.0.1 frontend-team] — 2026-12-21
+
+### Changed
+
+- `frontend-developer` 1.0.1 builds screens with the Szum Tech design system through `design:implement-design` and keeps `design:szum-tech-design-system` for looking up a component, a token or the setup.
+
+## [1.0.1 qa-team] — 2026-12-21
+
+### Changed
+
+- `ui-qa-engineer` 1.0.1 checks screens built with the Szum Tech design system against `design:review-ui` and looks components up with `design:szum-tech-design-system`; it reads a design source through step 0 of `design:implement-design`.
+
 ## [1.7.0 design] — 2026-12-21
 
 ### Added
