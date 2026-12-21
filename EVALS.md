@@ -55,6 +55,9 @@ Two kinds of case:
   not make them, and that is asserted rather than assumed. `plugins/react/evals/create-stories-portal-dialog/`
   grades a story file for a component whose dialog renders through a portal against the rules
   `create-stories` receives from `knowledge/`; run it before and after changing those rules.
+`plugins/design/evals/quality/` and `quality-no-lint/` build eight screens with `@szum-tech/design-system`, one of
+them a trap that asks for a component the system lacks; `verify-runs.mjs` adds the `tsc`, `ds:check` and
+consistency checks the harness cannot run. How to run them: `plugins/design/evals/QUALITY.md`.
 
 Every case is tagged `routing` or `outcome`; roughly a third are additionally tagged `smoke` — the
 cheap subset CI runs.
