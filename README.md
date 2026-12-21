@@ -315,7 +315,7 @@ What are you doing?
 │       Loaded for the stack and the task: drizzle-rules, builder-rules-ts (typescript); react-rules, component-test-rules,
 │       storybook-rules (react); nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules,
 │       setup-app-infrastructure (nextjs); firebase-firestore (firebase); tailwind-css-4, design-system-component,
-│       szum-tech-design-system (design)
+│       implement-design, szum-tech-design-system (design)
 │
 ├── Planning a feature's structure or data model
 │   ├── Agent: frontend-architect (frontend-team)
