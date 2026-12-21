@@ -45,8 +45,9 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 - **🚀 [run-frontend-task](./plugins/frontend-team/skills/run-frontend-task/)** — Runs one planned task (an SDD brief or task id) through developer, tester and reviewer agents for a Next.js app, with no questions
 - **🔐 [setup-app-infrastructure](./plugins/nextjs/skills/setup-app-infrastructure/)** — Adds T3 Env validation, LogLayer logging, ServiceError and retry, server action result types and cookie toasts to a Next.js project
 - **🎨 [design-system-component](./plugins/design/skills/design-system-component/)** — CVA-based component architecture following design system conventions
-- **🎨 [szum-tech-design-system](./plugins/design/skills/szum-tech-design-system/)** — Reference for `@szum-tech/design-system` — OKLCH tokens, Radix UI components, Tailwind CSS v4
-- **🧱 [implement-design](./plugins/design/skills/implement-design/)** — Inventory-first protocol for porting an external design (native Claude Design handoff, `/design-sync`'d project, mockup, screenshot, pasted JSX) onto DS components instead of reinventing them
+- **🎨 [szum-tech-design-system](./plugins/design/skills/szum-tech-design-system/)** — Lookup and setup for `@szum-tech/design-system`, read from the agent docs the installed package ships
+- **🧱 [implement-design](./plugins/design/skills/implement-design/)** — Builds a screen from `@szum-tech/design-system` components (spec, Claude Design handoff, mockup): pattern, component docs, loading/empty/error states, `ds:check`, a report of gaps
+- **🔍 [review-ui](./plugins/design/skills/review-ui/)** — Reviews a `@szum-tech/design-system` screen for what lint cannot catch: primary actions, states, typography, pattern fit, accessibility
 - **📦 [generate-feature-package](./plugins/nextjs/skills/generate-feature-package/)** — Scaffolds a new `features/<name>/` domain package with zone folders and barrel files following the feature-architecture spec
 - **📄 [devlogs](./plugins/nextjs/skills/devlogs/)** — Audits a LogLayer + Pino dev-session log (`tmp/app.log`) for missing context, sensitive-data leaks, and logging-rule violations
 - **📖 [create-stories](./plugins/react/skills/create-stories/)** — Create or update a component's Storybook stories with browser-rendered `.test()` interaction tests in CSF 4 format
@@ -115,7 +116,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-rules, drizzle-rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps | — | 7 | [README](./plugins/typescript/README.md) |
 | [**python**](./plugins/python/) | Python — API architecture guide, team conventions (Ruff, uv, typing, errors, logging, documentation, asyncio, security), pytest and FastAPI rules, and factory_boy test data rules | — | 6 | [README](./plugins/python/README.md) |
 | [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook stories and interaction tests, component test rules | — | 5 | [README](./plugins/react/README.md) |
-| [**design**](./plugins/design/) | Design system & styling — Szum-Tech design system, Tailwind CSS v4, design porting | — | 4 | [README](./plugins/design/README.md) |
+| [**design**](./plugins/design/) | Design system & styling — Szum-Tech design system, Tailwind CSS v4, building and reviewing screens | — | 5 | [README](./plugins/design/README.md) |
 | [**nextjs**](./plugins/nextjs/) | Next.js App Router — Next.js rules by topic, app setup, feature scaffolding, API tests, performance and Lighthouse audits | — | 10 | [README](./plugins/nextjs/README.md) |
 | [**firebase**](./plugins/firebase/) | Firebase Firestore patterns, migrations | — | 2 | [README](./plugins/firebase/README.md) |
 | [**frontend-team**](./plugins/frontend-team/) | Frontend team — architect, developer, tester, reviewer and performance agents for TypeScript, React and Next.js, the team flow and the SDD task flow | 5 | 2 | [README](./plugins/frontend-team/README.md) |
@@ -132,7 +133,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**github**](./plugins/github/) | GitHub repository administration — create a repository from your template or audit an existing one, every decision approved | — | 2 | [README](./plugins/github/README.md) |
 | [**writing**](./plugins/writing/) | Prose quality — write, edit or review messages, emails and posts: short, consistent, no AI-sounding filler | — | 1 | [README](./plugins/writing/README.md) |
 
-**Total: 12 agents · 62 skills**
+**Total: 12 agents · 63 skills**
 
 Technology plugins depend only downward, and installing one installs what it depends on. Team
 plugins sit on top of their stack and hold all the agents:
@@ -376,7 +377,9 @@ What are you doing?
 | --- | --- |
 | Build a whole feature with tests, review and QA | `/frontend-team` skill |
 | Build a React component | `frontend-developer` agent |
-| Build with @szum-tech/design-system | `/szum-tech-design-system` skill |
+| Build a screen with @szum-tech/design-system | `/implement-design` skill |
+| Review a @szum-tech/design-system screen | `/review-ui` skill |
+| Look up a @szum-tech/design-system component | `/szum-tech-design-system` skill |
 | Create a design system component | `/design-system-component` skill |
 | Scaffold a new feature package | `/generate-feature-package` skill |
 | Plan where a feature goes | `frontend-architect` agent |
@@ -436,7 +439,7 @@ claude-plugins/
     │   └── skills/                # 5 skills (react-19-compiler, create-stories, generated storybook-rules, component-test-rules, react-rules)
     ├── design/                    # Design system & styling
     │   ├── .claude-plugin/plugin.json
-    │   └── skills/                # 4 skills (szum-tech-design-system, tailwind-css-4, design-system-component, implement-design)
+    │   └── skills/                # 5 skills (szum-tech-design-system, tailwind-css-4, design-system-component, implement-design, review-ui)
     ├── nextjs/                    # Next.js full-stack development
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 10 skills (setup-app-infrastructure, generated nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules, api-test, …)

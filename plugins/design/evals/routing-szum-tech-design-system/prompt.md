@@ -9,4 +9,4 @@ timeout_seconds: 300
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Build the account settings page using our component library.
+Which component from our UI library should I use for a slide-out panel with filters, and what props does it take?

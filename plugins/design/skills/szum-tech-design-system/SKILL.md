@@ -1,244 +1,85 @@
 ---
 name: szum-tech-design-system
-description: >
-  Comprehensive reference for building UI with @szum-tech/design-system — a React component library
-  built on Tailwind CSS 4+ and Radix UI. Use this skill whenever working in a project that imports
-  from @szum-tech/design-system, when building or reviewing UI components, when choosing colors,
-  typography, or layout styles, or when deciding which component to use. NOT for adding or updating a
-  component inside the design system itself (design-system-component). Covers the full color palette (OKLCH semantic tokens),
-  all typography utility classes, every available component with its variants and props, animation
-  classes, icon imports, and the CVA-based styling system. Always use this skill when the user
-  asks about design tokens, Tailwind classes, or component APIs in the context of this library.
-allowed-tools: Read, Write, Edit, Glob, Grep
+description: "@szum-tech/design-system lookup and setup: which component fits a need, a component's props and variants, color tokens, typography utilities, radius, icons, imports and the Tailwind CSS 4 setup, read from the agent docs the installed package ships (React 19 + Tailwind CSS 4). Use in a project that depends on @szum-tech/design-system when the user asks what the library offers or how to use a part of it: 'which component should I use for…', 'what props does the Sheet take', 'which token for secondary text', 'set up the design system', 'jakiego komponentu użyć', 'jakie są tokeny kolorów'. NOT for building a screen (implement-design), reviewing one (review-ui) or adding a component to the design system itself (design-system-component)."
+allowed-tools: Read, Glob, Grep
 ---
 
-# @szum-tech/design-system — Complete Reference
+# @szum-tech/design-system — lookup and setup
 
-## Installation & Setup
+The installed package documents itself. Answer from it, never from memory: component APIs change between versions.
 
-```bash
-npm install tailwindcss @szum-tech/design-system
+## Where the knowledge is
+
+Find the package first (walk up from the working directory in a monorepo):
+
+```
+node_modules/@szum-tech/design-system/
+  package.json          # "version"
+  agent/index.md        # one line per component: what it is for, import path
+  agent/components/<name>.md   # when to use it and when not, API, examples, data-slot
+  agent/foundations.md  # tokens, typography, radius, spacing, states, icons
+  agent/patterns/       # form, list-page, detail-page, dashboard
 ```
 
-Consumer CSS file:
+`agent/` ships from version 5.4.0. Older versions: see [No agent/ folder](#no-agent-folder).
 
-```css
-@import "../../../../node_modules/tailwindcss/dist/lib.d.mts";
-@import "@szum-tech/design-system/tailwind/global.css";
+## Process
 
-@source "../node_modules/@szum-tech/design-system";
-```
+1. Read `agent/index.md`. Pick the component by its "Use it for" line, not by its name.
+2. Read `agent/components/<name>.md` for every component the answer names. Its "Use something else when" list
+   decides between close candidates (`Dialog` / `Sheet` / `AlertDialog`, `Select` / `ComboboxInput` / `RadioGroup`,
+   `Switch` / `Checkbox` / `Toggle`).
+3. Tokens, typography, radius, spacing or icons: read `agent/foundations.md`.
+4. A whole screen: name the file in `agent/patterns/` it follows, and hand the building to `implement-design`.
+5. Answer with the component, its import, the props or variants that matter, and the file you read it from.
+
+Nothing in `index.md` fits: say so and describe what is missing. Never invent a component (`Box`, `Stack`, `Text`,
+`Heading`, `DatePicker` do not exist unless `index.md` lists them).
 
 ## Imports
 
-```typescript
-// All components
-import { Button, Card, Badge } from "@szum-tech/design-system";
-
-// Individual component (tree-shaking)
-import { Button } from "@szum-tech/design-system/components/button";
-
-// Icons
-import {
-  GoogleLogoIcon,
-  Auth0LogoIcon,
-  XLogoIcon,
-} from "@szum-tech/design-system/icons";
-
-// Utilities
+```ts
+import { Button, Card } from "@szum-tech/design-system"; // components
+import { Button } from "@szum-tech/design-system/components/button"; // one component
+import { GoogleLogoIcon } from "@szum-tech/design-system/icons"; // brand logos; other icons from lucide-react
 import { cn } from "@szum-tech/design-system/utils";
-
-// Hooks
 import { useComposedRefs } from "@szum-tech/design-system/hooks";
 ```
 
-## Theme / Dark Mode
+Never import from `@szum-tech/design-system/dist/*`, `radix-ui` or `@radix-ui/*`.
 
-Dark mode is activated by adding `.dark` class to the root `<html>` element. All semantic color tokens automatically switch values.
+## Setup
 
----
-
-## Color Palette
-
-All colors are CSS Custom Properties in OKLCH color space, available as Tailwind classes.
-
-### Semantic Tokens
-
-| Token                                | Light                  | Dark                    | Usage                                      |
-| ------------------------------------ | ---------------------- | ----------------------- | ------------------------------------------ |
-| `background` / `foreground`          | white / near-black     | near-black / near-white | Page background and main text              |
-| `primary` / `primary-foreground`     | blue-600 / blue-50     | blue-600 / blue-50      | Brand color, primary actions               |
-| `secondary` / `secondary-foreground` | light gray / dark      | darker gray / white     | Secondary actions, subtle elements         |
-| `muted` / `muted-foreground`         | light gray / gray      | dark gray / mid-gray    | Disabled states, placeholders, subtle text |
-| `accent` / `accent-foreground`       | light gray / dark      | medium gray / white     | Hover states, highlighted items            |
-| `success` / `success-foreground`     | green-600 / green-50   | green-700 / green-50    | Success states                             |
-| `warning` / `warning-foreground`     | yellow-600 / yellow-50 | yellow-700 / yellow-50  | Warning states                             |
-| `error` / `error-foreground`         | red-600 / red-50       | red-700 / red-50        | Error/destructive states                   |
-| `border`                             | light gray             | white/10%               | Element borders                            |
-| `input`                              | light gray             | white/15%               | Form input borders                         |
-| `ring`                               | gray                   | mid-gray                | Focus ring color                           |
-| `card` / `card-foreground`           | white / near-black     | dark / white            | Card backgrounds                           |
-| `popover` / `popover-foreground`     | white / near-black     | medium dark / white     | Popover/dropdown backgrounds               |
-
-### Sidebar Tokens
-
-`sidebar`, `sidebar-foreground`, `sidebar-primary`, `sidebar-primary-foreground`, `sidebar-accent`, `sidebar-accent-foreground`, `sidebar-border`, `sidebar-ring`
-
-### Chart Tokens
-
-`chart-1` through `chart-5` — blue scale (300→800) for data visualization.
-
-### Using Colors in Tailwind
-
-```tsx
-// Background
-<div className="bg-primary text-primary-foreground" />
-<div className="bg-card text-card-foreground" />
-<div className="bg-muted text-muted-foreground" />
-<div className="bg-success/10 text-success border-success/20" />
-
-// Borders
-<div className="border border-border" />
-<div className="ring ring-ring/50" />
+```bash
+npm install @szum-tech/design-system   # peers: react, react-dom >= 19, tailwindcss >= 4
+npx szum-ds init                       # AGENTS.md block, CLAUDE.md import, Claude Code plugin, "ds:check" script
 ```
 
-### Border Radius
+Main CSS file:
 
-`--radius: 0.25rem` — components use `rounded` (0.25rem) by default.
+```css
+@import "tailwindcss";
+@import "@szum-tech/design-system/tailwind/global.css";
 
----
-
-## Typography
-
-### Fonts
-
-- `font-poppins` — primary sans-serif (headings, body)
-- `font-code` — JetBrains Mono monospace (code)
-
-### Typography Utility Classes
-
-These are custom `@utility` classes — use them directly in `className`.
-
-#### Display (hero text, landing pages)
-
-| Class             | Size (mobile → desktop) | Weight        | Use for         |
-| ----------------- | ----------------------- | ------------- | --------------- |
-| `text-display-xl` | 3rem → 4.5rem           | 800 extrabold | Hero headlines  |
-| `text-display-lg` | 2.5rem → 3.75rem        | 800 extrabold | Large hero text |
-| `text-display-md` | 2rem → 3rem             | 700 bold      | Section heroes  |
-| `text-display-sm` | 1.75rem → 2.25rem       | 700 bold      | Sub-heroes      |
-
-#### Headings
-
-| Class             | Size (mobile → desktop) | Weight       |
-| ----------------- | ----------------------- | ------------ |
-| `text-heading-h1` | 1.75rem → 2rem          | 700 bold     |
-| `text-heading-h2` | 1.375rem → 1.5rem       | 600 semibold |
-| `text-heading-h3` | 1.125rem → 1.25rem      | 600 semibold |
-| `text-heading-h4` | 1rem → 1.125rem         | 600 semibold |
-
-#### Body
-
-| Class               | Size            | Weight | Line height |
-| ------------------- | --------------- | ------ | ----------- |
-| `text-body-xl`      | 1.25rem (20px)  | 400    | 1.6 relaxed |
-| `text-body-lg`      | 1.125rem (18px) | 400    | 1.6 relaxed |
-| `text-body-default` | 1rem (16px)     | 400    | 1.6 relaxed |
-| `text-body-sm`      | 0.875rem (14px) | 400    | 1.5         |
-| `text-body-xs`      | 0.75rem (12px)  | 400    | 1.5         |
-
-#### Special Text
-
-| Class             | Description                                                                  |
-| ----------------- | ---------------------------------------------------------------------------- |
-| `text-lead`       | Large intro paragraph — `body-xl`, 1.7 line-height, `muted-foreground` color |
-| `text-mute`       | Secondary/subtle text — `body-sm`, `muted-foreground` color                  |
-| `text-small`      | Fine print — `body-xs`, `muted-foreground` color                             |
-| `text-code`       | Inline code — JetBrains Mono, `bg-muted`, rounded, `px-1.5 py-0.5`           |
-| `text-blockquote` | Quote block — left border `border-border`, `muted-foreground`, padded        |
-
-```tsx
-// Usage examples
-<h1 className="text-display-xl font-poppins">Hero Title</h1>
-<h2 className="text-heading-h2">Section Heading</h2>
-<p className="text-body-default">Regular body text</p>
-<p className="text-lead">Intro paragraph with subtle color</p>
-<span className="text-mute">Helper text</span>
-<code className="text-code">const x = 1</code>
+/* path from this CSS file to the package */
+@source "../node_modules/@szum-tech/design-system";
 ```
 
----
+Dark mode is the `.dark` class on `<html>`. `npm run ds:check` (`szum-ds check`) checks UI code against the rules in
+`foundations.md`.
 
-## Animations
+## No agent/ folder
 
-Custom Tailwind animation classes (defined in `animation.css`):
+The installed version is older than 5.4.0, or the package is missing.
 
-| Class                       | Effect                     | Use case                   |
-| --------------------------- | -------------------------- | -------------------------- |
-| `animate-slideDownAndFade`  | Fade in from above         | Tooltips opening downward  |
-| `animate-slideUpAndFade`    | Fade in from below         | Tooltips opening upward    |
-| `animate-slideLeftAndFade`  | Fade in from right         | Tooltips opening leftward  |
-| `animate-slideRightAndFade` | Fade in from left          | Tooltips opening rightward |
-| `animate-marquee`           | Horizontal infinite scroll | Marquee component          |
-| `animate-marquee-vertical`  | Vertical infinite scroll   | Vertical marquee           |
-| `animate-accordion-down`    | Expand accordion panel     | AccordionContent open      |
-| `animate-accordion-up`      | Collapse accordion panel   | AccordionContent close     |
-
----
-
-## Components
-
-For full component details, see `references/components.md`.
-
-### Quick Reference — All Components
-
-**Form components:** `Input`, `Textarea`, `Checkbox`, `RadioGroup`, `Select`, `Label`, `Field`, `FieldGroup`, `FieldSet`
-
-**Feedback & status:** `Alert`, `AlertDialog`, `Badge`, `BadgeOverflow`, `Status`, `Spinner`, `Toaster`
-
-**Layout & containers:** `Card`, `Separator`, `ScrollArea`, `Header`, `Masonry`
-
-**Navigation:** `Tabs`, `Accordion`, `Stepper`
-
-**Overlays:** `Dialog`, `Sheet`, `Tooltip`
-
-**Content display:** `Avatar`, `Item`, `Timeline`, `Empty`, `Progress`, `Carousel`, `ColorSwatch`, `Marquee`
-
-**Animated text:** `TypingText`, `WordRotate`, `CountingNumber`
-
-**Icons:** `GoogleLogoIcon`, `Auth0LogoIcon`, `XLogoIcon`
-
----
-
-## Core Patterns
-
-### cn() for class merging
-
-Always use `cn()` (combines clsx + tailwind-merge) when combining classes:
-
-```typescript
-import { cn } from "@szum-tech/design-system/utils";
-className={cn("base-classes", conditional && "extra-class", className)}
-```
-
-### asChild pattern (polymorphic rendering)
-
-Most interactive components support `asChild` via Radix UI Slot:
-
-```tsx
-<Button asChild>
-  <a href="/about">About</a>
-</Button>
-```
-
-### data-slot attributes
-
-Components expose `data-slot="component-name"` for CSS targeting and testing selectors.
-
-### CVA variants pattern
-
-Variants are typed via `VariantProps<typeof componentVariants>` — TypeScript autocompletes all valid values.
-
----
-
-Read `references/components.md` for the full API of every component with variants, props, and usage examples.
+- Not installed: stop and ask whether to install it.
+- Older: tell the user that `agent/` and `szum-ds check` arrive with 5.4.0 and propose
+  `npm install @szum-tech/design-system@latest` followed by `npx szum-ds init`. Until then:
+  - read the component's types in `node_modules/@szum-tech/design-system/dist/components/<name>/index.d.ts`;
+  - colors only from semantic tokens (`bg-background`, `text-foreground`, `bg-card`, `bg-primary`,
+    `text-muted-foreground`, `border-border`, `text-error`, `bg-success`, `bg-warning`…), never palette classes
+    (`bg-gray-100`, `bg-white`) or hex / `rgb()` / `oklch()`;
+  - text only through the typography utilities (`text-display-*`, `text-heading-h1`…`h4`, `text-body-*`,
+    `text-lead`, `text-mute`, `text-small`, `text-code`);
+  - plain `rounded`, `rounded-full` or `rounded-none`; no `rounded-sm`…`rounded-xl`;
+  - no native `button`, `input`, `select`, `textarea` or `dialog` when the system has the component.
