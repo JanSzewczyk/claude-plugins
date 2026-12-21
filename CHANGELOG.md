@@ -9,6 +9,18 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.6.0 design] — 2026-12-21
+
+### Added
+
+- `design-system-component` gives the main component a JSDoc description and `@summary`, and requires the subtitle and a "When to use it" section on every MDX page. Both reach the agent docs a design system builds from its Storybook manifest.
+- Phase 07 checks that the component has a summary in the Storybook components manifest and, when the project has an agent-docs command, runs it: a missing summary or a story left out as an example is fixed before the commit.
+
+### Changed
+
+- Adding missing JSDoc to a registry component is a standard rewrite, so the source match no longer counts it as a deviation.
+- Story code follows the design system's rules (no raw colours, palette classes or inline `style`), since agents copy it as examples.
+
 ## [1.5.0 design] — 2026-12-19
 
 ### Added
