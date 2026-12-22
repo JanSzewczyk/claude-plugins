@@ -9,6 +9,12 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.8.0 design] — 2026-12-22
+
+### Changed
+
+- `design-system-component` never marks a commit or pull request as a breaking change (no `!`, no `BREAKING CHANGE:` footer), also when it updates or rebuilds a component. An API change is described in the pull request in plain words. With semantic-release such a change ships as a minor or patch version.
+
 ## [1.0.1 frontend-team] — 2026-12-21
 
 ### Changed
