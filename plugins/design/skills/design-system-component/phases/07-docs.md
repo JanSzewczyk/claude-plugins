@@ -16,9 +16,9 @@ Read [docs-template](../references/docs-template.md) now.
    component fits and the design system's components to use instead (check they exist); the data attributes from the code
    (`grep data-` in the folder); the keyboard and ARIA facts from `01-source.md` § Accessibility,
    checked against the code and the phase-05 tests.
-2. **Write** — `<component>.mdx` following docs-template § Rules and § Template, and add
-   `"!autodocs"` to the stories meta's `tags`. Update mode: when an MDX page already exists, keep its hand-written prose that is still
-   true and fill the missing sections.
+2. **Write** — `<component>.mdx` following docs-template § Rules and § Template. Add no `autodocs`
+   or `!autodocs` tag, and remove an `"autodocs"` tag the stories meta already has. Update mode: when an
+   MDX page already exists, keep its hand-written prose that is still true and fill the missing sections.
 3. **Check** — run the project's story build or dev index if `00-context.md` found one (e.g.
    `storybook build --test` or the project's `storybook:build`), or the story tests again: a wrong
    `of` reference or a broken import fails there. Then the project's format command on the `.mdx`
@@ -43,7 +43,7 @@ Read [docs-template](../references/docs-template.md) now.
 ```markdown
 # Docs — <component>
 
-- File: <path>/<component>.mdx; autodocs disabled on the meta: yes
+- File: <path>/<component>.mdx
 - Check: <command> → exit 0
 - Summary in the manifest: yes; agent docs: <command> → exit 0, examples left out: none | not in the project
 

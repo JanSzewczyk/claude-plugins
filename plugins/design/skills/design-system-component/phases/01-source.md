@@ -45,7 +45,7 @@ it. Skip § Code.
 2. Read [component-rules](../references/component-rules.md) and compare the folder with it and with
    the project conventions from `00-context.md`. One finding per line with `file:line`.
 3. Stories: names that break the naming rule (`Default`, `Example`, `Basic`, behaviour-named such as
-   `InteractionTest`), repeated global tags, missing variants, a missing MDX page.
+   `InteractionTest`), an `"autodocs"` tag on the meta, missing variants, a missing MDX page.
 4. **Reference** — the given URL. Without one, the registry the code came from (its comments,
    `data-slot` names, `components.json`, the project's docs), recorded with the evidence. A component
    with no registry origin skips steps 5–6.

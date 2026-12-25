@@ -33,8 +33,7 @@ Look, do not assume. Record each answer with the file it came from.
    whether files carry `"use client"`, JSDoc on props, a description and `@summary` on the main
    component, `data-*` attributes used.
 4. **Stories** — the preview import line, whether `title` is set and its form
-   (`Components/Alert Dialog`), the tags vocabulary in use (`grep` meta `tags:`) and whether
-   `autodocs` is global in `.storybook/preview.*`, the test style (`.test()` on stories or `play`).
+   (`Components/Alert Dialog`), the test style (`.test()` on stories or `play`).
 5. **Barrel** — the components barrel the package exports (e.g. `src/components/index.tsx`) and the
    build entries (`tsup.config.ts`, `package.json` `exports`): globbed or listed by hand.
 6. **Package manager** — from the lockfile.
