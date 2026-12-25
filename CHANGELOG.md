@@ -9,6 +9,12 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.8.1 design] — 2026-12-25
+
+### Changed
+
+- `design-system-component` adds only the `"new"` tag, and only to a component it adds. It no longer adds `"!autodocs"`; when updating a component it removes an `"autodocs"` tag from the stories meta, because the MDX page is the component's docs.
+
 ## [1.8.0 design] — 2026-12-22
 
 ### Changed
