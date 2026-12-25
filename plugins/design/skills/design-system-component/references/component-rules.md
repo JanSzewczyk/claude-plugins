@@ -1,9 +1,7 @@
 # Component rules
 
 The target shape of a design-system component: React + TypeScript + Tailwind CSS + CVA, Radix UI
-where a primitive exists. The project's own CLAUDE.md (and the code it describes) wins over every
-rule here: phase 00 records each difference and the run follows the project. Code for each file type
-is in `file-templates.md`.
+where a primitive exists. Code for each file type is in `file-templates.md`.
 
 Contents: File structure · When to use which pattern · Rules by file type · Path aliases ·
 Registration · Accessibility

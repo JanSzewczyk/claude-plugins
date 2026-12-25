@@ -10,8 +10,7 @@ again.
 
 - `add <url>` → add mode; the component name comes from the URL's last path segment, kebab-case.
 - `add <name>` with no URL, or a request to build a new component → add mode **from a
-  description**: the user's description is the source. A registry with a component of that name is
-  offered in the plan as an alternative source, not asked about now.
+  description**: the user's description is the source.
 - `update <component> [<url>]` → update mode; the component must exist (found below).
 - A request in other words → infer the mode: fix, update or bring an existing component up to the
   conventions → update; add, port or build one → add (from the registry when one is named,
@@ -24,10 +23,10 @@ Look, do not assume. Record each answer with the file it came from.
 
 1. **Components folder** — the directory holding component folders that each have an `index.tsx`
    and a `*.stories.tsx` (e.g. `src/components/`). Several candidates → pick the one holding most
-   components and record the others; the plan lists the choice under § Needs your decision. In
-   update mode, the component's folder in it.
+   components and record the others. In update
+   mode, the component's folder in it.
 2. **Project instructions** — CLAUDE.md, AGENTS.md, CONTRIBUTING.md. Note every convention that
-   differs from [component-rules](../references/component-rules.md); the project's wins.
+   differs from [component-rules](../references/component-rules.md).
 3. **Conventions from code** — open two or three existing components of different size and note:
    the `cn` import, the path alias (`tsconfig.json` `paths`), how Radix and `Slot` are imported,
    whether files carry `"use client"`, JSDoc on props, a description and `@summary` on the main
