@@ -36,16 +36,17 @@ Write the list into `04-stories.md` before the code, marking each story `docs` (
 
 ## 2. Write the file
 
-- **`Playground` comes first**: an `args`-driven story with `render(args)` and every prop the
-  consumer sets often in `args`, so the MDX page shows it with its controls. It is the one story not
-  named after a state; the rest follow the naming rule below.
+- **`Playground` comes first**, with every prop the consumer sets often in `args`, so the MDX page
+  shows it with its controls.
+- Use `args` and `render(args)` whenever props drive a story, so controls work.
 - CSF 4 factories: `preview.meta` / `meta.story`, the preview import and `title` form from
   `00-context.md`, `subcomponents` for every part, `argTypes` for every variant and size prop.
-- The only tag to add is `"new"`, on the meta of a component this run adds (add mode). Never add
-  `autodocs`, `!autodocs` or any other tag; update mode adds none.
-- Name stories after the state or capability they show (`LineVariant`, `Controlled`, `WithForm`), never
-  `Default`, `Basic`, `Example` or a behaviour (`ClickTest`).
-- Use `args` and `render(args)` when props drive the story, so controls work.
+- The only tag to add is `"new"`, on the meta of a component this run adds (add mode); update mode
+  adds none. Never add `autodocs` or `!autodocs`, and remove an `"autodocs"` tag the meta already has:
+  the MDX page is the docs entry, and that tag beside it fails the Storybook index unless `autodocs` is
+  also global.
+- Name every other story after the state or capability it shows (`LineVariant`, `Controlled`,
+  `WithForm`), never `Default`, `Basic`, `Example` or a behaviour (`ClickTest`).
 - Added stories: realistic content (labels, data) instead of "Item 1" — the MDX page shows them.
 - Story code is what agents copy as an example: build it only from the design system's components and
   semantic tokens, with no raw colours, palette classes or inline `style`.

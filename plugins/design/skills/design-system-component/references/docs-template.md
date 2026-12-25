@@ -16,7 +16,7 @@ Contents: Rules · Template (the full MDX page) · Writing the prose
   `<ArgTypes of={ComponentStories} />`, which renders a tab per `subcomponents` entry of the meta;
   `of={Part}` for a subcomponent renders "No docs found" in Storybook 11. Tables are generated from the
   component's types and JSDoc, so a changed prop changes the page. Descriptions and defaults live in
-  the JSDoc (written in phase 03: every public prop gets a JSDoc comment, with `@default` when it has one), never in the MDX. Data attributes and keyboard tables are
+  the JSDoc, never in the MDX. Data attributes and keyboard tables are
   written by hand from the code and the phase-05 tests. A fact you cannot verify stays out.
 - **Section order is fixed:** title and description, Playground, When to use it, Usage, Anatomy,
   Examples, API Reference, Accessibility. A section with nothing true to say is dropped, never filled
@@ -27,8 +27,7 @@ Contents: Rules · Template (the full MDX page) · Writing the prose
   copy this section as it is, so it stands on its own: no "see below", no reference to the page's
   examples.
 - **Attaching.** File name = the stories file's base name, so the page takes the component's "Docs"
-  entry, also when `autodocs` is global. Add no `autodocs` or `!autodocs` tag: an `"autodocs"` tag
-  on the meta beside this page fails the Storybook index, unless it is also global. Import
+  entry, also when `autodocs` is global. Import
   blocks from the package the project's MDX files use (e.g. `@storybook/addon-docs/blocks`).
 - **Tables.** Markdown tables (`| --- |`) render only when the project's Storybook loads `remark-gfm`
   (look in `.storybook/main.*`). Without it, write `<table>` in JSX with `<code>` for inline code, as
@@ -182,5 +181,6 @@ The slider follows the WAI-ARIA slider pattern. Each thumb has `role="slider"` w
 - Descriptions say what the prop does for the user, not how it is typed ("Stops all interaction and
   dims the slider", not "Boolean disabled flag").
 - Code snippets import from the package name consumers use, never from the repository's alias.
-- A keyboard row or data attribute the code does not implement is a bug for phase 06, not a line for
-  the docs.
+- A keyboard row or data attribute the code does not implement is left off the page and reported
+  under Problems. With a registry source it is the source's bug; otherwise fix the code and run the
+  checks again.

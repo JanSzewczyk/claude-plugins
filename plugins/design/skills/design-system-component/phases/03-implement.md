@@ -5,7 +5,8 @@ registered, and `03-files.md` lists them. Stop if `02-approved` is missing.
 
 **Input:** `00-context.md`, `01-source.md` (+ `01-registry.json`), `02-plan.md`, `02-approved`.
 
-Read [file-templates](../references/file-templates.md) now, and
+Read [component-rules](../references/component-rules.md) and
+[file-templates](../references/file-templates.md) now, and
 [source-adaptation](../references/source-adaptation.md) § Same code as the registry and § Rewrites when
 the component has a registry source.
 
@@ -24,10 +25,8 @@ the component has a registry source.
 4. **Register** — add the barrel line (and a build entry when the build lists them by hand).
 5. **Fix** — run the `fix` command from `00-context.md` if there is one, on the whole project or on
    the component folder if the command takes paths.
-6. **Look before leaving** — open each written file once: no leftover `@/` registry imports, no raw
-   colours, `data-slot` on every part, props types in the `.tsx` files, the description and `@summary`
-   JSDoc on the main component, a JSDoc comment (and `@default`) on every public prop including the
-   forwarded primitive props a consumer sets.
+6. **Look before leaving** — open each written file once against component-rules § Rules by file
+   type and § Accessibility; no `@/` registry import is left.
 
 Do not write stories, tests or docs here; their phases decide what they show.
 

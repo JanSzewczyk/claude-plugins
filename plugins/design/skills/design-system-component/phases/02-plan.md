@@ -1,7 +1,6 @@
 # Phase 2 — Plan
 
-**Exit:** the plan approved by the user and `02-approved` written, or `02-cancelled`. Nothing in the
-project changes before `02-approved`.
+**Exit:** the plan approved by the user and `02-approved` written, or `02-cancelled`.
 
 **Input:** `00-context.md`, `01-source.md`.
 
@@ -16,12 +15,13 @@ The plan is what the user approves, so it holds only what they can say yes or no
 - empty sections — no "none" lines;
 - reasons longer than one clause, explanations of conventions, the source's description.
 
-Sections, in this order, each only when it has an item:
+Sections, in this order:
 
 1. **Needs your decision** — every item that breaks or adds to the published package: a removed or
    renamed export, prop or default (**BREAKING**, with its uses as `file:line`), a new npm package
    (with the install command), a new theme token, a missing registry dependency (options: port it
-   first, inline what is used, stop), and every open question from phases 00–01 (a gap in the
+   first, inline what is used, stop), for a component built from a description a registry component
+   of the same name as an alternative source, and every open question from phases 00–01 (a gap in the
    description, several candidate folders). Each item gives the options and marks one
    **recommended**: approving the plan approves that option.
 2. **Files** — the folder tree, one line per file: name and what it exports (`tabs-list.tsx —
@@ -48,18 +48,16 @@ Sections, in this order, each only when it has an item:
      source → redo phase 01 § Add mode first.
    - Stop → `02-cancelled` with the reason, then SKILL.md § Report.
 
-Never ask for approval with `AskUserQuestion`: its dialog hides the plan.
+Approval comes only from the user's answer, never assumed. Never ask for it with `AskUserQuestion`:
+its dialog hides the plan.
 
 **Without Plan Mode** (no tools, a subagent, or `EnterPlanMode` declined): the full plan is the
 turn's last message, followed by `Reply: approve, change <what>, or cancel.` End the turn. The user's
 reply is handled as above.
 
-Plan Mode may refuse writes outside the plan file; then write `02-plan.md` and `02-approved` right
-after approval.
-
 ## The artifact — `02-plan.md`
 
-Example (update mode); a section with no item is left out.
+Example (update mode):
 
 ```markdown
 # Plan — tabs (update)
