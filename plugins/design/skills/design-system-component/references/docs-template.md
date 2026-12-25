@@ -181,6 +181,6 @@ The slider follows the WAI-ARIA slider pattern. Each thumb has `role="slider"` w
 - Descriptions say what the prop does for the user, not how it is typed ("Stops all interaction and
   dims the slider", not "Boolean disabled flag").
 - Code snippets import from the package name consumers use, never from the repository's alias.
-- A keyboard row or data attribute the code does not implement is left off the page and reported
-  under Problems. With a registry source it is the source's bug; otherwise fix the code and run the
-  checks again.
+- A keyboard row or data attribute the code does not implement: with a registry source, leave it off
+  the page and report it under Open points (source-adaptation § Same code as the registry); without
+  one, fix the code and run the checks again.

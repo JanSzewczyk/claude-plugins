@@ -4,8 +4,8 @@
 `06-verify.md` holds each command with its exit code and the tail of its output. With a registry source, § Source match passed too.
 
 **Input:** `00-context.md` § Check commands. With a registry source also `01-registry.json`,
-`02-plan.md` and [source-adaptation](../references/source-adaptation.md) § Diffing against the registry
-and § Styles the project lacks.
+`02-plan.md` and [source-adaptation](../references/source-adaptation.md) § Diffing against the registry,
+§ Rewrites and § Styles the project lacks.
 
 ## Source match
 

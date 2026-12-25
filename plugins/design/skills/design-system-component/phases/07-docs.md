@@ -25,8 +25,8 @@ Read [docs-template](../references/docs-template.md) now.
    - **Index** — in `storybook-static/index.json` the component has exactly one docs entry, from the
      `.mdx`.
    - **Props** — in the source (or, with a browser tool such as `playwright-cli`, the built page's
-     ArgTypes tables) no prop of an exported part lacks a description or a default. Fix a missing one
-     in the component's JSDoc, not in the MDX, and rebuild.
+     ArgTypes tables) no prop of an exported part lacks a description, or `@default` when it has a
+     default. Fix a missing one in the component's JSDoc, not in the MDX, and rebuild.
    - **Manifest** — in `storybook-static/manifests/components.json`, when the project's Storybook writes
      one, the component has a description and a summary; fix a missing one in the JSDoc.
    - **Agent docs** — when `00-context.md` names the command, run it after the story build: the
