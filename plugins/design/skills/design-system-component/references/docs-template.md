@@ -27,7 +27,8 @@ Contents: Rules · Template (the full MDX page) · Writing the prose
   copy this section as it is, so it stands on its own: no "see below", no reference to the page's
   examples.
 - **Attaching.** File name = the stories file's base name, so the page takes the component's "Docs"
-  entry. Add `"!autodocs"` to the meta's `tags` so no automatic page is generated as well. Import
+  entry, also when `autodocs` is global. Add no `autodocs` or `!autodocs` tag: an `"autodocs"` tag
+  on the meta beside this page fails the Storybook index, unless it is also global. Import
   blocks from the package the project's MDX files use (e.g. `@storybook/addon-docs/blocks`).
 - **Tables.** Markdown tables (`| --- |`) render only when the project's Storybook loads `remark-gfm`
   (look in `.storybook/main.*`). Without it, write `<table>` in JSX with `<code>` for inline code, as

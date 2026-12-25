@@ -41,8 +41,8 @@ Write the list into `04-stories.md` before the code, marking each story `docs` (
   named after a state; the rest follow the naming rule below.
 - CSF 4 factories: `preview.meta` / `meta.story`, the preview import and `title` form from
   `00-context.md`, `subcomponents` for every part, `argTypes` for every variant and size prop.
-- Tags from the project's vocabulary only; do not repeat a tag that is global (e.g. `autodocs`). A new
-  component gets the project's "new" tag when it has one.
+- The only tag to add is `"new"`, on the meta of a component this run adds (add mode). Never add
+  `autodocs`, `!autodocs` or any other tag; update mode adds none.
 - Name stories after the state or capability they show (`LineVariant`, `Controlled`, `WithForm`), never
   `Default`, `Basic`, `Example` or a behaviour (`ClickTest`).
 - Use `args` and `render(args)` when props drive the story, so controls work.

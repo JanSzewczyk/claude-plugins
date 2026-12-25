@@ -37,8 +37,8 @@ only when **report** is done; the last three items are part of the run, not foll
 - **update `<component>` [`<reference-url>`]** — compare an existing component with the conventions
   and the registry it came from, and bring it back in line with both.
 
-Phase 00 infers the mode; it asks only when nothing names a component. Paths, aliases, scripts, story
-tags and conventions come from phase 00, never from assumptions.
+Phase 00 infers the mode; it asks only when nothing names a component. Paths, aliases, scripts and
+conventions come from phase 00, never from assumptions.
 
 ## Contract
 
