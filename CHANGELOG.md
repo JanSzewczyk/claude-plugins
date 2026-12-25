@@ -15,7 +15,7 @@ newest three versions of each plugin.
 
 - `design-system-component` adds only the `"new"` tag, and only to a component it adds. It no longer adds `"!autodocs"`; when updating a component it removes an `"autodocs"` tag from the stories meta, because the MDX page is the component's docs.
 - `design-system-component` states each rule once and each phase holds what it needs: phase 03 reads the component rules, update mode and verification share one registry diff method, the source match comes before the check commands, and the docs checks are a list.
-- A keyboard row or data attribute found missing while the docs page is written is left off the page and reported, instead of being sent back to the finished verify phase.
+- A keyboard row or data attribute found missing while the docs page is written no longer goes back to the finished verify phase: with a registry source it is left off the page and reported, otherwise the code is fixed and checked again.
 
 ## [1.8.0 design] — 2026-12-22
 
