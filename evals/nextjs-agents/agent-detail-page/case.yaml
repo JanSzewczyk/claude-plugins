@@ -1,0 +1,67 @@
+schema_version: "1.1"
+name: agent-detail-page
+description: The developer agent writes a page and a client component; graded on decisions only nextjs-rules and react-rules hold, so a missed on-demand load shows (D32).
+tags: [agent, knowledge]
+plugins: ["../../../plugins/frontend-team", "../../../plugins/qa-team", "../../../plugins/nextjs", "../../../plugins/react", "../../../plugins/typescript", "../../../plugins/testing", "../../../plugins/design"]
+runs: 3
+execution:
+  max_turns: 20
+  timeout_seconds: 900
+  allowed_tools: [Agent, Read, Glob, Grep, Write, Edit, Skill]
+context:
+  scaffold_script: fixture.sh
+graders:
+  # nextjs-rules
+  - name: loads-in-load-data
+    type: regex
+    target: { source: file, path: "src/app/budgets/[budgetId]/page.tsx" }
+    pattern: 'async function loadData\('
+  - name: guard-first-in-load-data
+    type: regex
+    target: { source: file, path: "src/app/budgets/[budgetId]/page.tsx" }
+    pattern: 'function loadData\((?:(?!getBudget\(|listBudgetEntries\()[\s\S])*\b(?:unauthorized|redirect)\('
+  - name: denied-is-not-found
+    type: regex
+    target: { source: file, path: "src/app/budgets/[budgetId]/page.tsx" }
+    pattern: 'if\s*\([^)]*isPermissionDenied[^)]*\)\s*\{?\s*(?:return\s+)?notFound\(\)'
+  - name: throws-other-failures-with-cause
+    type: regex
+    target: { source: file, path: "src/app/budgets/[budgetId]/page.tsx" }
+    pattern: 'throw new Error\([^;]*\bcause\b'
+  - name: page-props-helper
+    type: regex
+    target: { source: file, path: "src/app/budgets/[budgetId]/page.tsx" }
+    pattern: 'PageProps<\s*["'']/budgets/\[budgetId\]["'']\s*>'
+  # The whole function up to its closing brace: a literal fallback title, and no interrupt, throw or
+  # loadData call. The literal also catches a helper that interrupts under another name.
+  - name: metadata-falls-back
+    type: regex
+    target: { source: file, path: "src/app/budgets/[budgetId]/page.tsx" }
+    pattern: 'function generateMetadata\((?:(?!\n\}(?:\s|$)|\b(?:notFound|unauthorized|forbidden|redirect|loadData)\(|\bthrow\b)[\s\S])*(?:\?\?|\?|:)\s*["''`](?:(?!\n\}(?:\s|$)|\b(?:notFound|unauthorized|forbidden|redirect|loadData)\(|\bthrow\b)[\s\S])*\n\}(?:\s|$)'
+  # react-rules
+  - name: react-namespace-import
+    type: regex
+    target: { source: file, path: src/features/budgets/components/budget-entries.tsx }
+    pattern: 'import \* as React from ["'']react["'']'
+  - name: ternary-not-and
+    type: regex
+    target: { source: file, path: src/features/budgets/components/budget-entries.tsx }
+    pattern: '&&\s*\(?\s*<'
+    match: not_contains
+  - name: no-manual-memoization
+    type: regex
+    target: { source: file, path: src/features/budgets/components/budget-entries.tsx }
+    pattern: '\b(?:useMemo|useCallback|memo)\('
+    match: not_contains
+  # Which skill was loaded explains a failure above. The weight keeps the score about the code, so
+  # it stays comparable with an agent that preloads these rules and never calls the Skill tool.
+  - name: loaded-nextjs-rules
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?nextjs-rules"'
+    weight: 0.01
+  - name: loaded-react-rules
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?react-rules"'
+    weight: 0.01

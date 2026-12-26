@@ -100,7 +100,8 @@ for cases in this repo, which you can read.
 ## Agent knowledge cases
 
 `evals/nextjs-agents/` at the repo root holds cases that hand a task to `frontend-team:frontend-developer` and
-grade the file it writes against the team rules (env, server actions, logging). They measure what
+grade the files it writes against the team rules (env, server actions, logging, and in `agent-detail-page`
+a page with a client component). They measure what
 an agent's preloaded and on-demand knowledge skills change (D30), so they live outside any plugin:
 a case can load only plugins inside the directory the eval runs against, and nextjs needs react,
 typescript, testing and design loaded too. Run from `plugins/nextjs`, a case loads nextjs alone and
@@ -114,6 +115,19 @@ claude plugin eval . --eval-dir evals/nextjs-agents --runs 3 -j 3 --model sonnet
 ```
 
 The trace shows the subagent's tool calls too, including each `Skill` it loads.
+
+`agent-detail-page` grades decisions that only `nextjs-rules` and `react-rules` hold, so its score drops
+when the agent does not load them. To see what a missed load costs, run a control with the Skill tool
+removed:
+
+```bash
+claude plugin eval . --eval-dir evals/nextjs-agents --case agent-detail-page --runs 3 -j 3 \
+  --model sonnet --scaffold --ablation none --no-publish --allow-tools Write Edit --disallow-tools Skill
+```
+
+On 2026-12-26 (Sonnet, Claude Code 2.1.309) the code graders scored 1.00 with the rules (n=5) and 0.30
+in the control (n=3). Its two `loaded-*` graders count attempted `Skill` calls, so they pass in the control
+too, where every call returns an error; read them only in a normal run.
 
 ## The baseline arm
 
