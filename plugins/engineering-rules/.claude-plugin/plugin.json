@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "engineering-rules",
+  "displayName": "Engineering Rules",
+  "description": "Rules for changing and reviewing production code in any language — the team developer agents preload how to make a change, the reviewers how to judge one.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Szum Tech Team",
+    "email": "szum.tech@gmail.com",
+    "url": "https://github.com/JanSzewczyk"
+  },
+  "homepage": "https://github.com/JanSzewczyk/claude-plugins",
+  "license": "MIT",
+  "keywords": ["rules", "implementation", "code-review", "simplicity", "refactoring", "comments"],
+  "agents": [],
+  "skills": "./skills/"
+}
