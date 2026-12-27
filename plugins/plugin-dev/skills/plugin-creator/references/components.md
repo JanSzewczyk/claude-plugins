@@ -155,11 +155,15 @@ agent's report to the next, so each body has the same five parts:
 3. **Knowledge.** Preload (`skills:`) only the rules every run applies. Everything else goes in a
    trigger table (signal in the project or the task → skill to load with the Skill tool), so a
    developer who writes no tests never loads test rules. Rules in the project's `.claude/rules`
-   load on their own when a matching file is read: skip the skill they replace.
+   load on their own when a matching file is read: skip the skill they replace. An agent that
+   writes production code preloads the marketplace's implementation rules, and one that reviews code
+   its review rules, when the marketplace has them (szum-tech: `implementation-rules` and
+   `code-review-rules` in `engineering-rules`).
 4. **Procedure with a budget.** Ordered steps, one full run of the project's checks, a time limit
    that hands back partial work.
 5. **Hand-off.** **Rules loaded**, the result, files, commands with their summary lines, what was
-   not checked and **Proposals**. No "call X": the orchestrator routes.
+   not checked, **Follow-ups** (larger problems found and not started) and **Proposals**. No "call X":
+   the orchestrator routes.
 
 Keep the body under about 120 lines: rules live in skills, not in the agent. A read-only role
 (architect, reviewer, auditor) gets no `Write` or `Edit`.

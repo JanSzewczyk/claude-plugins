@@ -18,7 +18,7 @@
 
 This repository is a [Claude Code](https://claude.com/claude-code) marketplace — a curated collection of **skills** and **agents** that extend Claude Code with domain-specific knowledge for modern full-stack development. Install a plugin once and every project you open gets access to specialist assistants that know your stack's conventions, patterns, and pitfalls.
 
-Technology plugins are layered — a technology-agnostic **testing** core, the **typescript** and **python** language layers, then **react**, **nextjs** and **firebase** on top, with **design** for Tailwind CSS and the design system — so you install only the stack you work in, and a new technology is a new plugin. They hold the knowledge and procedures; the agents live in three team plugins on top: **frontend-team**, **python-team** and **qa-team**. Alongside them sit technology-agnostic plugins: repository maintenance, product management orchestration, AI tool integrations, Git workflow on GitHub, prose quality for messages and posts, and Claude Code plugin authoring itself. Each plugin ships with ready-to-use agents and slash-command skills that Claude Code picks up automatically.
+Technology plugins are layered — a technology-agnostic **testing** core, the **typescript** and **python** language layers, then **react**, **nextjs** and **firebase** on top, with **design** for Tailwind CSS and the design system — so you install only the stack you work in, and a new technology is a new plugin. They hold the knowledge and procedures; the agents live in three team plugins on top: **frontend-team**, **python-team** and **qa-team**, whose developers and reviewers share the **engineering-rules** for changing and judging code. Alongside them sit technology-agnostic plugins: repository maintenance, product management orchestration, AI tool integrations, Git workflow on GitHub, prose quality for messages and posts, and Claude Code plugin authoring itself. Each plugin ships with ready-to-use agents and slash-command skills that Claude Code picks up automatically.
 
 ## ✨ Features
 
@@ -119,6 +119,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**design**](./plugins/design/) | Design system & styling — Szum-Tech design system, Tailwind CSS v4, building and reviewing screens | — | 5 | [README](./plugins/design/README.md) |
 | [**nextjs**](./plugins/nextjs/) | Next.js App Router — Next.js rules by topic, app setup, feature scaffolding, API tests, performance and Lighthouse audits | — | 10 | [README](./plugins/nextjs/README.md) |
 | [**firebase**](./plugins/firebase/) | Firebase Firestore patterns, migrations | — | 2 | [README](./plugins/firebase/README.md) |
+| [**engineering-rules**](./plugins/engineering-rules/) | How to change and review production code in any language, preloaded by the developer and reviewer agents | — | 2 | [README](./plugins/engineering-rules/README.md) |
 | [**frontend-team**](./plugins/frontend-team/) | Frontend team — architect, developer, tester, reviewer and performance agents for TypeScript, React and Next.js, the team flow and the SDD task flow | 5 | 2 | [README](./plugins/frontend-team/README.md) |
 | [**python-team**](./plugins/python-team/) | Python API team — architect, developer, tester and reviewer agents for FastAPI, the team flow and the SDD task flow | 4 | 2 | [README](./plugins/python-team/README.md) |
 | [**qa-team**](./plugins/qa-team/) | QA team for any stack — black-box QA engineer and UI QA engineer (design, layout, WCAG 2.2 AA) | 2 | — | [README](./plugins/qa-team/README.md) |
@@ -133,7 +134,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**github**](./plugins/github/) | GitHub repository administration — create a repository from your template or audit an existing one, every decision approved | — | 2 | [README](./plugins/github/README.md) |
 | [**writing**](./plugins/writing/) | Prose quality — write, edit or review messages, emails and posts: short, consistent, no AI-sounding filler | — | 1 | [README](./plugins/writing/README.md) |
 
-**Total: 12 agents · 64 skills**
+**Total: 12 agents · 66 skills**
 
 Technology plugins depend only downward, and installing one installs what it depends on. Team
 plugins sit on top of their stack and hold all the agents:
@@ -145,6 +146,7 @@ testing  ←  typescript  ←  react  ←  nextjs  ←  firebase
    │                                    ↑
 qa-team  ←──────────────────────── frontend-team
 python  ←  python-team
+engineering-rules  ←  frontend-team, python-team
 ```
 
 ### Migrating to team plugins (D33)
@@ -311,7 +313,7 @@ What are you doing?
 │
 ├── Writing TypeScript / JavaScript: scripts, libraries, UI, server actions, API routes
 │   └── Agent: frontend-developer (frontend-team)
-│       Preloaded: typescript-rules
+│       Preloaded: implementation-rules (engineering-rules), typescript-rules
 │       Loaded for the stack and the task: drizzle-rules, builder-rules-ts (typescript); react-rules, ui-test-rules,
 │       component-test-rules, storybook-rules (react); nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules,
 │       setup-app-infrastructure (nextjs); firebase-firestore (firebase); tailwind-css-4, design-system-component,
@@ -446,6 +448,9 @@ claude-plugins/
     ├── firebase/                  # Firestore patterns & migrations
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 2 skills (firebase-firestore, db-migration)
+    ├── engineering-rules/         # How to change and review code, in any language
+    │   ├── .claude-plugin/plugin.json
+    │   └── skills/                # 2 generated skills (implementation-rules, code-review-rules)
     ├── frontend-team/             # Frontend agents and flows
     │   ├── .claude-plugin/plugin.json
     │   ├── agents/                # frontend-architect, frontend-developer, frontend-tester, frontend-reviewer, performance-analyzer

@@ -73,7 +73,8 @@ section", and for the tester and the reviewer which pass it is. Gates are in
    design and WCAG 2.2 AA. Their failures go to the developer once, as in step 4; then report. When
    the app cannot run, the step is `skipped` with the reason. Gate: QA.
 8. **Report.** Open with the reviewer's last verdict, quoted, and the QA results. Then defects and
-   findings fixed and open, decisions taken and waiting for the user, proposals (below), and what
+   findings fixed and open, decisions taken and waiting for the user, follow-ups (collected as in
+   [step-gates.md](../../references/step-gates.md)), proposals (below), and what
    was not checked, from every hand-off.
 
 A failed gate is resent once with what is missing; if it fails again, ask the user and do not run the

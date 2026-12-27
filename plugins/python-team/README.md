@@ -1,6 +1,6 @@
 # python-team
 
-Python API team — four agents for FastAPI services (an architect that decides how an API is structured, a developer that writes Python with its tests, a tester that tests an API from its contract, and a reviewer that checks the result against the rules) and the two flows that run them. The rules they apply come from [**python**](../python/), installed with this plugin.
+Python API team — four agents for FastAPI services (an architect that decides how an API is structured, a developer that writes Python with its tests, a tester that tests an API from its contract, and a reviewer that checks the result against the rules) and the two flows that run them. The rules they apply come from [**python**](../python/) and [**engineering-rules**](../engineering-rules/), installed with this plugin.
 
 ## Contents
 
@@ -8,10 +8,10 @@ Python API team — four agents for FastAPI services (an architect that decides 
 
 | Agent                    | Description                                                                                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **python-developer**     | Writes and fixes Python code and its pytest tests under the team rules (preloads `python-rules`, `python-project-rules`, `pytest-rules`; loads `fastapi-rules` for an API and `builder-rules` for test data), then runs Ruff, the type checker and the tests |
+| **python-developer**     | Writes and fixes Python code and its pytest tests under the team rules (preloads `implementation-rules`, `python-rules`, `python-project-rules`, `pytest-rules`; loads `fastapi-rules` for an API and `builder-rules` for test data), then runs Ruff, the type checker and the tests; replaces bad patterns in the functions and classes it edits and returns larger problems as follow-ups |
 | **python-architect** | Read-only: places a Python API as domain modules or hexagonal modules, recommends the smallest step and returns a layout plus a hand-off for the developer |
 | **python-tester**        | Writes black-box tests from the API contract: documented statuses, Schemathesis with no check excluded, parallel race tests proved by removing the guard, flakiness and branch coverage; reports defects as failing tests and fixes none |
-| **python-reviewer**      | Read-only: runs the project's checks, reviews the code against the team rules, reproduces each finding and returns a verdict with a numbered findings table and a hand-off per role |
+| **python-reviewer**      | Read-only: runs the project's checks, reviews the code against the team rules, reproduces each finding and returns a verdict with a numbered findings table, pre-existing problems and follow-ups apart from it, and a hand-off per role (preloads `code-review-rules` with the Python rules) |
 
 ### Team flow
 
@@ -54,7 +54,7 @@ rules in `references/` (prompts, gates, budgets, proposals).
 /plugin install python-team@szum-tech
 ```
 
-Installs **python** as a dependency.
+Installs **python** and **engineering-rules** as dependencies.
 
 ## Migration
 
@@ -64,9 +64,10 @@ Moved from **python** (D33): `python:python-api-architect` is `python-team:pytho
 
 | Problem | Solution |
 | --- | --- |
-| An agent reports a rule skill as not installed | Install **python** (`/plugin install python@szum-tech`); it is a dependency and normally installs itself |
+| An agent reports a rule skill as not installed | Install **python** or **engineering-rules** (`/plugin install python@szum-tech`); both are dependencies and normally install themselves |
 
 ## Related Plugins
 
+- [**engineering-rules**](../engineering-rules/) — how the developer approaches a change and how the reviewer judges one
 - [**python**](../python/) — the rules these agents apply
 - [**qa-team**](../qa-team/) — black-box QA of the running service

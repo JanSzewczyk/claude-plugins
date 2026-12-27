@@ -1,6 +1,6 @@
 # frontend-team
 
-Frontend team for TypeScript, React and Next.js — five agents (an architect, a developer, a tester, a reviewer and a performance analyzer) and the two flows that run them. Each agent preloads only `typescript-rules` and loads the React, Next.js, test, design and Firestore rules from the technology plugins when the project and the task need them, listing them under **Rules loaded**.
+Frontend team for TypeScript, React and Next.js — five agents (an architect, a developer, a tester, a reviewer and a performance analyzer) and the two flows that run them. The architect, developer, tester and reviewer preload `typescript-rules`, the developer also `implementation-rules` and the reviewer `code-review-rules` from [**engineering-rules**](../engineering-rules/). The agents load the React, Next.js, test, design and Firestore rules from the technology plugins when the project and the task need them, listing them under **Rules loaded**.
 
 ## Contents
 
@@ -9,9 +9,9 @@ Frontend team for TypeScript, React and Next.js — five agents (an architect, a
 | Agent | Description |
 | --- | --- |
 | **frontend-architect** | Read-only: places a feature in the app — folders, pages and layouts, server/client split, data loading and mutations, data model — and returns a layout, a checklist, a criteria-to-layer map and the open decisions with a recommendation |
-| **frontend-developer** | Implements any TypeScript or JavaScript change — scripts, libraries, React components, Next.js pages and server actions — with its tests and stories, then runs the project's checks. Loads the stack rules from `package.json` and the task rules from what it writes |
+| **frontend-developer** | Implements any TypeScript or JavaScript change — scripts, libraries, React components, Next.js pages and server actions — with its tests and stories, then runs the project's checks. Loads the stack rules from `package.json` and the task rules from what it writes. Replaces bad patterns in the functions and components it edits and returns larger problems as follow-ups |
 | **frontend-tester** | Writes independent tests from the acceptance criteria, or for existing code, at the cheapest layer that proves each case (Vitest, React Testing Library, Storybook, Playwright); reports defects as failing tests and fixes none |
-| **frontend-reviewer** | Read-only: runs the project's checks, reviews the diff against the rules it loads for the stack and the touched files, reproduces each finding and returns a verdict, a findings table and an `SDD: PASS/FAIL/SKIPPED` line |
+| **frontend-reviewer** | Read-only: runs the project's checks, reviews the diff against the rules it loads for the stack and the touched files, reproduces each finding and returns a verdict, a findings table, pre-existing problems and follow-ups apart from it, and an `SDD: PASS/FAIL/SKIPPED` line |
 | **performance-analyzer** | Read-only: measures bundle, rendering, data fetching and Web Vitals, and returns a baseline and a fix plan ranked by measured impact |
 
 ### Skills
@@ -31,7 +31,7 @@ from an empty context, has no write tools and reproduces each finding.
 /plugin install frontend-team@szum-tech
 ```
 
-Installs **nextjs**, **react**, **typescript**, **testing**, **design** and **qa-team**. For Firestore rules install **firebase** too; the agents load them when the project depends on `firebase`.
+Installs **engineering-rules**, **nextjs**, **react**, **typescript**, **testing**, **design** and **qa-team**. For Firestore rules install **firebase** too; the agents load them when the project depends on `firebase`.
 
 ## Usage
 
@@ -76,12 +76,13 @@ Moved and merged by D33:
 | Problem | Solution |
 | --- | --- |
 | **Rules loaded** misses `nextjs-rules` in a Next.js app | The agent read the wrong `package.json`; name the app's folder in the prompt |
-| An agent reports a rule skill as not installed | Install the technology plugin it names (`nextjs`, `react`, `firebase`) |
+| An agent reports a rule skill as not installed | Install the technology plugin it names (`nextjs`, `react`, `firebase`), or `engineering-rules` |
 | The QA step is `skipped` | The app has no dev or start script or its port is taken; give the start command and URL |
 | performance-analyzer shows wrong bundle sizes | Run `npm run build` first to generate fresh build output |
 
 ## Related Plugins
 
+- [**engineering-rules**](../engineering-rules/) — how the developer approaches a change and how the reviewer judges one
 - [**nextjs**](../nextjs/), [**react**](../react/), [**typescript**](../typescript/), [**design**](../design/) — the rules and procedures these agents load
 - [**qa-team**](../qa-team/) — `qa-engineer` and `ui-qa-engineer`, the QA step of the flow
 - [**firebase**](../firebase/) — Firestore rules, loaded when the project uses Firestore
