@@ -11,10 +11,11 @@ React development — the rules and procedures for building modern React 19 user
 | **react-rules**          | — (on demand)          | Generated background knowledge: React component and hook rules (namespace import, ternary rendering, keys, no manual memoization under the Compiler, hooks, context and hooks folders, stories) |
 | **react-19-compiler**    | `/react-19-compiler`   | Enable and verify the React Compiler, migrate a module off manual memoization, answer "is this useMemo still needed"                    |
 | **create-stories**       | `/create-stories`      | Create or update a component's `.stories.tsx` — Storybook check, CSF 4 stories per state, `.test()` interaction tests, mocking            |
+| **ui-test-rules**        | — (on demand)          | Generated background knowledge: the rules every UI test follows, loaded with `storybook-rules` or `component-test-rules` |
 | **storybook-rules**      | — (on demand)          | Generated background knowledge: the Storybook story and interaction-test rules, loaded by the frontend-team agents when they touch a story |
 | **component-test-rules** | — (on demand)          | Generated background knowledge: test strategy and React Testing Library, Vitest and MSW rules, loaded by the frontend-team agents when they touch a component test |
 
-`react-rules`, `storybook-rules`, `component-test-rules`, the `references/rules.md` file and the `BEGIN:knowledge` block in
+`react-rules`, `ui-test-rules`, `storybook-rules`, `component-test-rules`, the `references/rules.md` file and the `BEGIN:knowledge` block in
 `create-stories` are generated from `knowledge/` at the repo root. Edit the notes there and run the
 `knowledge-dev` build; never edit the generated files.
 
@@ -28,7 +29,7 @@ This also installs **typescript**, **testing** and **design**.
 
 ## Usage
 
-**Frontend work** — install [**frontend-team**](../frontend-team/): its agents detect React in the project and load `react-rules`, `component-test-rules` and `storybook-rules` from here; `frontend-tester` runs `create-stories` for a component's stories.
+**Frontend work** — install [**frontend-team**](../frontend-team/): its agents detect React in the project and load `react-rules`, `ui-test-rules`, `component-test-rules` and `storybook-rules` from here; `frontend-tester` runs `create-stories` for a component's stories.
 
 **Skills** — invoke directly:
 

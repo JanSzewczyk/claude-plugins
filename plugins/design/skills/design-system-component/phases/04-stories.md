@@ -6,8 +6,8 @@ uses these stories as the page's examples.
 
 **Input:** `00-context.md`, `01-source.md`, `02-plan.md`, the component's files.
 
-If the `storybook-rules` skill is available (`react:storybook-rules`), load it now; its rules apply
-to this file. The project's conventions from `00-context.md` override it where they differ.
+If the `storybook-rules` skill is available (`react:storybook-rules`, with `react:ui-test-rules`),
+load both now; their rules apply to this file. The project's conventions from `00-context.md` override it where they differ.
 
 ## 1. Decide what to show — before writing
 

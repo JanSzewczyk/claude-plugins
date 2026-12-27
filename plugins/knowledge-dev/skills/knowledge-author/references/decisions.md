@@ -447,9 +447,15 @@ The same holds for three other choices taken from the Kent C. Dodds guideline (2
 Strategy principles sit in `testing/strategy/principles/` rather than `testing/principles/`, because
 `storybook-rules` preloads whole and had 32 lines left of its budget.
 
-`component-test-rules` uses profile `compact`. At `lean` it came to 309 lines. `inline: critical` would
-have fitted, but it moves the high-impact rules out to a file agents may not be able to open
-(see Open questions), so the shorter Why is the smaller loss.
+**Superseded in part 2026-12-27.** The two targets shared 13 notes and stood at 298 and 296 of 300
+lines. The principles every UI test follows (`principles/testing/*`) moved to a third knowledge skill,
+`ui-test-rules`, loaded together with either of them, and `component-test-rules` went from `compact`
+back to `lean`. `typescript/testing-library/**` stays in both: in `ui-test-rules` its
+`canvas.queryByRole(...)` example sat apart from the portal rule, and stories asserted a dialog absent
+through `canvas`, which always passes (0 of 15 runs before the split, 3 of 15 with the note in the
+core, 0 of 15 with it back; `evals/nextjs-agents/agent-ui-tests`, Sonnet). Only `frontend-tester` was
+measured, not the developer or the reviewer. Lines after: `ui-test-rules` 93, `storybook-rules` 223,
+`component-test-rules` 243.
 
 **Why.** `screen` and `userEvent.setup()` are correct in React Testing Library and wrong in a story, where
 `canvas` and the `userEvent` parameter are the rule. Delivered together, the notes contradict each other.
@@ -665,6 +671,9 @@ the layouts apart. Run cost $1.80 → $1.94: loading a skill on demand adds a tu
 does not get cheaper; the saving is the smaller start for tasks that do not touch logging or env.
 In a smoke run the developer loaded `loglayer-rules` with the Skill tool unprompted. n=3 per case,
 so read it as "no regression", not as a gain.
+
+**Added 2026-12-27:** `ui-test-rules`, the topic the two test skills share ([D24](#d24-react-testing-library-rules-stay-apart-from-storybook-rules)).
+The tester loaded it in every run that had it (30 of 30).
 
 **Revisit when** the evals show an on-demand skill skipped on tasks that need it (preload it again),
 or another knowledge skill passes about 20 KB.

@@ -34,8 +34,8 @@ installed is not an error; name it under **Not checked**.
 | depends on `drizzle-orm` | `typescript:drizzle-rules` |
 | depends on `firebase` or `firebase-admin` and touches data access | `firebase:firebase-firestore` |
 | touches a server action or a form that calls one | `nextjs:nextjs-server-action-rules` |
-| touches a `*.test.tsx` component test | `react:component-test-rules` |
-| touches a `*.stories.tsx` file | `react:storybook-rules` |
+| touches a `*.test.tsx` component test | `react:ui-test-rules` and `react:component-test-rules` |
+| touches a `*.stories.tsx` file | `react:ui-test-rules` and `react:storybook-rules` |
 | touches a test builder or test data | `typescript:builder-rules-ts` |
 | touches logging | `nextjs:loglayer-rules` |
 | touches environment variables | `nextjs:env-rules` |
@@ -75,7 +75,7 @@ This file says *what you do, in what order, and what you return*.
      errors (`nextjs-rules`, `nextjs-server-action-rules`), logging (`loglayer-rules`), env access
      (`env-rules`).
    - *Tests*: each acceptance criterion proved at a sensible layer, assertions that can fail, no
-     mocking of the code under test, builders for data (`component-test-rules`, `storybook-rules`,
+     mocking of the code under test, builders for data (`ui-test-rules`, `component-test-rules`, `storybook-rules`,
      `builder-rules-ts`).
    - *Project*: the constitution's what-not-to-do list, generated files left untouched, no new
      dependency or version change without a word in the report.

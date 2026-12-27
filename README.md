@@ -115,7 +115,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**testing**](./plugins/testing/) | Technology-agnostic testing core — Playwright, DOM-based test generation, WCAG 2.2 AA accessibility audits | — | 3 | [README](./plugins/testing/README.md) |
 | [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-rules, drizzle-rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps | — | 7 | [README](./plugins/typescript/README.md) |
 | [**python**](./plugins/python/) | Python — API architecture guide, team conventions (Ruff, uv, typing, errors, logging, documentation, asyncio, security), pytest and FastAPI rules, and factory_boy test data rules | — | 6 | [README](./plugins/python/README.md) |
-| [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook stories and interaction tests, component test rules | — | 5 | [README](./plugins/react/README.md) |
+| [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook stories and interaction tests, UI and component test rules | — | 6 | [README](./plugins/react/README.md) |
 | [**design**](./plugins/design/) | Design system & styling — Szum-Tech design system, Tailwind CSS v4, building and reviewing screens | — | 5 | [README](./plugins/design/README.md) |
 | [**nextjs**](./plugins/nextjs/) | Next.js App Router — Next.js rules by topic, app setup, feature scaffolding, API tests, performance and Lighthouse audits | — | 10 | [README](./plugins/nextjs/README.md) |
 | [**firebase**](./plugins/firebase/) | Firebase Firestore patterns, migrations | — | 2 | [README](./plugins/firebase/README.md) |
@@ -133,7 +133,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**github**](./plugins/github/) | GitHub repository administration — create a repository from your template or audit an existing one, every decision approved | — | 2 | [README](./plugins/github/README.md) |
 | [**writing**](./plugins/writing/) | Prose quality — write, edit or review messages, emails and posts: short, consistent, no AI-sounding filler | — | 1 | [README](./plugins/writing/README.md) |
 
-**Total: 12 agents · 63 skills**
+**Total: 12 agents · 64 skills**
 
 Technology plugins depend only downward, and installing one installs what it depends on. Team
 plugins sit on top of their stack and hold all the agents:
@@ -312,8 +312,8 @@ What are you doing?
 ├── Writing TypeScript / JavaScript: scripts, libraries, UI, server actions, API routes
 │   └── Agent: frontend-developer (frontend-team)
 │       Preloaded: typescript-rules
-│       Loaded for the stack and the task: drizzle-rules, builder-rules-ts (typescript); react-rules, component-test-rules,
-│       storybook-rules (react); nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules,
+│       Loaded for the stack and the task: drizzle-rules, builder-rules-ts (typescript); react-rules, ui-test-rules,
+│       component-test-rules, storybook-rules (react); nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules,
 │       setup-app-infrastructure (nextjs); firebase-firestore (firebase); tailwind-css-4, design-system-component,
 │       implement-design, szum-tech-design-system (design)
 │
@@ -436,7 +436,7 @@ claude-plugins/
     │   └── skills/                # 6 skills (api-architecture-rules, generated builder-rules, python-rules, python-project-rules, pytest-rules, fastapi-rules)
     ├── react/                     # React 19 UI development
     │   ├── .claude-plugin/plugin.json
-    │   └── skills/                # 5 skills (react-19-compiler, create-stories, generated storybook-rules, component-test-rules, react-rules)
+    │   └── skills/                # 6 skills (react-19-compiler, create-stories, generated ui-test-rules, storybook-rules, component-test-rules, react-rules)
     ├── design/                    # Design system & styling
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 5 skills (szum-tech-design-system, tailwind-css-4, design-system-component, implement-design, review-ui)

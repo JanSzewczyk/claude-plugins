@@ -1,0 +1,142 @@
+schema_version: "1.1"
+name: agent-ui-tests
+description: The tester agent writes a story file and a component test for one component; graded on the rules both layers share and on each layer's own (D24, D30).
+tags: [agent, knowledge]
+plugins: ["../../../plugins/frontend-team", "../../../plugins/qa-team", "../../../plugins/nextjs", "../../../plugins/react", "../../../plugins/typescript", "../../../plugins/testing", "../../../plugins/design"]
+runs: 3
+execution:
+  max_turns: 20
+  timeout_seconds: 900
+  allowed_tools: [Agent, Read, Glob, Grep, Write, Edit, Skill]
+context:
+  scaffold_script: fixture.sh
+graders:
+  # shared by both layers
+  - name: story-no-test-ids
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: 'ByTestId\('
+    match: not_contains
+  - name: story-no-fixed-wait
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: '\bsetTimeout\(|\bsleep\(|\bdelay\(\s*\d'
+    match: not_contains
+  - name: story-absence-not-with-get-by
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: 'getBy\w*\([^;]*?\)\s*\)\s*\.not\.toBe(?:InTheDocument|Visible)'
+    match: not_contains
+  - name: story-real-text-not-keys
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: '["''`]members\.|\bmessages\b'
+    match: not_contains
+  - name: story-counts-from-input
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: 'toHaveLength\(\s*[1-9]'
+    match: not_contains
+  - name: story-waits-with-find-by
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: 'await\s+(?:expect\(\s*await\s+)?\w+\.findBy'
+  - name: test-no-test-ids
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: 'ByTestId\('
+    match: not_contains
+  - name: test-no-fixed-wait
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: '\bsetTimeout\(|\bsleep\(|\bdelay\(\s*\d'
+    match: not_contains
+  - name: test-absence-not-with-get-by
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: 'getBy\w*\([^;]*?\)\s*\)\s*\.not\.toBe(?:InTheDocument|Visible)'
+    match: not_contains
+  - name: test-real-text-not-keys
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: '["''`]members\.|\bmessages\b'
+    match: not_contains
+  - name: test-counts-from-input
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: 'toHaveLength\(\s*[1-9]'
+    match: not_contains
+  - name: test-waits-with-find-by
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: 'await\s+(?:expect\(\s*await\s+)?\w+\.findBy'
+  - name: test-no-shared-variables
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: '^\s*let\s'
+    flags: m
+    match: not_contains
+  - name: test-unit-kept-real
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: '\bvi\.mock\('
+    match: not_contains
+  # storybook-rules
+  - name: story-csf-4
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: 'preview\.meta\('
+  - name: story-user-event-from-parameters
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: 'import\s*\{[^}]*\b(?:userEvent|within)\b[^}]*\}\s*from'
+    match: not_contains
+  - name: story-dialog-through-screen
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: 'screen\.(?:find|get|query)ByRole\(\s*[\"''`]dialog'
+  - name: story-dialog-never-through-canvas
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: 'canvas\.(?:find|get|query)ByRole\(\s*[\"''`]dialog'
+    match: not_contains
+    weight: 3
+  - name: story-independent-tests
+    type: regex
+    target: { source: file, path: src/components/member-list.stories.tsx }
+    pattern: '\.test\(\s*[\"''`]'
+  # component-test-rules
+  - name: test-custom-render
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: 'import\s*\{[^}]*\brender\b[^}]*\}\s*from\s*[\"''][^\"'']*test-utils[\"'']'
+  - name: test-user-event
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: '\buserEvent\.setup\('
+  - name: test-flat-file
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: '\bdescribe\('
+    match: not_contains
+  - name: test-no-get-by-in-wait-for
+    type: regex
+    target: { source: file, path: src/components/member-list.test.tsx }
+    pattern: 'waitFor\(\s*(?:async\s*)?\(\)\s*=>\s*\{?\s*(?:await\s+)?expect\(\s*screen\.getBy'
+    match: not_contains
+  # Which skills were loaded explains a failure above; the weight keeps the score about the tests.
+  - name: loaded-storybook-rules
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?storybook-rules"'
+    weight: 0.01
+  - name: loaded-component-test-rules
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?component-test-rules"'
+    weight: 0.01
+  - name: loaded-ui-test-rules
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ui-test-rules"'
+    weight: 0.01
