@@ -22,12 +22,23 @@
     },
     {
       "kind": "knowledge-skill",
+      "skill": "plugins/react/skills/ui-test-rules",
+      "title": "UI test rules",
+      "description": "Team rules that every UI test follows, in a Storybook story or a React Testing Library component test: a test that can fail, no fixed sleeps, no flaky reruns, queries a user could make, expected values and setup. Load together with storybook-rules or component-test-rules when writing, fixing or reviewing a *.stories.tsx or *.test.tsx file. Background knowledge that agents preload; not a command.",
+      "intro": "Apply these rules to every story and component test you write or review, together with `storybook-rules` (stories) or `component-test-rules` (*.test.tsx). The first section is always in force; open a rule from the table when the task touches it.",
+      "include": ["principles/testing/*"],
+      "exclude": ["principles/testing/assert-the-resulting-state-not-the-calls-made", "principles/testing/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "principles/testing/name-a-test-after-the-behaviour-and-its-outcome", "principles/testing/keep-control-flow-out-of-tests"],
+      "where": { "languages": ["typescript"], "frameworks": ["react"] },
+      "inline": "high",
+      "profile": "lean"
+    },
+    {
+      "kind": "knowledge-skill",
       "skill": "plugins/react/skills/storybook-rules",
       "title": "Storybook rules",
-      "description": "Rules for writing Storybook stories and interaction tests for React components in CSF 4 factories: how to query, awaiting interactions, when to use .test() or play, portals, mocks, naming and file setup. Use when writing, fixing or reviewing a .stories.tsx file. Background knowledge that agents preload; not a command.",
-      "intro": "Apply these rules to every story file you write or review. The first section is always in force; open a rule from the table when the task touches it.",
-      "include": ["principles/testing/*", "typescript/testing-library/**", "typescript/react/testing-library/**", "typescript/storybook/**", "typescript/vue/storybook/**", "typescript/react/storybook/**", "principles/testing/storybook/use-csf-factories"],
-      "exclude": ["typescript/react/testing-library/**", "principles/testing/assert-the-resulting-state-not-the-calls-made", "principles/testing/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "principles/testing/name-a-test-after-the-behaviour-and-its-outcome", "principles/testing/keep-control-flow-out-of-tests"],
+      "description": "Rules for writing Storybook stories and interaction tests for React components in CSF 4 factories: how to query, awaiting interactions, when to use .test() or play, portals, mocks, naming and file setup. Use when writing, fixing or reviewing a .stories.tsx file; load ui-test-rules with it. Background knowledge that agents preload; not a command.",
+      "intro": "Apply these rules to every story file you write or review, together with `ui-test-rules`, which holds what every UI test follows. The first section is always in force; open a rule from the table when the task touches it.",
+      "include": ["typescript/testing-library/**", "typescript/storybook/**", "typescript/vue/storybook/**", "typescript/react/storybook/**", "principles/testing/storybook/use-csf-factories"],
       "where": { "languages": ["typescript"], "frameworks": ["react"] },
       "inline": "high",
       "profile": "lean"
@@ -36,13 +47,12 @@
       "kind": "knowledge-skill",
       "skill": "plugins/react/skills/component-test-rules",
       "title": "Component test rules (React Testing Library)",
-      "description": "Rules for testing React components with React Testing Library, Vitest and MSW, and for deciding what to test at which layer: rendering, queries, user-event, jest-dom, waitFor, act warnings, mocking the network, flat test files, custom hooks, coverage. Use when writing, fixing or reviewing a *.test.tsx component test or planning a test strategy. Background knowledge that agents preload; not a command.",
-      "intro": "Apply these rules to every component test you write or review, and to every test strategy you plan. Examples from shared notes may query through Storybook's `canvas`; in React Testing Library use `screen`. For story files, use the Storybook rules instead.",
-      "include": ["principles/testing/*", "principles/testing/strategy/**", "typescript/testing-library/**", "typescript/react/testing-library/**", "typescript/msw/**", "typescript/vitest/**"],
-      "exclude": ["principles/testing/assert-the-resulting-state-not-the-calls-made", "principles/testing/replace-an-unrunnable-dependency-with-a-contract-tested-fake", "principles/testing/name-a-test-after-the-behaviour-and-its-outcome", "principles/testing/keep-control-flow-out-of-tests"],
+      "description": "Rules for testing React components with React Testing Library, Vitest and MSW, and for deciding what to test at which layer: rendering, queries, user-event, jest-dom, waitFor, act warnings, mocking the network, flat test files, custom hooks, coverage. Use when writing, fixing or reviewing a *.test.tsx component test or planning a test strategy; load ui-test-rules with it. Background knowledge that agents preload; not a command.",
+      "intro": "Apply these rules to every component test you write or review, and to every test strategy you plan. Load `ui-test-rules` with them: it holds what every UI test follows. Some examples query through Storybook's `canvas`; in React Testing Library use `screen`. For story files, use the Storybook rules instead.",
+      "include": ["principles/testing/strategy/**", "typescript/testing-library/**", "typescript/react/testing-library/**", "typescript/msw/**", "typescript/vitest/**"],
       "where": { "languages": ["typescript"], "frameworks": ["react"] },
       "inline": "high",
-      "profile": "compact"
+      "profile": "lean"
     },
     {
       "kind": "knowledge-skill",

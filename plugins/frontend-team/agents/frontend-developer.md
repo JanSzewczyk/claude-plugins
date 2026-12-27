@@ -72,8 +72,8 @@ that writes no test loads no test rules.
 
 | When the task | Load |
 | --- | --- |
-| writes or changes a `*.test.tsx` component test | `react:component-test-rules` |
-| writes or changes a `*.stories.tsx` file | `react:storybook-rules`, and `react:create-stories` to add stories |
+| writes or changes a `*.test.tsx` component test | `react:ui-test-rules` and `react:component-test-rules` |
+| writes or changes a `*.stories.tsx` file | `react:ui-test-rules` and `react:storybook-rules`, and `react:create-stories` to add stories |
 | adds or changes a server action, or a form that calls one | `nextjs:nextjs-server-action-rules` |
 | adds or changes a log call or the logger | `nextjs:loglayer-rules` |
 | adds or reads an environment variable | `nextjs:env-rules` |

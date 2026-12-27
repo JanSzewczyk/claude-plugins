@@ -41,7 +41,7 @@ plugins/<plugin>/evals/
 Two kinds of case:
 
 - **Routing cases** — one per skill, in every plugin, except `user-invocable: false` knowledge
-  skills (`storybook-rules`, `builder-rules-ts`, `builder-rules`): agents preload them and no user
+  skills (`ui-test-rules`, `storybook-rules`, `builder-rules-ts`, `builder-rules`): agents preload them and no user
   request should route to them, so there is nothing to route. The prompt never names the skill, never
   quotes its description, and never says "use the X skill": it is the request a user would type
   before knowing the skill exists. The single grader is deterministic and free (`tool_used` on
@@ -115,6 +115,11 @@ claude plugin eval . --eval-dir evals/nextjs-agents --runs 3 -j 3 --model sonnet
 ```
 
 The trace shows the subagent's tool calls too, including each `Skill` it loads.
+
+`agent-ui-tests` hands `frontend-team:frontend-tester` one component and grades a story file and a
+component test, the two layers that `ui-test-rules` is shared by. Read it per grader, not by the mean:
+`story-dialog-never-through-canvas` is a test that always passes. On 2026-12-27 (Sonnet, n=15 each
+side of the `ui-test-rules` split, D24) the mean was 0.98 both times and neither side had that defect.
 
 `agent-detail-page` grades decisions that only `nextjs-rules` and `react-rules` hold, so its score drops
 when the agent does not load them. To see what a missed load costs, run a control with the Skill tool

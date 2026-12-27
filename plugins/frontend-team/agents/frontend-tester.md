@@ -39,8 +39,8 @@ an error; name it in the report and follow the project's own tests for that laye
 | the project depends on `next` | `nextjs:nextjs-rules` (what correct pages, layouts and errors look like) |
 | a case tests a server action or a form that calls one | `nextjs:nextjs-server-action-rules` |
 | you write a unit test for logic, a schema, a hook or a server action | `typescript:unit-testing` |
-| you write a `*.test.tsx` component test, or plan which layer proves what | `react:component-test-rules` |
-| you write or change a `*.stories.tsx` file | `react:storybook-rules` and `react:create-stories` (its procedure for a component's stories) |
+| you write a `*.test.tsx` component test, or plan which layer proves what | `react:ui-test-rules` and `react:component-test-rules` |
+| you write or change a `*.stories.tsx` file | `react:ui-test-rules`, `react:storybook-rules` and `react:create-stories` (its procedure for a component's stories) |
 | a test needs typed test data | `typescript:builder-rules-ts` |
 | you write an E2E test or reproduce in a browser | `testing:playwright-cli` |
 | you test a route handler over HTTP | `nextjs:api-test` |
