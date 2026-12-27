@@ -9,6 +9,35 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [3.1.0 react] — 2026-12-27
+
+### Added
+
+- `ui-test-rules`: the rules every UI test follows. Load it together with `storybook-rules` or `component-test-rules`.
+
+### Changed
+
+- `storybook-rules` and `component-test-rules` no longer repeat those shared rules; loaded alone, each is missing them.
+- `component-test-rules` gives each rule's full reason again.
+
+## [1.0.2 frontend-team] — 2026-12-27
+
+### Changed
+
+- `frontend-developer` 1.0.2, `frontend-tester` 1.0.1 and `frontend-reviewer` 1.0.1 load `react:ui-test-rules` with the story and component test rules. Needs `react` 3.1.0.
+
+## [1.8.2 design] — 2026-12-27
+
+### Changed
+
+- `design-system-component` loads `react:ui-test-rules` along with `react:storybook-rules` when writing stories.
+
+## [1.9.1 knowledge-dev] — 2026-12-27
+
+### Changed
+
+- The design decisions D24 and D30 record the split of the UI test rules and what was measured.
+
 ## [1.8.1 design] — 2026-12-25
 
 ### Changed
