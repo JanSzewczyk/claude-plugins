@@ -123,6 +123,18 @@
       ]
     },
     {
+      "name": "engineering-rules",
+      "source": "./plugins/engineering-rules",
+      "description": "Rules for changing and reviewing production code in any language, preloaded by the team developer and reviewer agents",
+      "author": {
+        "name": "Szum Tech Team",
+        "email": "szum.tech@gmail.com",
+        "url": "https://github.com/JanSzewczyk"
+      },
+      "homepage": "https://github.com/JanSzewczyk/claude-plugins",
+      "license": "MIT"
+    },
+    {
       "name": "frontend-team",
       "source": "./plugins/frontend-team",
       "description": "Frontend team for TypeScript, React and Next.js — architect, developer, tester, reviewer and performance agents, the full team flow and the SDD task flow",

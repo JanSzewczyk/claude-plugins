@@ -373,6 +373,26 @@
       "skill": "plugins/nextjs/skills/devlogs",
       "include": ["typescript/loglayer/**", "principles/logging/**"],
       "where": { "languages": ["typescript"] }
+    },
+    {
+      "kind": "knowledge-skill",
+      "skill": "plugins/engineering-rules/skills/implementation-rules",
+      "title": "Implementation rules",
+      "description": "Team rules for making a change in production code, in any language: list what the change reaches first, reuse before writing, take the simplest option that fully works, improve bad patterns in the unit you edit, return larger problems as follow-ups, never drop a safeguard, fix a bug at its cause, keep comments to a minimum. Use when writing, changing or fixing code. Background knowledge that agents preload; not a command.",
+      "intro": "Apply these rules to every change you make in production code, in any language. They say how to approach the change; the language and framework rules say how the code looks.",
+      "include": ["principles/conventions/**", "principles/implementation/**"],
+      "inline": "medium",
+      "profile": "lean"
+    },
+    {
+      "kind": "knowledge-skill",
+      "skill": "plugins/engineering-rules/skills/code-review-rules",
+      "title": "Code review rules",
+      "description": "Team rules for reviewing a code change, in any language: read past the diff, prove every finding with a checked case or a quoted rule, judge new code by its defect and not by its neighbours, report code that need not exist and superfluous comments, keep pre-existing problems apart, return larger problems as follow-ups, propose the smallest fix. Use when reviewing a diff, a branch or a pull request. Background knowledge that agents preload; not a command.",
+      "intro": "Apply these rules to every code review, in any language. They say how to look and what a finding has to prove; the language and framework rules say what the code should look like.",
+      "include": ["principles/conventions/**", "principles/review/**", "principles/implementation/keep-the-guards-of-moved-code", "principles/implementation/return-a-larger-problem-as-a-follow-up"],
+      "inline": "medium",
+      "profile": "lean"
     }
   ]
 }
