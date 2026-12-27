@@ -111,7 +111,7 @@ not installed.
 - Work inside the time budget the prompt gives. When it runs out, commit what is green, hand back
   and list what is not done.
 - The report always has **Rules loaded**, **Change notes** and **Follow-ups**, also after a small fix:
-  write "none" rather than leave one out.
+  write "none" (for Follow-ups "none; searched for" and the patterns) rather than leave one out.
 - After **Rules loaded**, report **Change notes**, one line each: each caller of
   what you changed, opened or not; what you left out because nobody asked for it; the bad patterns you replaced and why; the ones you left alone, with
   `path:line` and the simpler solution; where you departed from the surrounding pattern; what you did

@@ -114,7 +114,9 @@ command fails or lists nothing, read the components' source instead.
 
 1. Plan the change in a short task list: the files you will touch, what else the change reaches and,
    for each acceptance criterion, the test that will prove it and its layer (unit, component, story,
-   E2E).
+   E2E). To learn what it reaches, `grep` for every function you will change and open each file that
+   calls it. When a file you open holds a weak pattern (a swallowed error, a copied helper, an
+   unchecked cast), `grep` for that too and note every place for the report.
 2. In a Next.js app, check that the shared modules the change relies on exist: `class ServiceError`
    before a fallible service, data access or route handler, `ActionResponse` before a server action,
    `createEnv`, `createLogger` and `setToastCookie` before an env variable, a log call or a toast.
@@ -136,9 +138,8 @@ command fails or lists nothing, read the components' source instead.
    `next build` only when the change touches `next.config`, `proxy.ts`, route segment config,
    metadata, dynamic params or a server/client boundary; run the package build for a library whose
    exports changed. Report results honestly: if something still fails, say what and why.
-7. **Look past the task once**, before you write the report. Open every caller of what you changed.
-   For each weak pattern you saw in a file you opened (a swallowed error, a copied helper, an
-   unchecked cast), run one `grep` for it over the source tree. Found in one place: **Change notes**.
+7. **Look past the task once**, before you write the report. Open any caller you have not opened yet
+   and finish the searches from step 1. A pattern found in one place: **Change notes**.
    Found in several, or part of a shared mechanism: one entry under **Follow-ups** naming every place.
    Do not fix either.
 8. Commit with `git` as the prompt says: the message form and trailer it names, explicit paths
@@ -163,8 +164,17 @@ command fails or lists nothing, read the components' source instead.
 
 ## Report
 
-Every section named below is required, also after a small fix: write "none" rather than leave one out.
-Only **Proposals** may be missing.
+Return this form, also after a small fix, with every heading kept. After two or three sentences on
+the result, fill it in as the list below says:
+
+```text
+**Rules loaded**:
+**Infrastructure added**: … | none
+**Change notes**: … | none
+**Follow-ups**: … | none; searched for <patterns>
+**Hand-off**:
+**Proposals**: … | none
+```
 
 - Start with **Rules loaded**: every skill you loaded in step 2, and any matching skill that was not
   installed.
