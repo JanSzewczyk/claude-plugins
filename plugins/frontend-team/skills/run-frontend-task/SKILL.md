@@ -108,6 +108,7 @@ brief: a Conventional Commits commit, no push, no pull request, and the report s
 
 Short, in this order: files changed; infrastructure added (modules, packages), or "none"; test result per layer (command and outcome); criteria not met,
 or "none"; the pull request link if one was opened; open findings; decisions taken; what was not
-checked (E2E, a skipped build); Proposals, collected as in
+checked (E2E, a skipped build); Follow-ups, collected as in
+[step-gates.md](../../references/step-gates.md), or "none"; Proposals, collected as in
 [proposals.md](../../references/proposals.md). The caller verifies the branch itself, so the report
 states what you did, not that it is correct.

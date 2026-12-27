@@ -105,10 +105,11 @@ tester's files and Result line only.
    reviewer its path as the project, so the tester's red tests and half-written files never reach
    it. Remove the worktree when it is done. The reviewer then has no tester files; its second pass
    covers everything since the build commit, tests included.
-6. **Fix again.** Gate: Fix again. 🔵 findings go to the report and the pull request as follow-ups,
+6. **Fix again.** Gate: Fix again. 🔵 findings go to the report and the pull request as open findings,
    and are fixed only when the user asks. After this second review stop and report.
 7. **Report.** Open with the reviewer's last verdict, quoted. Then the defects and findings fixed
-   and open, the decisions waiting for the user, the proposals (below) and what was not checked,
+   and open, the decisions waiting for the user, the follow-ups (collected as in
+   [step-gates.md](../../references/step-gates.md)), the proposals (below) and what was not checked,
    taken from every agent's hand-off.
 
 A failed gate is resent once with what is missing; if it fails again, ask the user and do not run

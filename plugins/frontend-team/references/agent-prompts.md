@@ -13,7 +13,7 @@ Every prompt carries:
   path and pastes the Result line and the tables the agent acts on;
 - a time budget: "about 25 minutes; hand back what you have, with what is not done under Not
   checked, rather than overrun";
-- "end with your hand-off and a Proposals section";
+- "end with your hand-off, a Follow-ups section (or none) and a Proposals section";
 - for the tester and the reviewer, which pass it is (first, second). An agent that is not told
   counts the rounds itself and stops one early.
 

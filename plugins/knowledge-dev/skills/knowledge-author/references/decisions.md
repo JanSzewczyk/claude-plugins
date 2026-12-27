@@ -45,6 +45,7 @@ Storybook skill; it has since become `create-stories`.
 - [D31 An outside source becomes a reviewed guideline first, then notes](#d31-an-outside-source-becomes-a-reviewed-guideline-first-then-notes)
 - [D32 One developer agent per language; stack rules load on demand](#d32-one-developer-agent-per-language-stack-rules-load-on-demand)
 - [D33 Team plugins hold the roles; technology plugins hold knowledge](#d33-team-plugins-hold-the-roles-technology-plugins-hold-knowledge)
+- [D34 How to change and review code is its own plugin, preloaded by role](#d34-how-to-change-and-review-code-is-its-own-plugin-preloaded-by-role)
 - [Open questions](#open-questions)
 
 ## D1 Plain files, not RAG
@@ -786,6 +787,39 @@ else that names an agent. The root README carries the old-to-new table. A TypeSc
 React is handled by `frontend-developer`, so such a project installs the whole frontend stack.
 
 **Revisit when** the on-demand load misses a rule a case grades (D32), or a stack gets a second team.
+
+## D34 How to change and review code is its own plugin, preloaded by role
+
+**Decision.** The rules on how to approach a change and how to judge one are principles in
+`principles/implementation/` and `principles/review/`, with `principles/conventions/` shared by both
+(2026-12-27). `engineering-rules` renders them as `implementation-rules` and `code-review-rules`. Every
+developer agent preloads the first and every code reviewer the second; `frontend-team` and `python-team`
+depend on the plugin. Both skills set `inline: medium`, so every rule is in the SKILL.md. Report
+formats stay in the agent bodies.
+
+The source, two guidelines of the maintainer based on the ponytail plugin, is kept in
+`knowledge-sources/`. The notes depart from it on the maintainer's word:
+- a bad pattern inside a function or component the change edits is replaced when the result is simpler and
+  behaves the same (the source only reported it); one outside is reported with a simpler solution;
+- a larger problem or a refactoring is returned as a follow-up, and the team flows carry follow-ups into
+  their final report;
+- comments are kept few and short, and a reviewer reports superfluous ones.
+
+**Why.** The rules hold in every language, and `python` and `typescript` share no layer below them. A skill
+the agent has to choose to load is used about half the time (D15), and `python-reviewer` has no Skill
+tool. Agents work from the SKILL.md rather than from `references/` (D30), hence `inline: medium`.
+
+**Rejected.** Placing them in `code-quality`: a team would install three repository maintenance skills
+with them. A copy per language plugin: two skills with one name when both are installed. Preloading
+them in testers, architects, QA and `performance-analyzer`: they neither write production code nor
+review it.
+
+**Cost.** About 2.5k (reviewer) to 3.4k tokens (developer) more at every start of those agents.
+`principles/implementation/keep-comments-to-a-minimum` overlaps
+`typescript/documentation/comment-only-a-non-obvious-why`; it adds the length limit and covers Python.
+
+**Revisit when** an eval shows the rules ignored or not worth their tokens, or diffs grow from
+improvements nobody asked for.
 
 ## Open questions
 

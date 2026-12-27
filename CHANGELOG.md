@@ -9,6 +9,43 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [1.0.0 engineering-rules] — 2026-12-27
+
+### Added
+
+- `implementation-rules`: how to change code in any language: map the reach, reuse, no speculative code, fix the cause, replace bad patterns in what you edit, keep comments to a minimum.
+- `code-review-rules`: what counts as a finding, how to prove it, what to report as pre-existing or as a follow-up.
+
+## [1.1.0 frontend-team] — 2026-12-27
+
+### Changed
+
+- `frontend-developer` 1.1.0 preloads `implementation-rules`: it replaces bad patterns only in the functions and components it edits, asks before adding a dependency, and reports Change notes and Follow-ups.
+- `frontend-reviewer` 1.1.0 preloads `code-review-rules`: it reports Pre-existing problems and Follow-ups without counting them in the verdict.
+- The flows collect Follow-ups in the final report.
+- Needs the new `engineering-rules` plugin, installed automatically.
+
+## [1.1.0 python-team] — 2026-12-27
+
+### Changed
+
+- `python-developer` 1.7.0 preloads `implementation-rules`: it replaces bad patterns only in the functions and classes it edits, asks before adding a dependency, and reports Change notes and Follow-ups.
+- `python-reviewer` 1.3.0 preloads `code-review-rules`: it reports Pre-existing problems and Follow-ups without counting them in the verdict.
+- The flows collect Follow-ups in the final report.
+- Needs the new `engineering-rules` plugin, installed automatically.
+
+## [4.6.1 plugin-dev] — 2026-12-27
+
+### Changed
+
+- `plugin-creator`: developer and code reviewer agents must preload the engineering rules and report Follow-ups.
+
+## [1.9.2 knowledge-dev] — 2026-12-27
+
+### Changed
+
+- Decision D34 records why the engineering rules are their own plugin and are preloaded.
+
 ## [3.1.0 react] — 2026-12-27
 
 ### Added

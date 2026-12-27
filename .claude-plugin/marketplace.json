@@ -146,6 +146,7 @@
       "homepage": "https://github.com/JanSzewczyk/claude-plugins",
       "license": "MIT",
       "dependencies": [
+        { "name": "engineering-rules", "version": "^1.0.0" },
         { "name": "nextjs", "version": "^4.0.0" },
         { "name": "react", "version": "^3.1.0" },
         { "name": "typescript", "version": "^2.0.0" },
@@ -166,6 +167,7 @@
       "homepage": "https://github.com/JanSzewczyk/claude-plugins",
       "license": "MIT",
       "dependencies": [
+        { "name": "engineering-rules", "version": "^1.0.0" },
         { "name": "python", "version": "^4.0.0" }
       ]
     },
