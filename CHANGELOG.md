@@ -4,7 +4,12 @@ All notable changes to the plugins in this marketplace are documented in this fi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and each plugin adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-Headings are `## [1.1.1 frontend-team] — 2026-12-28
+Headings are `## [<version> <plugin>] — <date>`.
+
+Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
+newest three versions of each plugin.
+
+## [1.1.1 frontend-team] — 2026-12-28
 
 ### Changed
 
@@ -32,11 +37,6 @@ Headings are `## [1.1.1 frontend-team] — 2026-12-28
 ### Changed
 
 - Decision D35 records why agents are self-contained and extended through the brief.
-
-## [<version> <plugin>] — <date>`.
-
-Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
-newest three versions of each plugin.
 
 ## [1.0.0 engineering-rules] — 2026-12-27
 
