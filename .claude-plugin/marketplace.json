@@ -137,7 +137,7 @@
     {
       "name": "frontend-team",
       "source": "./plugins/frontend-team",
-      "description": "Frontend team for TypeScript, React and Next.js — architect, developer, tester, reviewer and performance agents, the full team flow and the SDD task flow",
+      "description": "TypeScript and JavaScript team, from scripts and services to React and Next.js apps — architect, developer, tester, reviewer and performance agents, the full team flow and the SDD task flow",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",

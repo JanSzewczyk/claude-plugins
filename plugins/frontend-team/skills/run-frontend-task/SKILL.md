@@ -1,11 +1,11 @@
 ---
 name: run-frontend-task
-description: "Run one already-planned task in a Next.js (App Router, React, TypeScript) project through developer, tester and reviewer, with no planning and no questions, and report back to whoever handed it over. Use when a task orchestrator such as the SDD implement flow hands over a task brief or a task id, when `skill:frontend-team:run-frontend-task` is configured as the implementation flow, or the user says 'run this task', 'implement task T2 with tests and review', 'wykonaj to zadanie z briefu' for a Next.js app. The plan, the branch and the pull request belong to the caller; this skill builds, tests, reviews and follows the brief's git instructions. NOT for Python (run-python-task), a single step (call the agent) or a loose request that still needs planning."
-allowed-tools: Agent(frontend-team:frontend-developer, frontend-team:frontend-tester, frontend-team:frontend-reviewer), Read, Glob, Grep, Bash(npm ci:*), Bash(npm run:*), Bash(npm exec:*), Bash(npx:*), Bash(pnpm:*), Bash(yarn:*), Bash(node:*), Bash(lsof:*), Bash(git:*), Bash(gh pr:*), Skill, TodoWrite
+description: "Run one already-planned task in a TypeScript or JavaScript project (React or Next.js app, Node service, CLI, library or script) through developer, tester and reviewer, with no planning and no questions, and report back to whoever handed it over. Use when a task orchestrator such as the SDD implement flow hands over a task brief or a task id, when `skill:frontend-team:run-frontend-task` is configured as the implementation flow, or the user says 'run this task', 'implement task T2 with tests and review', 'wykonaj to zadanie z briefu' in such a project. The plan, the branch and the pull request belong to the caller; this skill builds, tests, reviews and follows the brief's git instructions. NOT for Python (run-python-task), a single step (call the agent) or a loose request that still needs planning."
+allowed-tools: Agent(frontend-team:frontend-developer, frontend-team:frontend-tester, frontend-team:frontend-reviewer), Read, Glob, Grep, Bash(npm ci:*), Bash(npm run:*), Bash(npm test:*), Bash(npm exec:*), Bash(npx:*), Bash(pnpm:*), Bash(yarn:*), Bash(node:*), Bash(lsof:*), Bash(git:*), Bash(gh pr:*), Skill, TodoWrite
 argument-hint: "[task brief | task id]"
 ---
 
-# Run a Next.js task
+# Run a planned task
 
 Execute one task whose plan is already approved: developer, tester, reviewer, one fix round. The
 caller (an orchestrator, or the user) owns the plan, the branch and the pull request; you own the
@@ -50,14 +50,16 @@ The agents know nothing about the caller, so every prompt names the brief's comm
 (the constitution included), and `specs/` and the generated paths as protected.
 
 **Environment.** A task often runs in a fresh worktree, which has no installed packages and no
-local env file. Prepare it once, before step 1:
+local env file. Prepare it once, before step 1; a project with no `package.json` or no
+dependencies needs none of steps 1 and 2:
 
 1. `git rev-parse --show-toplevel`, then the lockfile there decides the install:
    `package-lock.json` → `npm ci`, `pnpm-lock.yaml` → `pnpm install --frozen-lockfile`,
    `yarn.lock` → `yarn install --immutable`. Install only when `<toplevel>/node_modules` is missing.
    Do not test whether a package resolves: a worktree inside the main checkout resolves the main
    checkout's `node_modules` and would run against the wrong code.
-2. `node -v` must satisfy `engines.node` of the root `package.json`; otherwise stop and say so.
+2. `node -v` must satisfy `engines.node` of the root `package.json`, when it declares one;
+   otherwise stop and say so.
 3. When the project's env files skip validation on `SKIP_ENV_VALIDATION`, set
    `SKIP_ENV_VALIDATION=1` for every command and say so in the prompts. Copy `.env.example` to the
    local env file only when `git check-ignore` confirms that file is ignored. Never write a secret.

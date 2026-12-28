@@ -1,9 +1,10 @@
 # frontend-team
 
-Frontend team for TypeScript, React and Next.js — five agents (an architect, a developer, a tester, a reviewer and a performance analyzer) and the two flows that run them. The architect, developer, tester and reviewer preload `typescript-rules`, the developer also `implementation-rules` and the reviewer `code-review-rules` from [**engineering-rules**](../engineering-rules/). The agents load the React, Next.js, test, design and Firestore rules from the technology plugins when the project and the task need them, listing them under **Rules loaded**.
+TypeScript and JavaScript team, from scripts and services to React and Next.js apps — five agents (an architect, a developer, a tester, a reviewer and a performance analyzer) and the two flows that run them. The architect, developer, tester and reviewer preload `typescript-rules`, the developer also `implementation-rules` and the reviewer `code-review-rules` from [**engineering-rules**](../engineering-rules/). The agents load the React, Next.js, test, design and Firestore rules from the technology plugins when the project and the task need them, listing them under **Rules loaded**.
 
-The agents are not tied to one framework: each decides from the project's `package.json` and files, and the
-Next.js and React rules apply only to projects that use them. `run-frontend-task` is the flow written for Next.js tasks.
+Neither the agents nor the flows are tied to one framework: each decides from the project's `package.json` and
+files, and the Next.js and React rules apply only to projects that use them. The plugin keeps the name
+`frontend-team`, so existing configuration still works.
 
 ## Contents
 
@@ -21,7 +22,7 @@ Next.js and React rules apply only to projects that use them. `run-frontend-task
 
 | Skill | Invoke with | Description |
 | --- | --- | --- |
-| **frontend-team** | `/frontend-team` | Runs the team as one flow (full, short or review): architect with a plan you approve, developer, tester, reviewer with one fix round, and the QA step (`qa-team` agents) when the app runs; ends with the verdict, QA result, decisions and rule proposals |
+| **frontend-team** | `/frontend-team` | Runs the team as one flow (full, short or review): architect with a plan you approve, developer, tester, reviewer with one fix round, and a QA step (`qa-team` agents) on the running app, command or library; ends with the verdict, QA result, decisions and rule proposals |
 | **run-frontend-task** | `/run-frontend-task` | Runs one planned task (for example handed over by SDD `/sdd:implement`) through developer, tester and reviewer, with no questions. Set `skill:frontend-team:run-frontend-task` in `specs/capabilities.yml` |
 
 Both flows share `references/` (prompts, gates, budgets, proposals, agents side by side). The
@@ -61,7 +62,8 @@ A brief can add acceptance criteria, rule files, commands, protected paths, a ti
 instructions and report lines, or narrow the work. It cannot lift the agent's limits: the reviewer
 still edits nothing.
 
-**Whole feature** — `/frontend-team add a settings page where users change their display name`
+**Whole feature** — `/frontend-team add a settings page where users change their display name`, or
+`/frontend-team add a --json output flag to our CLI`
 
 **Single step:**
 
@@ -92,7 +94,7 @@ Moved and merged by D33:
 | --- | --- |
 | **Rules loaded** misses `nextjs-rules` in a Next.js app | The agent read the wrong `package.json`; name the app's folder in the prompt |
 | An agent reports a rule skill as not installed | Install the technology plugin it names (`nextjs`, `react`, `firebase`), or `engineering-rules` |
-| The QA step is `skipped` | The app has no dev or start script or its port is taken; give the start command and URL |
+| The QA step is `skipped` | Nothing to run was found, or the app's port is taken; give the start command and URL, or the command |
 | performance-analyzer shows wrong bundle sizes | Run `npm run build` first to generate fresh build output |
 
 ## Related Plugins
