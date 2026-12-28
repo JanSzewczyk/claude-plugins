@@ -46,6 +46,8 @@ Check that HEAD is on a branch (not detached) and that the tree is clean; otherw
 why. Work on the branch you are on. Note the git instructions in the brief (commit message form,
 trailers, whether to push, whether to open a pull request and into what) and the generated paths it
 names (plus `generated:` in `specs/capabilities.yml` when there is one): nobody edits those.
+The agents know nothing about the caller, so every prompt names the brief's commands, its rule files
+(the constitution included), and `specs/` and the generated paths as protected.
 
 **Environment.** A task often runs in a fresh worktree, which has no installed packages and no
 local env file. Prepare it once, before step 1:

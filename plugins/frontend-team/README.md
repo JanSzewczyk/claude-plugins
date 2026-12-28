@@ -11,7 +11,7 @@ Frontend team for TypeScript, React and Next.js — five agents (an architect, a
 | **frontend-architect** | Read-only: places a feature in the app — folders, pages and layouts, server/client split, data loading and mutations, data model — and returns a layout, a checklist, a criteria-to-layer map and the open decisions with a recommendation |
 | **frontend-developer** | Implements any TypeScript or JavaScript change — scripts, libraries, React components, Next.js pages and server actions — with its tests and stories, then runs the project's checks. Loads the stack rules from `package.json` and the task rules from what it writes. Replaces bad patterns in the functions and components it edits and returns larger problems as follow-ups |
 | **frontend-tester** | Writes independent tests from the acceptance criteria, or for existing code, at the cheapest layer that proves each case (Vitest, React Testing Library, Storybook, Playwright); reports defects as failing tests and fixes none |
-| **frontend-reviewer** | Read-only: runs the project's checks, reviews the diff against the rules it loads for the stack and the touched files, reproduces each finding and returns a verdict, a findings table, pre-existing problems and follow-ups apart from it, and an `SDD: PASS/FAIL/SKIPPED` line |
+| **frontend-reviewer** | Read-only: runs the project's checks, reviews the diff against the rules it loads for the stack and the touched files, reproduces each finding and returns a verdict (*Approve* or *Changes requested*), a findings table, and pre-existing problems and follow-ups apart from it |
 | **performance-analyzer** | Read-only: measures bundle, rendering, data fetching and Web Vitals, and returns a baseline and a fix plan ranked by measured impact |
 
 ### Skills
@@ -45,6 +45,18 @@ review:
   projects:
     "@my-org/web": agent:frontend-team:frontend-reviewer
 ```
+
+The agents know nothing about SDD. `run-frontend-task` passes the constitution and the protected
+paths to them; with `agent:frontend-team:frontend-reviewer` as the review agent, put what SDD expects
+back (such as a machine-readable verdict line) and the rule files to follow into the brief.
+
+**Extending an agent** — each agent works on its own, and the prompt you give it can add to that:
+
+> "Use frontend-reviewer to review this branch. Also follow `docs/conventions.md`, and end with a line `Result: PASS` or `Result: FAIL`."
+
+A brief can add acceptance criteria, rule files, commands, protected paths, a time budget, commit
+instructions and report lines, or narrow the work. It cannot lift the agent's limits: the reviewer
+still edits nothing.
 
 **Whole feature** — `/frontend-team add a settings page where users change their display name`
 
