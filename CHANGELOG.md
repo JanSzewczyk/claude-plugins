@@ -4,7 +4,36 @@ All notable changes to the plugins in this marketplace are documented in this fi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and each plugin adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-Headings are `## [<version> <plugin>] — <date>`.
+Headings are `## [1.1.1 frontend-team] — 2026-12-28
+
+### Changed
+
+- **Breaking for SDD users:** `frontend-reviewer` no longer adds an `SDD: PASS|FAIL|SKIPPED` line, and no agent reads `specs/constitution.md` or protects `specs/` by itself. With `agent:frontend-team:frontend-reviewer` as the SDD review agent, ask for the line and name the rule files in the prompt. `run-frontend-task` already passes the rule files and protected paths.
+- Every agent takes rule files, commands, protected paths and extra report lines from its brief, so it works the same under any caller.
+- The agent bodies no longer restate rules their skills hold.
+
+## [1.1.1 python-team] — 2026-12-28
+
+### Changed
+
+- Every agent takes rule files, commands, protected paths and extra report lines from its brief; `run-python-task` passes the constitution and the protected paths.
+- `python-reviewer` and `python-tester` load `fastapi-rules` and `builder-rules` only when the code needs them.
+- The API steps of `python-developer` and `python-tester` are skipped for a script or a library.
+- `python-tester` mutates a guard only in a copy of the code outside the project.
+
+## [4.6.2 plugin-dev] — 2026-12-28
+
+### Changed
+
+- `plugin-creator`: a role agent body has a brief section, names no orchestrator and does not restate loaded rules.
+
+## [1.9.3 knowledge-dev] — 2026-12-28
+
+### Changed
+
+- Decision D35 records why agents are self-contained and extended through the brief.
+
+## [<version> <plugin>] — <date>`.
 
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.

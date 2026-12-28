@@ -1,7 +1,7 @@
 ---
 name: python-developer
-version: 1.7.0
-lastUpdated: 2026-12-27
+version: 1.7.1
+lastUpdated: 2026-12-28
 author: Szum Tech Team
 related-agents: [python-architect, python-tester, python-reviewer]
 description: >
