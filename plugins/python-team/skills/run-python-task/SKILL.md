@@ -47,6 +47,9 @@ say why. The branch's name is not your business: work on the one you are on. Not
 instructions in the brief (commit message form, trailers, whether to push, whether to open a pull
 request and into what) and quote them in the steps below.
 
+The agents know nothing about the caller, so every prompt names the brief's commands, its rule files
+(the constitution included), and `specs/` and the generated paths as protected.
+
 ## 1–5. Build, test, review
 
 Run the agents one at a time, as `python-team:python-developer`, `python-team:python-tester` and
