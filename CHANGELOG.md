@@ -18,6 +18,7 @@ newest three versions of each plugin.
 - The agent bodies no longer restate rules their skills hold.
 - The agents are not tied to Next.js: they cover any TypeScript or JavaScript project, and Next.js and React steps and rules apply only where the project uses them. `performance-analyzer` preloads `typescript-rules` instead of `performance-optimization`, which it loads in a Next.js project.
 - `/frontend-team` and `/run-frontend-task` now pick up any TypeScript or JavaScript project, not only Next.js apps. The QA step checks a web app, service, CLI or library, and runs `ui-qa-engineer` only when screens changed. Both flows may run `npm test`, and `/frontend-team` also `node`, without asking. Plugin and skill names are unchanged.
+- `frontend-reviewer` may write throwaway scripts and copies in a temporary directory outside the project to reproduce a finding, as `python-reviewer` already does.
 
 ## [1.1.1 python-team] — 2026-12-28
 
