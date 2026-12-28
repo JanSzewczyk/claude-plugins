@@ -806,8 +806,8 @@ The source, two guidelines of the maintainer based on the ponytail plugin, is ke
 - comments are kept few and short, and a reviewer reports superfluous ones.
 
 **Why.** The rules hold in every language, and `python` and `typescript` share no layer below them. A skill
-the agent has to choose to load is used about half the time (D15), and `python-reviewer` has no Skill
-tool. Agents work from the SKILL.md rather than from `references/` (D30), hence `inline: medium`.
+the agent has to choose to load is used about half the time (D15), and `python-reviewer` had no Skill
+tool (it got one in D35). Agents work from the SKILL.md rather than from `references/` (D30), hence `inline: medium`.
 
 **Rejected.** Placing them in `code-quality`: a team would install three repository maintenance skills
 with them. A copy per language plugin: two skills with one name when both are installed. Preloading
@@ -820,6 +820,34 @@ review it.
 
 **Revisit when** an eval shows the rules ignored or not worth their tokens, or diffs grow from
 improvements nobody asked for.
+
+## D35 Agents are self-contained; a caller extends them through the brief
+
+**Decision.** A team agent names no orchestrator and looks for none of its files. It has a complete
+default behaviour and report, and a **brief** section that says what the caller can add (criteria,
+files that count as project rules, commands, protected paths, budget, commit instructions, extra
+report lines) or narrow. Knowledge of a caller's layout (`specs/`, a constitution, a task list) lives
+in the adapter skills `run-frontend-task` and `run-python-task`, which put it into each prompt; what
+belongs to a flow (passing hand-offs on, pass numbers, port ranges, round limits) lives in the flows'
+`references/`. The body says what the agent does and in what order, and does not restate loaded rules.
+`python-reviewer` and `python-tester` load the FastAPI and factory rules from a trigger table, like
+the frontend agents, and got the `Skill` tool for it.
+
+**Why.** The agents are used on their own and by more than one framework. SDD paths and an `SDD:` line
+in an agent body made it behave differently only there and read as noise everywhere else. Restated
+rules had drifted from their notes: a route "maps errors" where `fastapi-rules` leaves that to a
+registered handler, "read every `.claude/rules` file" where `implementation-rules` says to open only
+those that do not load on their own.
+
+**Rejected.** An optional `SDD:` line in the reviewer: it is the caller's format, and the caller can
+ask for it in the brief. Removing SDD from the task flows too: a task id alone would stop working.
+
+**Cost.** A caller that relied on the `SDD: PASS/FAIL/SKIPPED` line, or on an agent finding the
+constitution by itself, has to say so in its brief. `python-reviewer` and `python-tester` can now skip
+a rule skill they used to have preloaded (D32 measured how often an on-demand load is missed).
+
+**Revisit when** a case that grades a FastAPI rule shows the reviewer missing it, or callers keep
+pasting the same text into briefs.
 
 ## Open questions
 

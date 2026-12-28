@@ -145,25 +145,31 @@ Frontmatter in plugin agents:
 - **Supported**: `name`, `description`, `model`, `effort`, `maxTurns`, `autoCompactWindow`, `tools`, `disallowedTools`, `skills`, `memory`, `background`, `omitClaudeMd`, `isolation` (only `"worktree"`), `color`, and `experimental.cacheTtl`.
 - **Ignored**: `permissionMode`, `hooks`, `mcpServers`, `initialPrompt`. Add hooks and MCP servers at plugin level instead.
 
-Body of a role agent (developer, tester, reviewer, architect, QA). An orchestrator passes one
-agent's report to the next, so each body has the same five parts:
+Body of a role agent (developer, tester, reviewer, architect, QA). The agent works on its own in any
+project and under any caller, so each body has the same six parts:
 
 1. **Role and boundaries.** One sentence on what it does, then what it does not do and which agent
    gets that work. The description says the same in its `NOT for` clause.
-2. **First step.** Read the project manifest (`package.json`, `pyproject.toml`) and the brief before
+2. **The brief.** The agent's default behaviour is complete; the caller extends it. Say what a brief
+   can add (acceptance criteria, files that count as project rules, commands, protected paths, a
+   budget, commit instructions, extra report lines) or narrow (a step to skip), that the default
+   holds where it says nothing, and that it never lifts the agent's **Limits**. Name no framework,
+   orchestrator or caller's file layout: that knowledge belongs to the caller's adapter skill.
+3. **First step.** Read the project manifest (`package.json`, `pyproject.toml`) and the brief before
    anything else, then load the knowledge the task needs.
-3. **Knowledge.** Preload (`skills:`) only the rules every run applies. Everything else goes in a
+4. **Knowledge.** Preload (`skills:`) only the rules every run applies. Everything else goes in a
    trigger table (signal in the project or the task → skill to load with the Skill tool), so a
    developer who writes no tests never loads test rules. Rules in the project's `.claude/rules`
    load on their own when a matching file is read: skip the skill they replace. An agent that
    writes production code preloads the marketplace's implementation rules, and one that reviews code
    its review rules, when the marketplace has them (szum-tech: `implementation-rules` and
    `code-review-rules` in `engineering-rules`).
-4. **Procedure with a budget.** Ordered steps, one full run of the project's checks, a time limit
-   that hands back partial work.
-5. **Hand-off.** **Rules loaded**, the result, files, commands with their summary lines, what was
-   not checked, **Follow-ups** (larger problems found and not started) and **Proposals**. No "call X":
-   the orchestrator routes.
+5. **Procedure with a budget.** Ordered steps, one full run of the project's checks, a time limit
+   that hands back partial work. It says what to do and in what order; do not restate what a loaded
+   rule says, or the two drift apart.
+6. **Report.** **Rules loaded**, the result, files, commands with their summary lines, what was not
+   checked, **Follow-ups** (larger problems found and not started), a hand-off addressed by role and
+   **Proposals**. No "call X": the caller routes.
 
 Keep the body under about 120 lines: rules live in skills, not in the agent. A read-only role
 (architect, reviewer, auditor) gets no `Write` or `Edit`.
