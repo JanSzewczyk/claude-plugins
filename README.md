@@ -24,11 +24,11 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 
 ### 🤖 Specialist Agents
 
-- **🏛️ [frontend-architect](./plugins/frontend-team/)** — Read-only: places a feature in a TypeScript, React or Next.js app — folders, server/client split, data loading and mutations, data model — with a criteria map and open decisions
-- **✨ [frontend-developer](./plugins/frontend-team/)** — Implements any TypeScript or JavaScript change (scripts, libraries, React components, Next.js pages and server actions) with its tests, loading only the rules the project and the task need, then runs the project's checks
+- **🏛️ [frontend-architect](./plugins/frontend-team/)** — Read-only: places a feature in any TypeScript or JavaScript project — folders, interfaces, in Next.js the server/client split, data loading and mutations, data model — with a criteria map and open decisions
+- **✨ [frontend-developer](./plugins/frontend-team/)** — Implements any TypeScript or JavaScript change (scripts, CLIs, libraries, Node services, React and Next.js apps) with its tests, loading only the rules the project and the task need, then runs the project's checks
 - **🧪 [frontend-tester](./plugins/frontend-team/)** — Independent tests from the acceptance criteria, or for existing code, at the cheapest layer: Vitest, React Testing Library, Storybook, Playwright; defects as failing tests
-- **🧹 [frontend-reviewer](./plugins/frontend-team/)** — Read-only review of TypeScript, React and Next.js changes against the team rules: runs the checks, reproduces each finding, returns a verdict with a findings table
-- **⚡ [performance-analyzer](./plugins/frontend-team/)** — Read-only: measures bundle, rendering, data fetching and Web Vitals and ranks fixes by measured impact
+- **🧹 [frontend-reviewer](./plugins/frontend-team/)** — Read-only review of TypeScript and JavaScript changes against the team rules: runs the checks, reproduces each finding, returns a verdict with a findings table
+- **⚡ [performance-analyzer](./plugins/frontend-team/)** — Read-only: measures a web app, service, script or library and ranks fixes by measured impact
 - **🏛️ [python-architect](./plugins/python-team/)** — Read-only architecture advice for Python APIs: domain modules or hexagonal modules, with a layout and a hand-off
 - **🐍 [python-developer](./plugins/python-team/)** — Writes and fixes Python code with its pytest tests under the team rules, then runs Ruff, the type checker and the tests
 - **🧪 [python-tester](./plugins/python-team/)** — Black-box tests for a Python API from its contract: every documented status, Schemathesis, guards proved by removing them, flaky and coverage checks; reports defects as failing tests
@@ -42,7 +42,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 - **⚛️ [react-19-compiler](./plugins/react/skills/react-19-compiler/)** — Enable and verify the React Compiler, migrate off manual memoization
 - **🎨 [tailwind-css-4](./plugins/design/skills/tailwind-css-4/)** — Tailwind CSS v4 CSS-first config, migration guide, and utility patterns
 - **👥 [frontend-team](./plugins/frontend-team/skills/frontend-team/)** — Runs the frontend team as one flow: architect with a plan you approve, developer, tester, reviewer and the QA agents, ending with a verdict and rule proposals
-- **🚀 [run-frontend-task](./plugins/frontend-team/skills/run-frontend-task/)** — Runs one planned task (an SDD brief or task id) through developer, tester and reviewer agents for a Next.js app, with no questions
+- **🚀 [run-frontend-task](./plugins/frontend-team/skills/run-frontend-task/)** — Runs one planned task (an SDD brief or task id) through developer, tester and reviewer agents in any TypeScript or JavaScript project, with no questions
 - **🔐 [setup-app-infrastructure](./plugins/nextjs/skills/setup-app-infrastructure/)** — Adds T3 Env validation, LogLayer logging, ServiceError and retry, server action result types and cookie toasts to a Next.js project
 - **🎨 [design-system-component](./plugins/design/skills/design-system-component/)** — CVA-based component architecture following design system conventions
 - **🎨 [szum-tech-design-system](./plugins/design/skills/szum-tech-design-system/)** — Lookup and setup for `@szum-tech/design-system`, read from the agent docs the installed package ships
@@ -120,7 +120,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**nextjs**](./plugins/nextjs/) | Next.js App Router — Next.js rules by topic, app setup, feature scaffolding, API tests, performance and Lighthouse audits | — | 10 | [README](./plugins/nextjs/README.md) |
 | [**firebase**](./plugins/firebase/) | Firebase Firestore patterns, migrations | — | 2 | [README](./plugins/firebase/README.md) |
 | [**engineering-rules**](./plugins/engineering-rules/) | How to change and review production code in any language, preloaded by the developer and reviewer agents | — | 2 | [README](./plugins/engineering-rules/README.md) |
-| [**frontend-team**](./plugins/frontend-team/) | Frontend team — architect, developer, tester, reviewer and performance agents for TypeScript, React and Next.js, the team flow and the SDD task flow | 5 | 2 | [README](./plugins/frontend-team/README.md) |
+| [**frontend-team**](./plugins/frontend-team/) | TypeScript and JavaScript team (React and Next.js included) — architect, developer, tester, reviewer and performance agents, the team flow and the SDD task flow | 5 | 2 | [README](./plugins/frontend-team/README.md) |
 | [**python-team**](./plugins/python-team/) | Python API team — architect, developer, tester and reviewer agents for FastAPI, the team flow and the SDD task flow | 4 | 2 | [README](./plugins/python-team/README.md) |
 | [**qa-team**](./plugins/qa-team/) | QA team for any stack — black-box QA engineer and UI QA engineer (design, layout, WCAG 2.2 AA) | 2 | — | [README](./plugins/qa-team/README.md) |
 | [**code-quality**](./plugins/code-quality/) | Repository maintenance — README generation, template-repository sync, dependency updates across ecosystems | — | 3 | [README](./plugins/code-quality/README.md) |
@@ -403,7 +403,7 @@ What are you doing?
 | Write a migration script | `/db-migration` skill |
 | Update one or many packages | `/update-deps` skill |
 | Add environment variables, logging or ServiceError | `/setup-app-infrastructure` skill |
-| Run one planned Next.js task (SDD brief or task id) with tests and review | `/run-frontend-task` skill |
+| Run one planned TypeScript task (SDD brief or task id) with tests and review | `/run-frontend-task` skill |
 | Test an API endpoint | `/api-test` skill |
 | Write a PRD or TDD document | `/prd-spec` skill |
 | Automate NotebookLM | `/notebooklm` skill |

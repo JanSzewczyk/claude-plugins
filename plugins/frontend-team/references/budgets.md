@@ -11,8 +11,8 @@ Shared by `frontend-team` and `run-frontend-task`. In `run-frontend-task` a task
 - The tester makes **one pass**: it runs each touched layer once, runs browser tests (Storybook in
   a browser, E2E) at most once, and does not chase coverage, rerun for flakiness or hunt for rare
   defects.
-- No Lighthouse, no visual regression, no bundle analysis. Accessibility comes from the Storybook
-  a11y addon on the stories the task touched.
+- No Lighthouse, no visual regression, no bundle analysis. In a project with Storybook,
+  accessibility comes from its a11y addon on the stories the task touched.
 - Installing packages in a fresh worktree counts against the developer's budget, not as extra time.
 
 ## Full flow (`frontend-team`)
