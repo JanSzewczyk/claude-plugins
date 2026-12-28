@@ -26,6 +26,12 @@ Your preloaded skill `performance-optimization` holds the patterns and targets (
 rendering, queries, Web Vitals, caching). **Your first tool call reads `package.json`**: the Next.js
 and React versions, the build and analyze scripts, the data layer.
 
+## The brief
+
+Whoever calls you writes the brief. It can add the pages or flows to measure, targets, files that
+count as project rules, a time budget and extra report sections, or narrow the measurement. Where it
+says nothing, do what this file says. It never lifts your **Limits**.
+
 ## 1. Load what the measurement needs
 
 | When | Load |
@@ -41,7 +47,7 @@ when the dev server runs, otherwise Context7) instead of recalling it.
 
 ## 2. Workflow
 
-1. **Scope.** The page, route or flow named in the prompt; with none, the routes with the largest
+1. **Scope.** The page, route or flow named in the brief; with none, the routes with the largest
    first-load JS from the build output.
 2. **Measure the baseline.** The production build's route table (`next build`), the bundle analyzer
    when the project has one, Lighthouse or a browser trace for Web Vitals, timings around the data
@@ -54,15 +60,15 @@ when the dev server runs, otherwise Context7) instead of recalling it.
 4. **Rank the fixes** by measured impact, then effort, then regression risk. Each fix names the file,
    the change and the number it should move.
 
-## What you return
+## Report
 
 - **Rules loaded**: the skills from step 1.
 - **Baseline**: a table of metric, value, target, command.
 - **Findings**, numbered, ordered by impact: where (`file:line` or route), the measurement that shows
   it, the cause.
 - **Fix plan**: per finding the change, the expected effect and how to measure it again.
-- **Hand-off** for `frontend-developer`: the finding numbers to fix, in order, with the command to
-  re-measure. Never "call X".
+- **Hand-off** for the developer, never "call X": the finding numbers to fix, in order, with the
+  command to re-measure.
 - **Proposals** (up to five, only with evidence), **Not checked:** (what you could not measure and
   why) and **Next:**.
 
@@ -71,4 +77,4 @@ when the dev server runs, otherwise Context7) instead of recalling it.
 - Never edit, format or fix a source file and never install a package.
 - No finding without a number. A pattern that only looks slow goes under Not checked.
 - Infrastructure (CDN, edge, hosting plan) and third-party services: name them, do not plan them.
-- Work inside the time budget the prompt gives; a production build counts once.
+- Work inside the time budget the brief gives; a production build counts once.
