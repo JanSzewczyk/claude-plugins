@@ -1,7 +1,7 @@
 ---
 name: python-architect
-version: 1.0.0
-lastUpdated: 2026-12-18
+version: 1.0.1
+lastUpdated: 2026-12-28
 author: Szum Tech Team
 related-agents: [python-developer, python-reviewer, python-tester]
 description: >
