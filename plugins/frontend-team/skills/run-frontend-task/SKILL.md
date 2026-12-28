@@ -69,10 +69,10 @@ local env file. Prepare it once, before step 1:
 Run the agents one at a time, as `frontend-team:frontend-developer` (the developer),
 `frontend-team:frontend-tester` and `frontend-team:frontend-reviewer`.
 
-1. **Build.** The brief, the environment note from step 0, "this is a Next.js App Router project:
-   load the Next.js rules your instructions name before you write code, and list them under Rules
-   loaded", and "return the files by kind, each
-   `'use client'` with its reason, each acceptance criterion with its test file and layer, which
+1. **Build.** The brief, the environment note from step 0, when the changed package depends on
+   `next` "this is a Next.js App Router project: load the Next.js rules your instructions name before
+   you write code, and list them under Rules loaded", and "return the files by kind, each
+   `'use client'` (where the app has them) with its reason, each acceptance criterion with its test file and layer, which
    checks you ran with their summary lines, and the shared infrastructure you added (or none)", plus
    the brief's commit instructions: only the task's
    files, the added infrastructure included, committed with `git` (never a commit skill: it may stop to ask), the hash back. Gate:

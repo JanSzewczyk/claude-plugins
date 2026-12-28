@@ -2,17 +2,20 @@
 
 Frontend team for TypeScript, React and Next.js — five agents (an architect, a developer, a tester, a reviewer and a performance analyzer) and the two flows that run them. The architect, developer, tester and reviewer preload `typescript-rules`, the developer also `implementation-rules` and the reviewer `code-review-rules` from [**engineering-rules**](../engineering-rules/). The agents load the React, Next.js, test, design and Firestore rules from the technology plugins when the project and the task need them, listing them under **Rules loaded**.
 
+The agents are not tied to one framework: each decides from the project's `package.json` and files, and the
+Next.js and React rules apply only to projects that use them. `run-frontend-task` is the flow written for Next.js tasks.
+
 ## Contents
 
 ### Agents
 
 | Agent | Description |
 | --- | --- |
-| **frontend-architect** | Read-only: places a feature in the app — folders, pages and layouts, server/client split, data loading and mutations, data model — and returns a layout, a checklist, a criteria-to-layer map and the open decisions with a recommendation |
-| **frontend-developer** | Implements any TypeScript or JavaScript change — scripts, libraries, React components, Next.js pages and server actions — with its tests and stories, then runs the project's checks. Loads the stack rules from `package.json` and the task rules from what it writes. Replaces bad patterns in the functions and components it edits and returns larger problems as follow-ups |
+| **frontend-architect** | Read-only: places a feature, module or tool in any TypeScript or JavaScript project — folders, interfaces, data flow and data model, in Next.js also pages and the server/client split — and returns a layout, a checklist, a criteria-to-layer map and the open decisions with a recommendation |
+| **frontend-developer** | Implements any TypeScript or JavaScript change — scripts, CLIs, libraries, Node services, React and Next.js apps — with its tests and stories, then runs the project's checks. Loads the stack rules from `package.json` and the task rules from what it writes. Replaces bad patterns in the functions and components it edits and returns larger problems as follow-ups |
 | **frontend-tester** | Writes independent tests from the acceptance criteria, or for existing code, at the cheapest layer that proves each case (Vitest, React Testing Library, Storybook, Playwright); reports defects as failing tests and fixes none |
 | **frontend-reviewer** | Read-only: runs the project's checks, reviews the diff against the rules it loads for the stack and the touched files, reproduces each finding and returns a verdict (*Approve* or *Changes requested*), a findings table, and pre-existing problems and follow-ups apart from it |
-| **performance-analyzer** | Read-only: measures bundle, rendering, data fetching and Web Vitals, and returns a baseline and a fix plan ranked by measured impact |
+| **performance-analyzer** | Read-only: measures a web app (bundle, rendering, data fetching, Web Vitals), a service, a script or a library, and returns a baseline and a fix plan ranked by measured impact |
 
 ### Skills
 

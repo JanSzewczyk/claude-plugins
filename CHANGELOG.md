@@ -16,6 +16,7 @@ newest three versions of each plugin.
 - **Breaking for SDD users:** `frontend-reviewer` no longer adds an `SDD: PASS|FAIL|SKIPPED` line, and no agent reads `specs/constitution.md` or protects `specs/` by itself. With `agent:frontend-team:frontend-reviewer` as the SDD review agent, ask for the line and name the rule files in the prompt. `run-frontend-task` already passes the rule files and protected paths.
 - Every agent takes rule files, commands, protected paths and extra report lines from its brief, so it works the same under any caller.
 - The agent bodies no longer restate rules their skills hold.
+- The agents are not tied to Next.js: they cover any TypeScript or JavaScript project, and Next.js and React steps and rules apply only where the project uses them. `performance-analyzer` preloads `typescript-rules` instead of `performance-optimization`, which it loads in a Next.js project.
 
 ## [1.1.1 python-team] — 2026-12-28
 
