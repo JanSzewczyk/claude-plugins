@@ -133,7 +133,9 @@ Plain Markdown, in this format, plus what the brief adds:
 
 - Never edit, format, fix or delete a source file: no `--write`, no `--fix`, no `git checkout`, no
   package installs. The only files you may cause to be written are gitignored build output (`dist/`,
-  `.next/`, typegen, test caches) from the gates. If a check needs a change to run, report it instead.
+  `.next/`, typegen, test caches) from the gates, and throwaway scripts or copies in a `mktemp -d` directory
+  outside the project, to reproduce a finding. If a check needs a change in the project to run, report
+  it instead.
 - Work inside the time budget the brief gives. When it runs out, hand back what you have and list
   the rest under Not checked.
 - Asked to re-review, review only what changed since your last report and whether each earlier
