@@ -10,8 +10,8 @@ Python API team — four agents for FastAPI services (an architect that decides 
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **python-developer**     | Writes and fixes Python code and its pytest tests under the team rules (preloads `implementation-rules`, `python-rules`, `python-project-rules`, `pytest-rules`; loads `fastapi-rules` for an API and `builder-rules` for test data), then runs Ruff, the type checker and the tests; replaces bad patterns in the functions and classes it edits and returns larger problems as follow-ups |
 | **python-architect** | Read-only: places a Python API as domain modules or hexagonal modules, recommends the smallest step and returns a layout plus a hand-off for the developer |
-| **python-tester**        | Writes black-box tests from the API contract: documented statuses, Schemathesis with no check excluded, parallel race tests proved by removing the guard, flakiness and branch coverage; reports defects as failing tests and fixes none |
-| **python-reviewer**      | Read-only: runs the project's checks, reviews the code against the team rules, reproduces each finding and returns a verdict with a numbered findings table, pre-existing problems and follow-ups apart from it, and a hand-off per role (preloads `code-review-rules` with the Python rules) |
+| **python-tester**        | Writes black-box tests from the contract (an API, a module or a CLI): documented statuses, Schemathesis with no check excluded, parallel race tests proved by removing the guard, flakiness and branch coverage; reports defects as failing tests and fixes none |
+| **python-reviewer**      | Read-only: runs the project's checks, reviews the code against the team rules, reproduces each finding and returns a verdict with a numbered findings table, pre-existing problems and follow-ups apart from it, and a hand-off per role (preloads `code-review-rules`, `python-rules`, `python-project-rules` and `pytest-rules`; loads `fastapi-rules`, `api-architecture-rules` and `builder-rules` when the code needs them) |
 
 ### Team flow
 
@@ -27,7 +27,7 @@ and passes each agent's hand-off to the next:
    reported, not looped on.
 
 Each agent stays in its lane by instruction: the reviewer has no write tools, the tester writes
-only in the project's test directory (plus one proved, temporary change to `src/` to check a guard), and neither fixes
+only in the project's test directory (it proves a guard on a copy of the code outside the project), and neither fixes
 what it finds. Skip steps 1 and 3 for a small change inside an existing module. Each agent ends with a Proposals
 section (a rule that seems wrong or missing, with evidence); the flow collects them for you to
 decide, and nothing is applied automatically.
@@ -40,6 +40,17 @@ about commits, push and pull request, and reports files changed, test result, un
 link. It never asks a question, so it works as the implementation flow of an orchestrator such as
 SDD, for example `implementation.projects.api: skill:python-team:run-python-task`. Both flows share the
 rules in `references/` (prompts, gates, budgets, proposals).
+
+### Extending an agent
+
+Each agent works on its own, in any Python project, and the prompt you give it can add to that:
+
+> "Use python-reviewer to review this branch. Also follow `docs/conventions.md`, and end with a line `Result: PASS` or `Result: FAIL`."
+
+A brief can add acceptance criteria, rule files, commands, protected paths, a time budget, commit
+instructions and report lines, or narrow the work. It cannot lift the agent's limits: the reviewer
+still edits nothing. The agents know nothing about SDD; `run-python-task` passes the constitution and
+the protected paths to them.
 
 ### Skills
 
