@@ -9,6 +9,64 @@ Headings are `## [<version> <plugin>] — <date>`.
 Entries before 4.3.0 of `plugin-dev` were reconstructed from commit subjects and cover only the
 newest three versions of each plugin.
 
+## [5.0.0 nextjs] — 2026-12-29
+
+### Changed
+
+- `setup-app-infrastructure` sets up LogTape instead of LogLayer with Pino, and adds `instrumentation.ts` and a request id that reaches the route handlers.
+- Requires `typescript` 2.1.0.
+
+### Removed
+
+- **Breaking:** `loglayer-rules`, `env-rules` and `devlogs`. Use `typescript:logtape-rules`, `typescript:env-rules` and `typescript:devlogs`.
+
+## [2.1.0 typescript] — 2026-12-29
+
+### Added
+
+- `logtape-rules`: logging conventions for LogTape, for a server, a browser app or a library.
+- `setup-env-and-logging`: adds validated environment variables and a LogTape configuration to any TypeScript project, with a guide for moving from LogLayer or Pino.
+- `env-rules` and `devlogs`, moved from `nextjs`.
+
+## [1.3.0 frontend-team] — 2026-12-29
+
+### Changed
+
+- `frontend-developer` and `frontend-reviewer` use the logging and env skills of `typescript`, so they apply without Next.js too.
+- Both agents load a skill even when the project has a synced `.claude/rules/` file with the same rules, because that copy is no longer updated.
+- Requires `nextjs` 5 and `typescript` 2.1.0.
+
+## [2.1.0 firebase] — 2026-12-29
+
+### Changed
+
+- The examples log through LogTape instead of LogLayer.
+- Requires `nextjs` 5 and `typescript` 2.1.0.
+
+## [1.4.2 shared-rules] — 2026-12-29
+
+### Changed
+
+- **Deprecated.** The rules are frozen and get no more updates; use the `*-rules` skills of `typescript`, `react` and `nextjs`. Files already synced into a project stay there.
+
+## [1.9.4 knowledge-dev] — 2026-12-29
+
+### Changed
+
+- Decision D36 records the choice of LogTape, and D28 the end of the generated rules files.
+
+## [3.7.4 code-quality] — 2026-12-29
+
+### Added
+
+- `repository-documentation`: a LogTape badge.
+
+## [4.6.3 plugin-dev] — 2026-12-29
+
+### Changed
+
+- The README marks `shared-rules` as deprecated.
+
 ## [1.2.0 frontend-team] — 2026-12-28
 
 ### Changed

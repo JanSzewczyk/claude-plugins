@@ -3,7 +3,7 @@
   "name": "nextjs",
   "displayName": "Next.js",
   "description": "Next.js full-stack development — knowledge skills by topic (nextjs-rules for routing, architecture, errors, env files and the request id; server actions), app infrastructure setup, route handler tests, feature scaffolding, performance optimization and Lighthouse audits.",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "author": {
     "name": "Szum Tech Team",
     "email": "szum.tech@gmail.com",
@@ -13,7 +13,7 @@
   "license": "MIT",
   "dependencies": [
     { "name": "react", "version": "^3.0.0" },
-    { "name": "typescript", "version": "^2.0.0" },
+    { "name": "typescript", "version": "^2.1.0" },
     { "name": "testing", "version": "^4.0.0" },
     { "name": "design", "version": "^1.0.4" }
   ],
