@@ -192,7 +192,7 @@ import { FieldValue } from "firebase-admin/firestore";
 
 import { db } from "~/lib/firebase";
 import { categorizeServiceError, ServiceError } from "~/lib/service-error";
-import { createLogger } from "~/lib/logger";
+import { getLogger } from "@logtape/logtape";
 
 import type {
   Budget,
@@ -205,7 +205,7 @@ const COLLECTION = "budgets";
 const RESOURCE = "Budget";
 
 // Logger
-const logger = createLogger({ module: "budget-db" });
+const log = getLogger(["app", "budgets", "db"]);
 
 // Transform function
 function transformToBudget(

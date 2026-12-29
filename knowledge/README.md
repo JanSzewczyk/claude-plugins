@@ -19,7 +19,7 @@ knowledge/
   MAP.md                    generated: the tree, the targets and the agents that preload them
   principles/<concern>/     decisions that hold in every language and framework
   <language>/<concern>/     decisions about the language itself (typescript/errors/)
-  <language>/<library>/     decisions about one library in that language (typescript/loglayer/)
+  <language>/<library>/     decisions about one library in that language (typescript/logtape/)
   <language>/<framework>/…  the same, one level down for each framework (typescript/react/nextjs/routing/)
   …/guides/                 long-form explanations of a choice (see "Guides")
 ```
@@ -150,7 +150,7 @@ stay out: the model does not use them (D13). Scaffold one with `new <technology>
 
 | Option | Values | Default |
 | --- | --- | --- |
-| `kind` | `skill-index`: an index block in a hand-written SKILL.md plus the rules file. `knowledge-skill`: a whole generated background skill for agents. `rules-file`: one self-contained `.claude/rules` file for `sync-rules`, named by `file` and loaded by its `paths` globs instead of `skill`; no `layout`, `inline` or `description` (D28) | required |
+| `kind` | `skill-index`: an index block in a hand-written SKILL.md plus the rules file. `knowledge-skill`: a whole generated background skill for agents. `rules-file`: one self-contained `.claude/rules` file for a project, named by `file` and loaded by its `paths` globs instead of `skill`; no `layout`, `inline` or `description` (D28) | required |
 | `layout` | `single`: one `references/rules.md` per skill. `per-rule`: one file per note, for large sets read rarely | `single` |
 | `profile` | `full`: Rule, Why, Incorrect, Correct. `lean`: the same without Incorrect unless `critical`. `compact`: as lean, with only the first sentence of Why. Use the smaller ones only when `maxLines` binds | `full` |
 | `inline` | Lowest impact a knowledge skill puts in its own SKILL.md; the rest go to the rules file in full | `high` |
@@ -174,9 +174,9 @@ truth: nothing builds from it.
 ## Keep it true
 
 - Never edit a generated file (`references/rules.md`, `references/rules/*`, the block between
-  `BEGIN:knowledge` and `END:knowledge`, a generated knowledge skill, a stamped file in
-  `plugins/shared-rules/skills/sync-rules/rules/`). `check` fails on it and
+  `BEGIN:knowledge` and `END:knowledge`, a generated knowledge skill). `check` fails on it and
   tells a stale rendering from one edited by hand.
+- `plugins/shared-rules` is deprecated and frozen: `build` no longer writes there. Do not edit its rules.
 - To retire a note, delete it and fix whatever `implements` it. `validate` reports the dangling
   references.
 

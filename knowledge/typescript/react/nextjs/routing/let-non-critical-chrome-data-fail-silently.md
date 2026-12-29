@@ -26,6 +26,6 @@ return { plan };
 
 ```tsx
 const [planError, plan] = await getUserPlan(userId);
-if (planError) log.withError(planError).withMetadata({ userId }).warn("Plan badge unavailable");
+if (planError) log.warn("Plan badge unavailable", { error: planError, userId });
 return { plan }; // null hides the badge
 ```

@@ -18,7 +18,7 @@ Logging in the function and again in its caller writes every failure twice, or t
 
 ```ts
 } catch (error) {
-  logger.error("Failed to load thing", error); // logged here…
+  log.error("Load thing failed", { error }); // logged here…
   return [categorizeServiceError(error, "Thing"), null]; // …and again by the caller
 }
 ```

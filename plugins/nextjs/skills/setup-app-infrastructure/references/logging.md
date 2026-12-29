@@ -1,117 +1,72 @@
-# Logging (LogLayer + Pino)
+# Logging (LogTape) in Next.js
 
-Rules: `loglayer-rules`. Needs the env module (`LOG_LEVEL`, `NODE_ENV` from `~/data/env/server`).
-Paths are relative to the source root.
+Rules: `logtape-rules` (`typescript` plugin), and the request id in `nextjs-rules`. Needs the env module
+(`LOG_LEVEL`, `NODE_ENV` from `~/data/env/server`). Paths are relative to the source root.
 
-| Package | Role |
-| --- | --- |
-| `loglayer` | The fluent API app code calls: `withMetadata`, `withError`, `withContext`, `child` |
-| `pino`, `@loglayer/transport-pino` | The writer: JSON to stdout, `pino-pretty` in development |
-| `pino-pretty` | Development output |
-| `@loglayer/transport-log-file-rotation` | `tmp/app.log` in development only |
-| `serialize-error` | The root `errorSerializer` that keeps stack traces |
+## 1. Base
 
-```bash
-npm install loglayer pino @loglayer/transport-pino @loglayer/transport-log-file-rotation serialize-error
-npm install -D pino-pretty
-```
+Load `typescript:setup-env-and-logging` with the argument `logging` and do its **Files** part: the
+packages, `lib/logging.ts` and its test, `tmp/` in `.gitignore`. Import `env` from `~/data/env/server`.
+Skip its entry point and request id parts; the files below replace them.
 
-Add `tmp/` to `.gitignore`.
+`LOG_LEVEL` in `data/env/server.ts` is
+`z.enum(["fatal", "error", "warning", "info", "debug", "trace"]).default("info")`: `debug` in
+`.env.local`, `info` in production. The level is `warning`, not `warn`.
 
-## `LOG_LEVEL`
+## 2. `instrumentation.ts`
 
-Declare it in `data/env/server.ts` (see `references/env.md`):
-`LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace"]).default("info")`.
-Values: `debug` in `.env.local`, `info` in production, `error` in tests.
-
-## `lib/logger.ts`
+Next to `app/`. It runs once per server start; merge into an existing `register`.
 
 ```ts
-import path from "node:path";
-import { LogFileRotationTransport } from "@loglayer/transport-log-file-rotation";
-import { PinoTransport } from "@loglayer/transport-pino";
-import { LogLayer, type LogLayerTransport } from "loglayer";
-import pino from "pino";
-import { serializeError } from "serialize-error";
-
-import { env } from "~/data/env/server";
-
-const isDev = env.NODE_ENV === "development";
-
-const pinoLogger = pino({
-  // Raw env under SKIP_ENV_VALIDATION has no schema default; Pino throws on an undefined level
-  level: env.LOG_LEVEL ?? "info",
-  formatters: { level: (label) => ({ level: label.toUpperCase() }) },
-  timestamp: pino.stdTimeFunctions.isoTime,
-  redact: {
-    paths: [
-      "password", "*.password", "token", "*.token", "apiKey", "*.apiKey", "secret", "*.secret",
-      "authorization", "*.authorization", "req.headers.authorization", "req.headers.cookie",
-    ],
-    remove: true,
-  },
-  transport: isDev
-    ? { target: "pino-pretty", options: { colorize: true, ignore: "pid,hostname", translateTime: "SYS:standard" } }
-    : undefined,
-});
-
-const transports: Array<LogLayerTransport> = [new PinoTransport({ logger: pinoLogger })];
-
-if (isDev) {
-  transports.push(
-    new LogFileRotationTransport({
-      filename: path.join(process.cwd(), "tmp", "app.log"),
-      auditFile: path.join(process.cwd(), "tmp", "audit.json"),
-    }),
-  );
-}
-
-const logger = new LogLayer({ errorSerializer: serializeError, transport: transports });
-
-/** One logger per file: every line carries `module`. child() keeps one module's context out of another's. */
-export function createLogger(context: { module: string } & Record<string, unknown>) {
-  return logger.child().withContext(context);
-}
-
-export function maskEmail(email: string): string {
-  const [local = "", domain = ""] = email.split("@");
-  return `${local.slice(0, 1)}***@${domain}`;
-}
-
-export function maskId(id: string): string {
-  return id.length > 8 ? `${id.slice(0, 4)}...${id.slice(-4)}` : "***";
+export async function register() {
+  // The file sink and AsyncLocalStorage need Node.js
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    const { configureLogging } = await import("~/lib/logging");
+    configureLogging();
+  }
 }
 ```
 
-Call sites:
+## 3. `lib/request-context.ts`
 
 ```ts
-const log = createLogger({ module: "budgets-service" });
+import { withContext } from "@logtape/logtape";
+import { headers } from "next/headers";
 
-log.withMetadata({ budgetId }).info("Budget created");
-log.withError(error).withMetadata({ budgetId, errorCode: serviceError.code }).error("Budget creation failed");
-log.withMetadata({ email: maskEmail(email) }).info("Invite sent");
+/** Every log line written inside the callback, in any module, carries the requestId that proxy.ts created. */
+export async function withRequestContext<T>(callback: () => T): Promise<Awaited<T>> {
+  const requestId = (await headers()).get("x-request-id") ?? undefined;
+  return await withContext({ requestId }, callback);
+}
 ```
 
-## `proxy.ts`
+```ts
+export function GET() {
+  return withRequestContext(async () => NextResponse.json(await listBudgets()));
+}
+```
+
+`headers()` makes a page dynamic: use the wrapper in route handlers and server actions, not in a page
+that should stay static.
+
+## 4. `proxy.ts`
 
 Next.js 16 names the file `proxy.ts` and exports `proxy`; on 15 and earlier it is `middleware.ts`
-exporting `middleware`, and its Edge runtime cannot load Pino, so create the id there and log from route
-handlers instead. If the project already has a proxy or middleware, merge the id into it.
+exporting `middleware`. Middleware on the Edge runtime is not configured by the `nodejs` branch above, so
+it forwards the id and logs nothing. Merge the id into an existing proxy or middleware.
 
 ```ts
+import { getLogger } from "@logtape/logtape";
 import { type NextRequest, NextResponse } from "next/server";
 
-import { createLogger } from "~/lib/logger";
+const log = getLogger(["app", "proxy"]);
 
 export function proxy(request: NextRequest) {
   const requestId = crypto.randomUUID();
   const headers = new Headers(request.headers);
   headers.set("x-request-id", requestId);
 
-  createLogger({ module: "proxy", requestId, method: request.method, path: request.nextUrl.pathname }).info(
-    "Incoming request",
-  );
+  log.info("Incoming request", { requestId, method: request.method, path: request.nextUrl.pathname });
 
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("x-request-id", requestId);
@@ -123,17 +78,14 @@ export const config = {
 };
 ```
 
-Server actions and route handlers read the id; they never mint one:
+## Client components
 
-```ts
-import { headers } from "next/headers";
-
-const requestId = (await headers()).get("x-request-id") ?? undefined;
-const log = createLogger({ module: "budgets-actions", requestId });
-```
+The configuration above is server-only. Error boundaries log with `console.error` until the project has
+an error-tracking service.
 
 ## Verify
 
-Start the dev server, request a page, and check that stdout shows the `Incoming request` line with a
-`requestId` and `tmp/app.log` exists. Search the project for `console.` and `process.env.` outside the env
-files; report hits, do not rewrite them unasked.
+Build and start the app (`next build && next start`), request a route handler that logs, and check that the
+`Incoming request` line and the handler's line carry the same `requestId`. In `next dev` check that
+`tmp/app.log` exists. Search for `console.` and for `process.env.` outside the env files; report hits, do not
+rewrite them unasked.

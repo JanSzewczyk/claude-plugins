@@ -926,7 +926,7 @@ const under = (id, prefix) => id === prefix || id.startsWith(`${prefix}/`);
 
 // What one glob becomes. A glob inside the moved folder moves with it; a broader glob that matched
 // moved notes gains the new location, and is dropped once no note that stays behind matches it. A
-// glob that already matches every new id (a rename inside `typescript/loglayer/**`) stays as it is.
+// glob that already matches every new id (a rename inside `typescript/logtape/**`) stays as it is.
 function moveGlob(glob, from, to, movedIds, stayingIds) {
   if (under(glob, from)) return [to + glob.slice(from.length)];
   const regex = globToRegExp(glob);
@@ -962,7 +962,7 @@ function rewriteIds(text, renamed) {
 export function move(root, from, to) {
   const strip = (p) => String(p ?? "").replace(/^knowledge\//, "").replace(/\.md$/, "").replace(/\/+$/, "");
   [from, to] = [strip(from), strip(to)];
-  if (!from || !to) throw new KnowledgeError("move needs a source and a destination, e.g. move typescript/loglayer typescript/react/nextjs/logging");
+  if (!from || !to) throw new KnowledgeError("move needs a source and a destination, e.g. move typescript/logtape typescript/react/nextjs/logging");
   const bad = to.split("/").find((s) => !KEBAB.test(s));
   if (bad) throw new KnowledgeError(`path segment "${bad}" is not lowercase kebab-case`);
   if (under(to, from)) throw new KnowledgeError(`cannot move ${from} into itself (${to})`);

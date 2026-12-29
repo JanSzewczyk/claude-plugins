@@ -2,7 +2,7 @@
   "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
   "name": "shared-rules",
   "displayName": "Shared Rules",
-  "description": "Single source of truth for `.claude/rules/` files shared across many repositories — pull the latest canonical rules into any project with drift detection.",
+  "description": "Deprecated: frozen, no longer updated; use the *-rules skills of the technology plugins. Single source of truth for `.claude/rules/` files shared across many repositories — pull the latest canonical rules into any project with drift detection.",
   "version": "1.4.1",
   "author": {
     "name": "Szum Tech Team",

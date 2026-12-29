@@ -11,7 +11,7 @@
     {
       "name": "nextjs",
       "source": "./plugins/nextjs",
-      "description": "Next.js full-stack development — Next.js rules by topic, app infrastructure setup, route handler tests, feature scaffolding, dev logs, performance and Lighthouse audits",
+      "description": "Next.js full-stack development — Next.js rules by topic, app infrastructure setup, route handler tests, feature scaffolding, performance and Lighthouse audits",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",
@@ -70,7 +70,7 @@
     {
       "name": "typescript",
       "source": "./plugins/typescript",
-      "description": "TypeScript & JavaScript — typescript-rules, Vitest unit tests, mimicry-js test data builders, Drizzle rules, coverage gaps and dead-code sweeps",
+      "description": "TypeScript & JavaScript — typescript-rules, Vitest unit tests, mimicry-js test data builders, LogTape logging, T3 Env and Drizzle rules, coverage gaps and dead-code sweeps",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",
@@ -237,7 +237,7 @@
     {
       "name": "shared-rules",
       "source": "./plugins/shared-rules",
-      "description": "Single source of truth for .claude/rules/ files shared across many repositories — pull the latest canonical rules with drift detection",
+      "description": "Deprecated: frozen, no longer updated; use the *-rules skills. Single source of truth for .claude/rules/ files shared across many repositories — pull the latest canonical rules with drift detection",
       "author": {
         "name": "Szum Tech Team",
         "email": "szum.tech@gmail.com",

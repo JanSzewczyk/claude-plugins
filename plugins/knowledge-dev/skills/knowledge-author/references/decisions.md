@@ -595,14 +595,19 @@ match monorepos.
 **Revisit when** projects need their own `paths` for the same rules, or a rules file outgrows its
 budget at every profile (then split it by `paths`).
 
+**Retired 2026-12-29.** `shared-rules` is deprecated and its files are frozen, so `targets.json` has no
+`rules-file` target any more and `build` does not touch that folder. The kind stays in the script. The
+agents no longer skip a skill when a project has the stamped file ([D32](#d32-one-developer-agent-per-language-stack-rules-load-on-demand)):
+the copy ages, the skill does not. In a project that still has the files both load, until it deletes them.
+
 ## D29 Folders by technology, then concern; a generated map
 
 **Decision.** Folders go from the broadest technology to the narrowest, then name the concern:
-`typescript/errors/`, `typescript/loglayer/`, `typescript/react/style/`,
+`typescript/errors/`, `typescript/logtape/`, `typescript/react/style/`,
 `typescript/react/nextjs/server-actions/`, `python/fastapi/api/`, `claude-code/marketplace/`.
 Each level holds only what is true at that level: a TypeScript rule lives in `typescript/`, a rule
 that needs React in `typescript/react/`, one that needs Next.js in `typescript/react/nextjs/`.
-Libraries are folders at the level of the stack they need (`typescript/loglayer/`,
+Libraries are folders at the level of the stack they need (`typescript/logtape/`,
 `typescript/react/testing-library/`). Decisions that hold in every language live under
 `principles/<concern>/`. There is no `javascript/` level until a note applies to JavaScript and
 not to TypeScript. Three checks keep it honest:
@@ -673,6 +678,9 @@ does not get cheaper; the saving is the smaller start for tasks that do not touc
 In a smoke run the developer loaded `loglayer-rules` with the Skill tool unprompted. n=3 per case,
 so read it as "no regression", not as a gain.
 
+**Changed 2026-12-29** by [D36](#d36-logtape-is-the-logging-standard-env-and-logging-belong-to-typescript): `loglayer-rules`
+is `logtape-rules`, and it and `env-rules` are in the `typescript` plugin.
+
 **Added 2026-12-27:** `ui-test-rules`, the topic the two test skills share ([D24](#d24-react-testing-library-rules-stay-apart-from-storybook-rules)).
 The tester loaded it in every run that had it (30 of 30).
 
@@ -719,7 +727,8 @@ stack, from the dependencies (`next` → `nextjs:nextjs-rules` and `react:react-
 `python:fastapi-rules`), then the task (server actions, logging, env, stories, test data). Its first
 tool call reads `package.json`, and its report opens with **Rules loaded**. Test data rules
 (`builder-rules-ts`, `builder-rules`) load only for a test that needs them. A stamped
-`.claude/rules` file in the project replaces the skill with the same notes.
+`.claude/rules` file in the project replaces the skill with the same notes (until 2026-12-29, see
+[D28](#d28-rules-files-for-clauderules-are-a-third-rendering)).
 
 **Why.** The two TypeScript agents wrote the same React code, and neither covered scripts, CLIs or
 libraries. D23 keeps an agent below every plugin it preloads from, so a single agent in `typescript`
@@ -848,6 +857,44 @@ a rule skill they used to have preloaded (D32 measured how often an on-demand lo
 
 **Revisit when** a case that grades a FastAPI rule shows the reviewer missing it, or callers keep
 pasting the same text into briefs.
+
+## D36 LogTape is the logging standard; env and logging belong to typescript
+
+**Decision.** TypeScript projects log through LogTape: services, CLIs, workers, Next.js apps, libraries
+and, when it logs, the browser. The LogLayer and Pino notes are deleted, not kept beside it. General
+logging and env notes live in `typescript/logtape/` and `typescript/t3-env/` and are rendered into the
+`typescript` plugin (`logtape-rules`, `env-rules`, `setup-env-and-logging`, `devlogs`). What only Next.js
+has (the request id across `proxy.ts`, server and client env files, `NEXT_PUBLIC_`) stays under
+`typescript/react/nextjs/` and in `nextjs-rules`. The agents load the two skills by what the task
+touches, not by a dependency on `next`.
+
+**Why.** A Node service could not get the env or logging rules without the `nextjs` plugin, though only
+three of 21 notes needed Next.js. One library covers a server, a library and a browser: it has no
+dependencies, a library that logs through it is silent until the app configures it, and
+`AsyncLocalStorage` context puts the request id on lines of modules that know nothing of the request.
+
+**Evidence.** Two migrations (2026-12-29, LogTape 2.4.3), on branches of a Next.js 16 template (LogLayer +
+Pino before) and an agent CLI (own JSONL logger before). All project checks passed in both. In the
+production build of the template every handler line now carries the request id. That gain comes from
+forwarding the header, which the old rules also asked for and the template had missed; what LogTape adds
+is that the lines get it without each handler passing it on.
+With the old Pino config `accessToken` and a token three levels deep were written; now both are
+dropped. The lockfile lost about 300 lines. Per line, with redaction: 9 µs against 5.7 µs; a disabled `debug` call: 88 ns against 432 ns.
+What the probes found and the docs do not stress became rules: `redactByField` drops an error's stack,
+the default redaction list misses cookies and drops `authMethod`, flattened properties can overwrite
+`level`, the level is `warning`.
+
+**Rejected.** LogLayer over Pino: a facade plus a writer plus transports, for one writer that never
+changed. Pino alone: the fastest and by far the most used, but its redaction needs every path listed, context is
+yours to build, and it is awkward in the browser and in a library. Keeping the LogLayer notes for old
+projects: two logging standards in one plugin would both be loaded. The agents follow a project's
+existing logger, and `setup-env-and-logging migrate` moves it.
+
+**Cost.** Redacted lines are slower, which matters only at thousands of lines per request. LogTape is
+young and mostly one maintainer's work. `LOG_LEVEL=warn` is invalid after a migration.
+
+**Revisit when** LogTape goes a year without a release, a service shows logging in its CPU profile, or
+the setup file needs more than redaction and error serialization on top of the library.
 
 ## Open questions
 

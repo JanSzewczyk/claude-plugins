@@ -1,5 +1,10 @@
 # shared-rules
 
+> **Deprecated since 2026-12-29.** The rule files here are frozen and drift from the current standard:
+> `nextjs-logging.md` still describes LogLayer, which LogTape has replaced. Use the `*-rules` skills of the
+> [**typescript**](../typescript/), [**react**](../react/) and [**nextjs**](../nextjs/) plugins. Files already
+> synced into a project's `.claude/rules/` stay there until you delete them.
+
 Single source of truth for `.claude/rules/` files shared across many repositories — pull the
 latest canonical rules into any project with drift detection.
 

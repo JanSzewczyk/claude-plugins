@@ -9,4 +9,4 @@ timeout_seconds: 300
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-This is a fresh Next.js App Router app with nothing set up yet. Add validated environment variables with T3 Env and a structured logger (LogLayer on Pino, a request id from proxy.ts) so I can start writing features on top of them.
+This is a fresh Next.js App Router app with nothing set up yet. Add validated environment variables with T3 Env and a structured logger (LogTape, a request id from proxy.ts) so I can start writing features on top of them.

@@ -21,7 +21,7 @@ features/{domain}/
 ├── server/
 │   ├── actions/
 │   │   ├── {verb}-{domain}.action.ts
-│   │   ├── logger.ts               # createLogger({ module: "domain-actions" })
+│   │   ├── logger.ts               # getLogger(["app", "domain", "actions"])
 │   │   ├── map-service-error.ts    # error code → user-facing message
 │   │   └── {domain}-actions.test.ts
 │   ├── db/
@@ -307,7 +307,7 @@ Rules that apply regardless of the underlying persistence technology:
 - **Cross-entity operations** (touching an entity owned by another feature) live in
   `features/shared/server/db/{entity}/mutations.ts`, never duplicated into the calling feature.
 - Register new tables/collections in the project's central schema registry, if one exists.
-- Logger: `createLogger({ module: "domain-db" })`.
+- Logger: `getLogger(["app", "domain", "db"])`.
 
 ---
 
@@ -359,9 +359,9 @@ never from `server/db/schema`.
 
 ## Logging
 
-`createLogger({ module: "{domain}-{layer}" })` per file (e.g. `domain-actions`, `domain-db`,
-`orders-service`) — include `userId`/`operation`/`errorCode` on every failure log, and log where
-the error originates rather than re-logging it higher up the call stack.
+`getLogger(["app", "{domain}", "{layer}"])` from `@logtape/logtape` per file (e.g. `["app", "orders", "service"]`)
+— include `userId`/`operation`/`errorCode` on every failure log, and log an error once, in the action or
+route handler that turns it into a result.
 
 ---
 

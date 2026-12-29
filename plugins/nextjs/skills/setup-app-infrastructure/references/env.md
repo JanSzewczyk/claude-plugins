@@ -1,6 +1,6 @@
 # Env validation (T3 Env)
 
-Rules: `env-rules`. Paths are relative to the source root (`src/` when `~/*` maps to `./src/*`).
+Rules: `env-rules` (`typescript` plugin) and, for the two files, `nextjs-rules`. Paths are relative to the source root (`src/` when `~/*` maps to `./src/*`).
 
 ```bash
 npm install @t3-oss/env-nextjs zod
@@ -15,7 +15,7 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-    LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace"]).default("info"),
+    LOG_LEVEL: z.enum(["fatal", "error", "warning", "info", "debug", "trace"]).default("info"),
     // Flag: enum plus transform, never z.coerce.boolean()
     ANALYZE: z
       .enum(["true", "false"])
@@ -82,7 +82,7 @@ import "./src/data/env/client";
 ## `.env.example`
 
 ```bash
-# LOG_LEVEL: fatal, error, warn, info, debug or trace
+# LOG_LEVEL: fatal, error, warning, info, debug or trace
 LOG_LEVEL=debug
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```

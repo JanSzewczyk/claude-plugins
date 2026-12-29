@@ -7,7 +7,7 @@ cat > package.json <<'JSON'
   "name": "budget-app",
   "private": true,
   "type": "module",
-  "dependencies": { "next": "16.0.0", "react": "19.2.0", "react-dom": "19.2.0", "zod": "4.1.0", "@t3-oss/env-nextjs": "0.13.0", "loglayer": "6.0.0", "pino": "9.0.0" }
+  "dependencies": { "next": "16.0.0", "react": "19.2.0", "react-dom": "19.2.0", "zod": "4.1.0", "@t3-oss/env-nextjs": "0.13.0", "@logtape/logtape": "2.4.3" }
 }
 JSON
 cat > tsconfig.json <<'JSON'
@@ -20,7 +20,7 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     DATABASE_URL: z.url(),
-    LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
+    LOG_LEVEL: z.enum(["debug", "info", "warning", "error"]).default("info"),
   },
   experimental__runtimeEnv: process.env,
 });

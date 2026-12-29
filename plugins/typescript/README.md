@@ -1,6 +1,6 @@
 # typescript
 
-TypeScript and JavaScript tooling — the `typescript-rules` and `drizzle-rules` knowledge skills, Vitest unit tests, `mimicry-js` test data builders and their rules, coverage-gap ranking and dead-code sweeps with Knip. The language layer that the `react` and `nextjs` plugins build on; the agents that load these skills live in [**frontend-team**](../frontend-team/).
+TypeScript and JavaScript tooling — the `typescript-rules`, `logtape-rules`, `env-rules` and `drizzle-rules` knowledge skills, env and logging setup, Vitest unit tests, `mimicry-js` test data builders and their rules, coverage-gap ranking and dead-code sweeps with Knip. The language layer that the `react` and `nextjs` plugins build on; the agents that load these skills live in [**frontend-team**](../frontend-team/).
 
 ## Contents
 
@@ -12,12 +12,16 @@ TypeScript and JavaScript tooling — the `typescript-rules` and `drizzle-rules`
 | **builder-factory**  | `/builder-factory` | Test data builders with `mimicry-js` and Faker for any TypeScript interface or type — traits, overrides, field mappings |
 | **coverage-gaps**    | `/coverage-gaps`  | Finds and ranks the coverage gaps that matter — weights uncovered branches, critical paths, and git churn over line percentages                                 |
 | **dead-code**        | `/dead-code`      | Find unused files, exports, types, and dependencies via Knip's reachability graph; rank by confidence, propose safe removal                                     |
+| **setup-env-and-logging** | `/setup-env-and-logging` | Validated env (T3 Env) and structured logging (LogTape: JSON lines, redaction, request id) for a service, CLI or worker; `migrate` moves a project from LogLayer, Pino or console |
+| **devlogs** | `/devlogs` | Audits a LogTape dev-session log (`tmp/app.log`) for errors, missing context, sensitive-data leaks and logging-rule violations |
 | **typescript-rules** | — (preloaded)     | Generated background knowledge: TypeScript style and typing rules (`function` declarations, `Array<T>`, const objects, `unknown` instead of `any`, `~/` alias, JSDoc) and error handling (`[error, data]` Result tuples, the ServiceError template, API client functions, retries, timeouts), preloaded by the frontend-team agents |
 | **drizzle-rules**    | — (on demand)     | Generated background knowledge: database rules for Drizzle ORM 0.x on Postgres and Supabase (foreign key indexes, `timestamptz`, `text`, committed migrations, unique page order, owner and limit checks in the write, SQLSTATE from `DrizzleQueryError.cause`, the postgres.js client on the transaction pooler, RLS), loaded by the frontend-team agents when the project depends on `drizzle-orm` |
+| **logtape-rules** | — (on demand) | Generated background knowledge: LogTape category loggers, constant messages with properties, errors with their stack, levels, redaction, request id through implicit context, one configuration, logs in tests; servers first, also libraries and browsers |
+| **env-rules** | — (on demand) | Generated background knowledge: one validated T3 Env module, conversions, defaults, `.env.example`, skipped validation, env in tests |
 | **builder-rules-ts** | — (on demand)     | Generated background knowledge: test data builder rules for TypeScript and `mimicry-js`, loaded by the frontend-team agents when a test needs data |
 
-`typescript-rules`, `drizzle-rules`, `builder-rules-ts`, the `references/rules.md` files and the `BEGIN:knowledge` blocks in
-`unit-testing` and `builder-factory` are generated from `knowledge/` at the repo root. Edit the notes there and run the
+`typescript-rules`, `logtape-rules`, `env-rules`, `drizzle-rules`, `builder-rules-ts`, the `references/rules.md` files and the `BEGIN:knowledge` blocks in
+`unit-testing`, `builder-factory` and `devlogs` are generated from `knowledge/` at the repo root. Edit the notes there and run the
 `knowledge-dev` build; never edit the generated files.
 
 ## Installation
@@ -36,6 +40,7 @@ This also installs the **testing** core. For agents install [**frontend-team**](
 
 **Skills** — invoke directly:
 
+> `/setup-env-and-logging` — add validated env and LogTape logging
 > `/builder-factory` — create a typed builder for a type
 > `/coverage-gaps` — rank what is untested and worth testing first
 > `/dead-code` — find unused files, exports and dependencies

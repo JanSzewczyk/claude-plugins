@@ -68,9 +68,9 @@ import "server-only";
 import { FieldValue } from "firebase-admin/firestore";
 
 import { db } from "~/lib/firebase";
-import { createLogger } from "~/lib/logger";
+import { getLogger } from "@logtape/logtape";
 
-const logger = createLogger({ module: "seeder" });
+const log = getLogger(["app", "seeder"]);
 
 /**
  * Check if a collection needs seeding
@@ -82,7 +82,7 @@ export async function shouldSeedCollection(
     const snapshot = await db.collection(collectionName).limit(1).get();
     return snapshot.empty;
   } catch (error) {
-    logger.error({ collectionName, error }, "Failed to check collection");
+    log.error("Failed to check collection", { collectionName, error });
     return false;
   }
 }
@@ -104,9 +104,9 @@ export async function seedCollection<T extends Record<string, unknown>>(
     total: data.length,
   };
 
-  logger.info(
-    { collectionName, count: data.length, forceUpdate },
+  log.info(
     "Starting seed",
+    { collectionName, count: data.length, forceUpdate }
   );
 
   for (const item of data) {
@@ -129,7 +129,7 @@ export async function seedCollection<T extends Record<string, unknown>>(
         // Create new document
         await docRef.set(dataToWrite);
         stats.created++;
-        logger.debug({ collectionName, id }, "Document created");
+        log.debug("Document created", { collectionName, id });
       } else if (forceUpdate) {
         // Update existing document
         await docRef.update({
@@ -138,30 +138,30 @@ export async function seedCollection<T extends Record<string, unknown>>(
           updatedAt: FieldValue.serverTimestamp(),
         });
         stats.updated++;
-        logger.debug({ collectionName, id }, "Document updated");
+        log.debug("Document updated", { collectionName, id });
       } else {
         // Skip existing
         stats.skipped++;
-        logger.debug({ collectionName, id }, "Document skipped");
+        log.debug("Document skipped", { collectionName, id });
       }
     } catch (error) {
       stats.errors++;
-      logger.error(
-        { collectionName, itemId: item.id, error },
+      log.error(
         "Failed to seed item",
+        { collectionName, itemId: item.id, error }
       );
     }
   }
 
-  logger.info(
+  log.info(
+    "Seed completed",
     {
       collectionName,
       created: stats.created,
       updated: stats.updated,
       skipped: stats.skipped,
       errors: stats.errors,
-    },
-    "Seed completed",
+    }
   );
 
   return stats;
@@ -286,7 +286,7 @@ export const PREDEFINED_BUDGET_TEMPLATES: Array<PredefinedBudgetTemplate> = [
 import "server-only";
 
 import { seedCollection, shouldSeedCollection } from "~/lib/firebase/seeder";
-import { createLogger } from "~/lib/logger";
+import { getLogger } from "@logtape/logtape";
 
 import {
   PREDEFINED_BUDGET_TEMPLATES,
@@ -294,7 +294,7 @@ import {
 } from "../../data/predefined-budget-templates";
 
 const COLLECTION = "budget_templates";
-const logger = createLogger({ module: "seed-budget-templates" });
+const log = getLogger(["app", "seeder", "budget-templates"]);
 
 /**
  * Seed budget templates collection
@@ -308,7 +308,7 @@ export async function seedBudgetTemplates(
   if (!force) {
     const needsSeeding = await shouldSeedCollection(COLLECTION);
     if (!needsSeeding) {
-      logger.info("Budget templates already exist, skipping seed");
+      log.info("Budget templates already exist, skipping seed");
       return {
         seeded: false,
         stats: {
@@ -322,7 +322,7 @@ export async function seedBudgetTemplates(
     }
   }
 
-  logger.info({ force }, "Seeding budget templates");
+  log.info("Seeding budget templates", { force });
 
   const stats = await seedCollection<PredefinedBudgetTemplate>({
     collectionName: COLLECTION,
@@ -340,12 +340,12 @@ export async function seedBudgetTemplates(
 // lib/firebase/auto-seed.ts
 import "server-only";
 
-import { createLogger } from "~/lib/logger";
+import { getLogger } from "@logtape/logtape";
 
 import { seedBudgetTemplates } from "~/features/budget/server/db/seed-budget-templates";
 // Import other seeders as needed
 
-const logger = createLogger({ module: "auto-seed" });
+const log = getLogger(["app", "seeder", "auto"]);
 
 let hasSeeded = false;
 
@@ -362,7 +362,7 @@ export async function autoSeedDatabase(): Promise<void> {
   hasSeeded = true;
 
   try {
-    logger.info("Starting auto-seed");
+    log.info("Starting auto-seed");
 
     // Run all seeders
     const results = await Promise.allSettled([
@@ -375,15 +375,15 @@ export async function autoSeedDatabase(): Promise<void> {
     // Log results
     results.forEach((result, index) => {
       if (result.status === "fulfilled") {
-        logger.info({ result: result.value }, `Seeder ${index} completed`);
+        log.info("Seeder completed", { index, result: result.value });
       } else {
-        logger.error({ error: result.reason }, `Seeder ${index} failed`);
+        log.error("Seeder failed", { index, error: result.reason });
       }
     });
 
-    logger.info("Auto-seed completed");
+    log.info("Auto-seed completed");
   } catch (error) {
-    logger.error({ error }, "Auto-seed failed");
+    log.error("Auto-seed failed", { error });
     // Don't throw - allow app to continue even if seeding fails
   }
 }
@@ -507,7 +507,7 @@ for (const item of data) {
     stats.created++;
   } catch (error) {
     stats.errors++; // Count error
-    logger.error({ itemId: item.id, error }, "Failed");
+    log.error("Failed", { itemId: item.id, error });
     // Continue to next item
   }
 }
@@ -517,9 +517,9 @@ for (const item of data) {
 
 ```typescript
 // ✅ Good - Comprehensive logging
-logger.info({ collectionName, count: data.length }, "Starting seed");
-logger.debug({ collectionName, id }, "Document created");
-logger.info({ created, updated, skipped, errors }, "Seed completed");
+log.info("Starting seed", { collectionName, count: data.length });
+log.debug("Document created", { collectionName, id });
+log.info("Seed completed", { created, updated, skipped, errors });
 ```
 
 ### 6. Don't Block Application Start
@@ -530,7 +530,7 @@ export async function autoSeedDatabase() {
   try {
     await seedBudgetTemplates();
   } catch (error) {
-    logger.error({ error }, "Seed failed");
+    log.error("Seed failed", { error });
     // Don't throw - app should still work
   }
 }
