@@ -39,9 +39,10 @@
 // scripts/migrations/add-tags-to-budgets.ts
 import { db } from "~/lib/firebase";
 import { FieldValue } from "firebase-admin/firestore";
-import { createLogger } from "~/lib/logger";
+import { getLogger } from "@logtape/logtape";
+import { configureLogging } from "~/lib/logging";
 
-const logger = createLogger({ module: "migration-add-tags" });
+const log = getLogger(["app", "migrations", "add-tags"]);
 
 const COLLECTION_NAME = "budgets";
 const BATCH_SIZE = 500;
@@ -56,7 +57,7 @@ interface MigrationStats {
 export async function addTagsToBudgets(options: { dryRun?: boolean } = {}) {
   const { dryRun = true } = options;
 
-  logger.info({ dryRun }, "Starting migration: add tags to budgets");
+  log.info("Starting migration: add tags to budgets", { dryRun });
 
   const stats: MigrationStats = {
     processed: 0,
@@ -68,7 +69,7 @@ export async function addTagsToBudgets(options: { dryRun?: boolean } = {}) {
   try {
     const snapshot = await db.collection(COLLECTION_NAME).get();
 
-    logger.info({ totalDocs: snapshot.size }, "Fetched documents");
+    log.info("Fetched documents", { totalDocs: snapshot.size });
 
     const batches: Array<FirebaseFirestore.WriteBatch> = [];
     let currentBatch = db.batch();
@@ -82,12 +83,12 @@ export async function addTagsToBudgets(options: { dryRun?: boolean } = {}) {
       // Skip if already has tags field
       if (data.tags !== undefined) {
         stats.skipped++;
-        logger.debug({ docId: doc.id }, "Document already has tags field");
+        log.debug("Document already has tags field", { docId: doc.id });
         continue;
       }
 
       if (dryRun) {
-        logger.info({ docId: doc.id, currentData: data }, "Would add tags: []");
+        log.info("Would add tags: []", { docId: doc.id, currentData: data });
         stats.updated++;
       } else {
         currentBatch.update(doc.ref, {
@@ -114,27 +115,28 @@ export async function addTagsToBudgets(options: { dryRun?: boolean } = {}) {
 
     // Commit all batches
     if (!dryRun && batches.length > 0) {
-      logger.info({ batchCount: batches.length }, "Committing batches");
+      log.info("Committing batches", { batchCount: batches.length });
 
       for (const [index, batch] of batches.entries()) {
         await batch.commit();
-        logger.info(
-          { batchIndex: index + 1, total: batches.length },
+        log.info(
           "Batch committed",
+          { batchIndex: index + 1, total: batches.length }
         );
       }
     }
 
-    logger.info({ stats }, "Migration completed");
+    log.info("Migration completed", { stats });
     return { success: true, stats };
   } catch (error) {
-    logger.error({ error, stats }, "Migration failed");
+    log.error("Migration failed", { error, stats });
     return { success: false, error, stats };
   }
 }
 
 // Run migration
 if (require.main === module) {
+  configureLogging(); // a script run on its own logs nothing without it
   const dryRun = process.argv.includes("--dry-run");
 
   addTagsToBudgets({ dryRun })
@@ -193,9 +195,9 @@ npx tsx scripts/migrations/add-tags-to-budgets.ts
 // scripts/migrations/rename-category-id.ts
 import { db } from "~/lib/firebase";
 import { FieldValue } from "firebase-admin/firestore";
-import { createLogger } from "~/lib/logger";
+import { getLogger } from "@logtape/logtape";
 
-const logger = createLogger({ module: "migration-rename-category" });
+const log = getLogger(["app", "migrations", "rename-category"]);
 
 const COLLECTION_NAME = "expenses";
 const BATCH_SIZE = 500;
@@ -205,9 +207,9 @@ export async function renameCategoryIdToIds(
 ) {
   const { dryRun = true } = options;
 
-  logger.info(
-    { dryRun },
+  log.info(
     "Starting migration: rename categoryId to categoryIds",
+    { dryRun }
   );
 
   const stats = {
@@ -224,7 +226,7 @@ export async function renameCategoryIdToIds(
       .where("categoryId", "!=", null)
       .get();
 
-    logger.info({ totalDocs: snapshot.size }, "Found documents with old field");
+    log.info("Found documents with old field", { totalDocs: snapshot.size });
 
     const batches: Array<FirebaseFirestore.WriteBatch> = [];
     let currentBatch = db.batch();
@@ -242,13 +244,13 @@ export async function renameCategoryIdToIds(
       }
 
       if (dryRun) {
-        logger.info(
+        log.info(
+          "Would rename field",
           {
             docId: doc.id,
             oldValue: data.categoryId,
             newValue: [data.categoryId],
-          },
-          "Would rename field",
+          }
         );
         stats.updated++;
       } else {
@@ -280,10 +282,10 @@ export async function renameCategoryIdToIds(
       }
     }
 
-    logger.info({ stats }, "Migration completed");
+    log.info("Migration completed", { stats });
     return { success: true, stats };
   } catch (error) {
-    logger.error({ error, stats }, "Migration failed");
+    log.error("Migration failed", { error, stats });
     return { success: false, error, stats };
   }
 }
@@ -562,9 +564,10 @@ export async function updateDraftStatus(options: { dryRun?: boolean } = {}) {
 // scripts/migrations/template.ts
 import { db } from "~/lib/firebase";
 import { FieldValue } from "firebase-admin/firestore";
-import { createLogger } from "~/lib/logger";
+import { getLogger } from "@logtape/logtape";
+import { configureLogging } from "~/lib/logging";
 
-const logger = createLogger({ module: "migration-[name]" });
+const log = getLogger(["app", "migrations", "[name]"]);
 
 const COLLECTION_NAME = "your-collection";
 const BATCH_SIZE = 500;
@@ -584,7 +587,7 @@ interface MigrationStats {
 export async function migrateSomething(options: MigrationOptions = {}) {
   const { dryRun = true, batchSize = BATCH_SIZE } = options;
 
-  logger.info({ dryRun, batchSize }, "Starting migration");
+  log.info("Starting migration", { dryRun, batchSize });
 
   const stats: MigrationStats = {
     processed: 0,
@@ -597,7 +600,7 @@ export async function migrateSomething(options: MigrationOptions = {}) {
     // 1. Fetch documents (use query to filter if possible)
     const snapshot = await db.collection(COLLECTION_NAME).get();
 
-    logger.info({ totalDocs: snapshot.size }, "Fetched documents");
+    log.info("Fetched documents", { totalDocs: snapshot.size });
 
     // 2. Process in batches
     const batches: Array<FirebaseFirestore.WriteBatch> = [];
@@ -619,7 +622,7 @@ export async function migrateSomething(options: MigrationOptions = {}) {
       const updates = transformData(data);
 
       if (dryRun) {
-        logger.info({ docId: doc.id, updates }, "Would update document");
+        log.info("Would update document", { docId: doc.id, updates });
         stats.updated++;
       } else {
         currentBatch.update(doc.ref, {
@@ -645,21 +648,21 @@ export async function migrateSomething(options: MigrationOptions = {}) {
 
     // 6. Commit all batches
     if (!dryRun && batches.length > 0) {
-      logger.info({ batchCount: batches.length }, "Committing batches");
+      log.info("Committing batches", { batchCount: batches.length });
 
       for (const [index, batch] of batches.entries()) {
         await batch.commit();
-        logger.info(
-          { batchIndex: index + 1, total: batches.length },
+        log.info(
           "Batch committed",
+          { batchIndex: index + 1, total: batches.length }
         );
       }
     }
 
-    logger.info({ stats }, "Migration completed");
+    log.info("Migration completed", { stats });
     return { success: true, stats };
   } catch (error) {
-    logger.error({ error, stats }, "Migration failed");
+    log.error("Migration failed", { error, stats });
     return { success: false, error, stats };
   }
 }
@@ -676,6 +679,7 @@ function transformData(data: any): Record<string, any> {
 
 // CLI runner
 if (require.main === module) {
+  configureLogging(); // a script run on its own logs nothing without it
   const dryRun = !process.argv.includes("--apply");
 
   migrateSomething({ dryRun })
@@ -728,8 +732,8 @@ if (operationsInBatch >= 500) {
 ### 4. Log Everything
 
 ```typescript
-logger.info({ docId, oldValue, newValue }, "Migrating document");
-logger.error({ docId, error }, "Migration failed for document");
+log.info("Migrating document", { docId, oldValue, newValue });
+log.error("Migration failed for document", { docId, error });
 ```
 
 ### 5. Handle Errors Gracefully
@@ -738,7 +742,7 @@ logger.error({ docId, error }, "Migration failed for document");
 try {
   await batch.commit();
 } catch (error) {
-  logger.error({ error }, "Batch commit failed");
+  log.error("Batch commit failed", { error });
   stats.errors++;
   // Continue with next batch
 }

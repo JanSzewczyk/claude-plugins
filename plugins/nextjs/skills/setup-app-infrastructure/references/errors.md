@@ -1,7 +1,7 @@
 # Errors: ServiceError, retry helper, error boundary
 
-Rules: `typescript-rules` (error tuples, the ServiceError template, retries) and `nextjs-rules` (interrupts, error boundary) and `loglayer-rules` (logging). Needs the logging module (`with-retry.ts` logs
-through `createLogger`). Paths are relative to the source root.
+Rules: `typescript-rules` (error tuples, the ServiceError template, retries) and `nextjs-rules` (interrupts, error boundary) and `logtape-rules` (logging). Needs the logging module (`with-retry.ts` logs
+through LogTape). Paths are relative to the source root.
 
 ## Files
 
@@ -10,7 +10,8 @@ through `createLogger`). Paths are relative to the source root.
 | `assets/service-error.ts` | `lib/service-error.ts` | `ServiceError` template, factories, `categorizeServiceError` skeleton |
 | `assets/with-retry.ts` | `lib/with-retry.ts` | `withRetry` for tuple-returning calls: 3 attempts, 500 ms base, 10 s cap, jitter |
 
-Both import with `~/` (`~/lib/logger`, `~/lib/service-error`); change those lines if the files go elsewhere.
+`with-retry.ts` imports `~/lib/service-error`; change that line if the file goes elsewhere.
+It logs through LogTape: in a project that keeps another logger, use that logger there instead.
 
 ## `ServiceError`
 
@@ -20,7 +21,7 @@ Both import with `~/` (`~/lib/logger`, `~/lib/service-error`); change those line
 | `message` | Text written for the user; build it only in the factories and constructor |
 | `isRetryable` | `true` for `unavailable`, `timeout`, `rate-limited`, `external-api` |
 | `isNotFound`, `isAlreadyExists`, `isPermissionDenied` | Derived from `code` |
-| `cause`, `retryAfterMs` | Raw error for `log.withError`; upstream `Retry-After` in milliseconds |
+| `cause`, `retryAfterMs` | Raw error, logged with the `error` property; upstream `Retry-After` in milliseconds |
 
 Factories: `validation(message)`, `notFound(resource)`, `alreadyExists(resource)`, `permissionDenied(resource?)`,
 `dataCorruption(resource)`, `internal(resource, cause?)`. Anything else:

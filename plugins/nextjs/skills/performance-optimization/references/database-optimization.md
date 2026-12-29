@@ -248,9 +248,9 @@ async function Page() {
 ## Query Performance Logging
 
 ```typescript
-import { createLogger } from "~/lib/logger";
+import { getLogger } from "@logtape/logtape";
 
-const logger = createLogger({ module: "db-performance" });
+const log = getLogger(["app", "db", "performance"]);
 
 export async function measureQuery<T>(
   name: string,
@@ -263,15 +263,15 @@ export async function measureQuery<T>(
     const duration = Math.round(performance.now() - start);
 
     if (duration > 500) {
-      logger.warn({ query: name, durationMs: duration }, "Slow query detected");
+      log.warn("Slow query detected", { query: name, durationMs: duration });
     } else {
-      logger.debug({ query: name, durationMs: duration }, "Query completed");
+      log.debug("Query completed", { query: name, durationMs: duration });
     }
 
     return result;
   } catch (error) {
     const duration = Math.round(performance.now() - start);
-    logger.error({ query: name, durationMs: duration, error }, "Query failed");
+    log.error("Query failed", { query: name, durationMs: duration, error });
     throw error;
   }
 }

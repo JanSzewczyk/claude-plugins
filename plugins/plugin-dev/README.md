@@ -202,4 +202,4 @@ node --test plugins/plugin-dev/skills/plugin-release/tests/plan-release.test.mjs
 
 - [**skill-dev**](../skill-dev/) — the other half of the split: authoring-quality audits and A/B testing for a single skill
 - [**code-quality**](../code-quality/) — code review, dead-code, and dependency tooling for application repos
-- [**shared-rules**](../shared-rules/) — canonical `.claude/rules/` files distributed to projects
+- [**shared-rules**](../shared-rules/) — deprecated: frozen `.claude/rules/` files

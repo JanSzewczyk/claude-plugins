@@ -102,6 +102,7 @@ https://img.shields.io/github/package-json/dependency-version/{owner}/{repo}/{ki
 
 <!-- scoped package, e.g. @t3-oss/env-nextjs -->
 [![T3 Env](https://img.shields.io/github/package-json/dependency-version/{owner}/{repo}/@t3-oss/env-nextjs?label=t3-env)](https://env.t3.gg/)
+[![LogTape](https://img.shields.io/github/package-json/dependency-version/{owner}/{repo}/@logtape/logtape?label=LogTape)](https://logtape.org/)
 
 <!-- devDependency under a scope, e.g. @types/node -->
 [![@types/node](https://img.shields.io/github/package-json/dependency-version/{owner}/{repo}/dev/@types/node?label=@types/node)](https://www.npmjs.com/package/@types/node)

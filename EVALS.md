@@ -73,7 +73,7 @@ claude plugin eval plugins/nextjs
 claude plugin eval plugins/nextjs --tag smoke --runs 1 --ablation none
 
 # one case, while you are iterating on its prompt
-claude plugin eval plugins/nextjs --case routing-devlogs
+claude plugin eval plugins/typescript --case routing-devlogs
 ```
 
 Results land in `plugins/<plugin>/evals/results/<timestamp>/` (`aggregate-result.json` plus an

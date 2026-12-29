@@ -43,13 +43,14 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 - **🎨 [tailwind-css-4](./plugins/design/skills/tailwind-css-4/)** — Tailwind CSS v4 CSS-first config, migration guide, and utility patterns
 - **👥 [frontend-team](./plugins/frontend-team/skills/frontend-team/)** — Runs the frontend team as one flow: architect with a plan you approve, developer, tester, reviewer and the QA agents, ending with a verdict and rule proposals
 - **🚀 [run-frontend-task](./plugins/frontend-team/skills/run-frontend-task/)** — Runs one planned task (an SDD brief or task id) through developer, tester and reviewer agents in any TypeScript or JavaScript project, with no questions
-- **🔐 [setup-app-infrastructure](./plugins/nextjs/skills/setup-app-infrastructure/)** — Adds T3 Env validation, LogLayer logging, ServiceError and retry, server action result types and cookie toasts to a Next.js project
+- **🔐 [setup-app-infrastructure](./plugins/nextjs/skills/setup-app-infrastructure/)** — Adds T3 Env validation, LogTape logging, ServiceError and retry, server action result types and cookie toasts to a Next.js project
 - **🎨 [design-system-component](./plugins/design/skills/design-system-component/)** — CVA-based component architecture following design system conventions
 - **🎨 [szum-tech-design-system](./plugins/design/skills/szum-tech-design-system/)** — Lookup and setup for `@szum-tech/design-system`, read from the agent docs the installed package ships
 - **🧱 [implement-design](./plugins/design/skills/implement-design/)** — Builds a screen from `@szum-tech/design-system` components (spec, Claude Design handoff, mockup): pattern, component docs, loading/empty/error states, `ds:check`, a report of gaps
 - **🔍 [review-ui](./plugins/design/skills/review-ui/)** — Reviews a `@szum-tech/design-system` screen for what lint cannot catch: primary actions, states, typography, pattern fit, accessibility
 - **📦 [generate-feature-package](./plugins/nextjs/skills/generate-feature-package/)** — Scaffolds a new `features/<name>/` domain package with zone folders and barrel files following the feature-architecture spec
-- **📄 [devlogs](./plugins/nextjs/skills/devlogs/)** — Audits a LogLayer + Pino dev-session log (`tmp/app.log`) for missing context, sensitive-data leaks, and logging-rule violations
+- **🪵 [setup-env-and-logging](./plugins/typescript/skills/setup-env-and-logging/)** — Adds validated env (T3 Env) and structured LogTape logging to a TypeScript service or CLI, or migrates a project to LogTape from another logger
+- **📄 [devlogs](./plugins/typescript/skills/devlogs/)** — Audits a LogTape dev-session log (`tmp/app.log`) for missing context, sensitive-data leaks, and logging-rule violations
 - **📖 [create-stories](./plugins/react/skills/create-stories/)** — Create or update a component's Storybook stories with browser-rendered `.test()` interaction tests in CSF 4 format
 - **🏗️ [builder-factory](./plugins/typescript/skills/builder-factory/)** — Type-safe test data builders and factories
 - **🌐 [playwright-cli](./plugins/testing/skills/playwright-cli/)** — Playwright browser automation for E2E tests and web scraping
@@ -83,7 +84,7 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 - **🔁 [python-team](./plugins/python-team/skills/python-team/)** — Runs the architect, developer, tester and reviewer in turn with hand-offs, decision stops and a collected list of rule proposals
 - **▶️ [run-python-task](./plugins/python-team/skills/run-python-task/)** — Runs one already-planned task (an orchestrator brief or a task id) through developer, tester and reviewer with no questions, following the brief's git instructions
 - **🏗️ [api-architecture-rules](./plugins/python/skills/api-architecture-rules/)** — Chooses and lays out the architecture of a Python (FastAPI) API: domain modules, and hexagonal layers where a module needs them
-- **🔗 [sync-rules](./plugins/shared-rules/skills/sync-rules/)** — Pulls canonical `.claude/rules/` files into any repo from a single source of truth, with hash-based drift detection
+- **🔗 [sync-rules](./plugins/shared-rules/skills/sync-rules/)** — **Deprecated**, rules are frozen. Pulls canonical `.claude/rules/` files into any repo from a single source of truth, with hash-based drift detection
 - **🌿 [create-branch](./plugins/git-workflow/skills/create-branch/)** — Creates a branch off a freshly fetched default branch, named `<type>/<english-kebab-case>` from your work or your hint
 - **💾 [create-commit](./plugins/git-workflow/skills/create-commit/)** — Splits uncommitted work into logical commits, each message in Conventional Commits format, never with AI attribution
 - **🔀 [create-pull-request](./plugins/git-workflow/skills/create-pull-request/)** — Pushes the branch if needed and opens a GitHub PR with a unified five-section description, without asking
@@ -113,11 +114,11 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | Plugin | Description | Agents | Skills | Guide |
 | --- | --- | --- | --- | --- |
 | [**testing**](./plugins/testing/) | Technology-agnostic testing core — Playwright, DOM-based test generation, WCAG 2.2 AA accessibility audits | — | 3 | [README](./plugins/testing/README.md) |
-| [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-rules, drizzle-rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps | — | 7 | [README](./plugins/typescript/README.md) |
+| [**typescript**](./plugins/typescript/) | TypeScript & JavaScript — typescript-rules, LogTape logging, T3 Env and Drizzle rules, Vitest unit tests, mimicry-js builders, coverage gaps, dead-code sweeps | — | 11 | [README](./plugins/typescript/README.md) |
 | [**python**](./plugins/python/) | Python — API architecture guide, team conventions (Ruff, uv, typing, errors, logging, documentation, asyncio, security), pytest and FastAPI rules, and factory_boy test data rules | — | 6 | [README](./plugins/python/README.md) |
 | [**react**](./plugins/react/) | React 19 — react-rules, the Compiler, Storybook stories and interaction tests, UI and component test rules | — | 6 | [README](./plugins/react/README.md) |
 | [**design**](./plugins/design/) | Design system & styling — Szum-Tech design system, Tailwind CSS v4, building and reviewing screens | — | 5 | [README](./plugins/design/README.md) |
-| [**nextjs**](./plugins/nextjs/) | Next.js App Router — Next.js rules by topic, app setup, feature scaffolding, API tests, performance and Lighthouse audits | — | 10 | [README](./plugins/nextjs/README.md) |
+| [**nextjs**](./plugins/nextjs/) | Next.js App Router — Next.js rules by topic, app setup, feature scaffolding, API tests, performance and Lighthouse audits | — | 7 | [README](./plugins/nextjs/README.md) |
 | [**firebase**](./plugins/firebase/) | Firebase Firestore patterns, migrations | — | 2 | [README](./plugins/firebase/README.md) |
 | [**engineering-rules**](./plugins/engineering-rules/) | How to change and review production code in any language, preloaded by the developer and reviewer agents | — | 2 | [README](./plugins/engineering-rules/README.md) |
 | [**frontend-team**](./plugins/frontend-team/) | TypeScript and JavaScript team (React and Next.js included) — architect, developer, tester, reviewer and performance agents, the team flow and the SDD task flow | 5 | 2 | [README](./plugins/frontend-team/README.md) |
@@ -128,13 +129,13 @@ Technology plugins are layered — a technology-agnostic **testing** core, the *
 | [**ai-tools**](./plugins/ai-tools/) | NotebookLM automation, YouTube search, Polish land register (KW) lookup | — | 3 | [README](./plugins/ai-tools/README.md) |
 | [**plugin-dev**](./plugins/plugin-dev/) | Plugin and marketplace authoring — create and audit plugins and marketplaces, mods, semver tagging, project setup | — | 5 | [README](./plugins/plugin-dev/README.md) |
 | [**skill-dev**](./plugins/skill-dev/) | Skill authoring craft — quality audits of one skill, and A/B testing wording changes, dynamic workflow scripts, workflow skills | — | 4 | [README](./plugins/skill-dev/README.md) |
-| [**shared-rules**](./plugins/shared-rules/) | Single source of truth for `.claude/rules/` files across repos | — | 1 | [README](./plugins/shared-rules/README.md) |
+| [**shared-rules**](./plugins/shared-rules/) | **Deprecated**, no longer updated. `.claude/rules/` files for many repos | — | 1 | [README](./plugins/shared-rules/README.md) |
 | [**git-workflow**](./plugins/git-workflow/) | Git workflow on GitHub — branches, Conventional Commits, pull requests, whole tasks from branch to PR | — | 4 | [README](./plugins/git-workflow/README.md) |
 | [**knowledge-dev**](./plugins/knowledge-dev/) | Shared knowledge base tooling — author rule notes, build them into skills and agents, check drift in CI | 1 | 1 | [README](./plugins/knowledge-dev/README.md) |
 | [**github**](./plugins/github/) | GitHub repository administration — create a repository from your template or audit an existing one, every decision approved | — | 2 | [README](./plugins/github/README.md) |
 | [**writing**](./plugins/writing/) | Prose quality — write, edit or review messages, emails and posts: short, consistent, no AI-sounding filler | — | 1 | [README](./plugins/writing/README.md) |
 
-**Total: 12 agents · 66 skills**
+**Total: 12 agents · 67 skills**
 
 Technology plugins depend only downward, and installing one installs what it depends on. Team
 plugins sit on top of their stack and hold all the agents:
@@ -182,7 +183,8 @@ Earlier versions grouped plugins by domain. Agents and skills kept their names; 
 | `testing:testing-strategist`, `api-test` | `nextjs:nextjs-tester`, `nextjs:api-test` |
 | `nextjs:nextjs-backend-engineer`, `nextjs:testing-strategist` | `typescript:typescript-developer`, `nextjs:nextjs-tester` |
 | `react:frontend-expert`, `nextjs:nextjs-developer` | `typescript:typescript-developer` |
-| `nextjs:server-actions`, `error-handling`, `structured-logging`, `t3-env-validation`, `toast-notifications` | the `nextjs:nextjs-server-action-rules`, `nextjs:nextjs-rules`, `nextjs:loglayer-rules` and `nextjs:env-rules` knowledge skills and `nextjs:setup-app-infrastructure` |
+| `nextjs:server-actions`, `error-handling`, `structured-logging`, `t3-env-validation`, `toast-notifications` | the `nextjs:nextjs-server-action-rules`, `nextjs:nextjs-rules`, `typescript:logtape-rules` and `typescript:env-rules` knowledge skills and `nextjs:setup-app-infrastructure` |
+| `nextjs:loglayer-rules`, `nextjs:env-rules`, `nextjs:devlogs` | `typescript:logtape-rules` (LogTape replaces LogLayer), `typescript:env-rules`, `typescript:devlogs` |
 | `testing:builder-rules-py` | `python:builder-rules` |
 | `code-quality:code-reviewer`, `performance-analyzer`, `performance-optimization` | `nextjs:…` |
 | `code-quality:library-updater`, `dead-code` | `typescript:…` |
@@ -215,7 +217,6 @@ Earlier versions grouped plugins by domain. Agents and skills kept their names; 
 /plugin install product-management@szum-tech
 /plugin install ai-tools@szum-tech
 /plugin install plugin-dev@szum-tech
-/plugin install shared-rules@szum-tech
 /plugin install git-workflow@szum-tech
 /plugin install knowledge-dev@szum-tech
 /plugin install github@szum-tech
@@ -314,8 +315,8 @@ What are you doing?
 ├── Writing TypeScript / JavaScript: scripts, libraries, UI, server actions, API routes
 │   └── Agent: frontend-developer (frontend-team)
 │       Preloaded: implementation-rules (engineering-rules), typescript-rules
-│       Loaded for the stack and the task: drizzle-rules, builder-rules-ts (typescript); react-rules, ui-test-rules,
-│       component-test-rules, storybook-rules (react); nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules,
+│       Loaded for the stack and the task: drizzle-rules, builder-rules-ts, logtape-rules, env-rules, setup-env-and-logging (typescript); react-rules, ui-test-rules,
+│       component-test-rules, storybook-rules (react); nextjs-rules, nextjs-server-action-rules,
 │       setup-app-infrastructure (nextjs); firebase-firestore (firebase); tailwind-css-4, design-system-component,
 │       implement-design, szum-tech-design-system (design)
 │
@@ -359,9 +360,6 @@ What are you doing?
 │
 ├── Breaking a PRD/TDD into tasks
 │   └── Skill: prd-spec (product-management), then the team flows
-│
-├── Keeping shared .claude/rules/ files in sync across repos
-│   └── Skill: sync-rules (shared-rules)
 │
 ├── Branching, committing, opening a pull request, or doing a whole task through to one
 │   └── Skills: create-branch, create-commit, create-pull-request, ship-task (git-workflow)
@@ -408,7 +406,6 @@ What are you doing?
 | Write a PRD or TDD document | `/prd-spec` skill |
 | Automate NotebookLM | `/notebooklm` skill |
 | Scrape YouTube content | `/youtube-scraper` skill |
-| Sync shared `.claude/rules/` files into this repo | `/sync-rules` skill |
 | Start a new branch for the work at hand | `/create-branch` skill |
 | Commit what I just changed | `/create-commit` skill |
 | Open a pull request for this branch | `/create-pull-request` skill |
@@ -432,7 +429,7 @@ claude-plugins/
     │   └── skills/                # 3 skills (playwright-cli, true-dom-tester, accessibility-audit)
     ├── typescript/                # TypeScript & JavaScript language layer
     │   ├── .claude-plugin/plugin.json
-    │   └── skills/                # 7 skills (unit-testing, builder-factory, coverage-gaps, dead-code, generated builder-rules-ts, typescript-rules, drizzle-rules)
+    │   └── skills/                # 11 skills (unit-testing, builder-factory, coverage-gaps, dead-code, setup-env-and-logging, devlogs, generated builder-rules-ts, typescript-rules, drizzle-rules, logtape-rules, env-rules)
     ├── python/                    # Python language layer
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 6 skills (api-architecture-rules, generated builder-rules, python-rules, python-project-rules, pytest-rules, fastapi-rules)
@@ -444,7 +441,7 @@ claude-plugins/
     │   └── skills/                # 5 skills (szum-tech-design-system, tailwind-css-4, design-system-component, implement-design, review-ui)
     ├── nextjs/                    # Next.js full-stack development
     │   ├── .claude-plugin/plugin.json
-    │   └── skills/                # 10 skills (setup-app-infrastructure, generated nextjs-rules, nextjs-server-action-rules, loglayer-rules, env-rules, api-test, …)
+    │   └── skills/                # 7 skills (setup-app-infrastructure, generated nextjs-rules, nextjs-server-action-rules, api-test, …)
     ├── firebase/                  # Firestore patterns & migrations
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 2 skills (firebase-firestore, db-migration)
@@ -479,7 +476,7 @@ claude-plugins/
     ├── skill-dev/                  # Skill authoring quality & A/B testing
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 4 skills (skill-audit, skill-ab-optimizer, workflow-creator, workflow-skill-creator)
-    ├── shared-rules/               # Source of truth for .claude/rules/ files
+    ├── shared-rules/               # Deprecated: frozen .claude/rules/ files
     │   ├── .claude-plugin/plugin.json
     │   └── skills/                # 1 skill (sync-rules)
     ├── git-workflow/               # Branches, commits, pull requests

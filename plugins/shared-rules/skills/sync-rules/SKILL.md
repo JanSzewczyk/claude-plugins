@@ -1,11 +1,15 @@
 ---
 name: sync-rules
-description: Pull canonical `.claude/rules/` files from the claude-plugins shared-rules source of truth into the current project. Does a shallow relevance check (package.json + CLAUDE.md, at most) then presents rules as an approval checklist (via AskUserQuestion) so the user picks exactly which ones to add or update — nothing is written without approval. Use when the user wants to add shared/company-wide Claude rules to a repo, update rules that changed upstream, or check whether a repo's rules have drifted from the canonical version. Trigger on "sync rules", "update shared rules", "pull the latest rules", "/sync-rules", "add company rules to this repo", "are our rules out of date".
+description: Deprecated, its rules are frozen and no longer updated. Pull canonical `.claude/rules/` files from the claude-plugins shared-rules source of truth into the current project. Does a shallow relevance check (package.json + CLAUDE.md, at most) then presents rules as an approval checklist (via AskUserQuestion) so the user picks exactly which ones to add or update — nothing is written without approval. Use when the user wants to add shared/company-wide Claude rules to a repo, update rules that changed upstream, or check whether a repo's rules have drifted from the canonical version. Trigger on "sync rules", "update shared rules", "pull the latest rules", "/sync-rules", "add company rules to this repo", "are our rules out of date".
 allowed-tools: Bash, Read, Glob, AskUserQuestion
 argument-hint: "[--force]"
 ---
 
 # Sync rules
+
+**Deprecated.** The rules here are no longer updated. Before anything else tell the user so, and that the
+current rules are in the `*-rules` skills of the `typescript`, `react` and `nextjs` plugins. Continue only
+if they still want the frozen files.
 
 Solves the "same rules file copy-pasted into N repos, now I have to edit N places" problem.
 Canonical rule files live in this skill's `rules/` folder (versioned in the `claude-plugins`

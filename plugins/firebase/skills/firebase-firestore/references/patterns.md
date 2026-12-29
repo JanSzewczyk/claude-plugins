@@ -77,7 +77,7 @@ return transform(doc.id, doc.data()!); // May crash
 // ✅ Good - Structured logging with context
 if (!doc.exists) {
   const error = ServiceError.notFound(RESOURCE);
-  logger.warn({ resourceId: id, errorCode: error.code }, "Resource not found");
+  log.warn("Resource not found", { resourceId: id, errorCode: error.code });
   return [error, null];
 }
 
@@ -254,7 +254,7 @@ try {
   await db.collection("items").doc(id).delete();
 } catch (error) {
   const serviceError = categorizeServiceError(error, RESOURCE);
-  logger.error({ id, errorCode: serviceError.code }, "Delete failed");
+  log.error("Delete failed", { id, errorCode: serviceError.code });
   return [serviceError, null];
 }
 ```
@@ -423,7 +423,7 @@ export async function getBudgetForUser(
 
   // Verify ownership
   if (budget.userId !== userId) {
-    logger.warn({ budgetId, userId }, "Unauthorized access attempt");
+    log.warn("Unauthorized access attempt", { budgetId, userId });
     return [ServiceError.permissionDenied(RESOURCE), null];
   }
 

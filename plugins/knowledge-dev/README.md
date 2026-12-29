@@ -60,7 +60,7 @@ source (saved to `knowledge-sources/`), then on the plan that splits it into not
 3. `build` renders them: a `references/rules.md` plus an index block between `BEGIN:knowledge` and
    `END:knowledge` in a hand-written `SKILL.md`, or a whole background-knowledge skill
    (`user-invocable: false`) that agents preload through `skills:`, or a self-contained
-   `.claude/rules` file in `shared-rules` that `sync-rules` copies into projects (`rules-file`).
+   `.claude/rules` file (`rules-file`; no target uses it since `shared-rules` was deprecated).
    Frontmatter and sources never reach the model.
 4. `check` rebuilds in memory and byte-compares. CI fails on a stale or hand-edited copy and says
    which one it is.

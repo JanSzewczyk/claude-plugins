@@ -7,7 +7,7 @@ cat > package.json <<'JSON'
   "name": "budget-app",
   "private": true,
   "type": "module",
-  "dependencies": { "next": "16.0.0", "react": "19.2.0", "react-dom": "19.2.0", "zod": "4.1.0", "@t3-oss/env-nextjs": "0.13.0", "loglayer": "6.0.0", "pino": "9.0.0" }
+  "dependencies": { "next": "16.0.0", "react": "19.2.0", "react-dom": "19.2.0", "zod": "4.1.0", "@t3-oss/env-nextjs": "0.13.0", "@logtape/logtape": "2.4.3" }
 }
 JSON
 cat > tsconfig.json <<'JSON'
@@ -20,7 +20,7 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     DATABASE_URL: z.url(),
-    LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
+    LOG_LEVEL: z.enum(["debug", "info", "warning", "error"]).default("info"),
   },
   experimental__runtimeEnv: process.env,
 });
@@ -30,14 +30,17 @@ DATABASE_URL=postgres://user:password@localhost:5432/app
 LOG_LEVEL=info
 ENV
 mkdir -p src/features/budgets/server/services
-cat > src/lib/logger.ts <<'TS'
-import { LogLayer } from "loglayer";
+cat > src/lib/logging.ts <<'TS'
+import { configureSync, getConsoleSink, getJsonLinesFormatter } from "@logtape/logtape";
+import { env } from "~/data/env/server";
 
-const logger = new LogLayer({ transport: [] });
-
-/** One logger per file: createLogger({ module: "budgets-service" }). */
-export function createLogger(context: { module: string } & Record<string, unknown>) {
-  return logger.child().withContext(context);
+/** The only place that configures LogTape; instrumentation.ts calls it at server start. */
+export function configureLogging() {
+  configureSync({
+    reset: true,
+    sinks: { console: getConsoleSink({ formatter: getJsonLinesFormatter() }) },
+    loggers: [{ category: "app", lowestLevel: env.LOG_LEVEL, sinks: ["console"] }],
+  });
 }
 TS
 cat > src/lib/service-error.ts <<'TS'

@@ -12,7 +12,7 @@ import { FieldValue } from "firebase-admin/firestore";
 
 import { db } from "~/lib/firebase";
 import { categorizeServiceError, ServiceError } from "~/lib/service-error";
-import { createLogger } from "~/lib/logger";
+import { getLogger } from "@logtape/logtape";
 
 import type {
   Budget,
@@ -31,7 +31,7 @@ const RESOURCE = "Budget";
 // Logger
 // ═══════════════════════════════════════════════════════════════
 
-const logger = createLogger({ module: "budget-db" });
+const log = getLogger(["app", "budgets", "db"]);
 
 // ═══════════════════════════════════════════════════════════════
 // Transform Function
@@ -65,7 +65,7 @@ export async function getBudgetById(
       "Invalid budget id provided",
       RESOURCE,
     );
-    logger.warn({ errorCode: error.code }, "Validation failed");
+    log.warn("Validation failed", { errorCode: error.code });
     return [error, null];
   }
 
@@ -74,28 +74,28 @@ export async function getBudgetById(
 
     if (!doc.exists) {
       const error = ServiceError.notFound(RESOURCE);
-      logger.warn({ budgetId: id, errorCode: error.code }, "Budget not found");
+      log.warn("Budget not found", { budgetId: id, errorCode: error.code });
       return [error, null];
     }
 
     const data = doc.data();
     if (!data) {
       const error = ServiceError.dataCorruption(RESOURCE);
-      logger.error({ budgetId: id, errorCode: error.code }, "Data undefined");
+      log.error("Data undefined", { budgetId: id, errorCode: error.code });
       return [error, null];
     }
 
-    logger.info({ budgetId: id }, "Budget retrieved");
+    log.info("Budget retrieved", { budgetId: id });
     return [null, transformToBudget(doc.id, data)];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error(
+    log.error(
+      "Query failed",
       {
         budgetId: id,
         errorCode: serviceError.code,
         isRetryable: serviceError.isRetryable,
-      },
-      "Query failed",
+      }
     );
     return [serviceError, null];
   }
@@ -109,7 +109,7 @@ export async function getBudgetsByUserId(
 ): Promise<[ServiceError, null] | [null, Array<Budget>]> {
   if (!userId?.trim()) {
     const error = ServiceError.validation("Invalid userId provided", RESOURCE);
-    logger.warn({ errorCode: error.code }, "Validation failed");
+    log.warn("Validation failed", { errorCode: error.code });
     return [error, null];
   }
 
@@ -124,17 +124,17 @@ export async function getBudgetsByUserId(
       transformToBudget(doc.id, doc.data()),
     );
 
-    logger.info({ userId, count: budgets.length }, "Budgets retrieved");
+    log.info("Budgets retrieved", { userId, count: budgets.length });
     return [null, budgets];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error(
+    log.error(
+      "Query failed",
       {
         userId,
         errorCode: serviceError.code,
         isRetryable: serviceError.isRetryable,
-      },
-      "Query failed",
+      }
     );
     return [serviceError, null];
   }
@@ -177,11 +177,11 @@ export async function getBudgetsPaginated(
       .slice(0, limit)
       .map((doc) => transformToBudget(doc.id, doc.data()));
 
-    logger.info({ userId, count: budgets.length, hasMore }, "Paginated query");
+    log.info("Paginated query", { userId, count: budgets.length, hasMore });
     return [null, { budgets, hasMore }];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error({ userId, errorCode: serviceError.code }, "Pagination failed");
+    log.error("Pagination failed", { userId, errorCode: serviceError.code });
     return [serviceError, null];
   }
 }
@@ -221,16 +221,16 @@ export async function createBudget(
       updatedAt: new Date(),
     } as Budget;
 
-    logger.info({ budgetId: docRef.id, userId: data.userId }, "Budget created");
+    log.info("Budget created", { budgetId: docRef.id, userId: data.userId });
     return [null, budget];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error(
+    log.error(
+      "Create failed",
       {
         userId: data.userId,
         errorCode: serviceError.code,
-      },
-      "Create failed",
+      }
     );
     return [serviceError, null];
   }
@@ -269,13 +269,13 @@ export async function createBudgetWithId(
       updatedAt: new Date(),
     } as Budget;
 
-    logger.info({ budgetId: id }, "Budget created with ID");
+    log.info("Budget created with ID", { budgetId: id });
     return [null, budget];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error(
-      { budgetId: id, errorCode: serviceError.code },
+    log.error(
       "Create failed",
+      { budgetId: id, errorCode: serviceError.code }
     );
     return [serviceError, null];
   }
@@ -303,7 +303,7 @@ export async function updateBudget(
     const doc = await docRef.get();
     if (!doc.exists) {
       const error = ServiceError.notFound(RESOURCE);
-      logger.warn({ budgetId: id, errorCode: error.code }, "Not found");
+      log.warn("Not found", { budgetId: id, errorCode: error.code });
       return [error, null];
     }
 
@@ -317,16 +317,16 @@ export async function updateBudget(
     const updated = await docRef.get();
     const budget = transformToBudget(id, updated.data()!);
 
-    logger.info({ budgetId: id }, "Budget updated");
+    log.info("Budget updated", { budgetId: id });
     return [null, budget];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error(
+    log.error(
+      "Update failed",
       {
         budgetId: id,
         errorCode: serviceError.code,
-      },
-      "Update failed",
+      }
     );
     return [serviceError, null];
   }
@@ -361,16 +361,16 @@ export async function updateBudgetFields(
       updatedAt: FieldValue.serverTimestamp(),
     });
 
-    logger.info(
-      { budgetId: id, fields: Object.keys(fields) },
+    log.info(
       "Fields updated",
+      { budgetId: id, fields: Object.keys(fields) }
     );
     return [null, true];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error(
-      { budgetId: id, errorCode: serviceError.code },
+    log.error(
       "Update failed",
+      { budgetId: id, errorCode: serviceError.code }
     );
     return [serviceError, null];
   }
@@ -397,22 +397,22 @@ export async function deleteBudget(
     const doc = await docRef.get();
     if (!doc.exists) {
       const error = ServiceError.notFound(RESOURCE);
-      logger.warn({ budgetId: id, errorCode: error.code }, "Not found");
+      log.warn("Not found", { budgetId: id, errorCode: error.code });
       return [error, null];
     }
 
     await docRef.delete();
 
-    logger.info({ budgetId: id }, "Budget deleted");
+    log.info("Budget deleted", { budgetId: id });
     return [null, true];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error(
+    log.error(
+      "Delete failed",
       {
         budgetId: id,
         errorCode: serviceError.code,
-      },
-      "Delete failed",
+      }
     );
     return [serviceError, null];
   }
@@ -435,7 +435,7 @@ export async function deleteUserBudgets(
       .get();
 
     if (snapshot.empty) {
-      logger.info({ userId }, "No budgets to delete");
+      log.info("No budgets to delete", { userId });
       return [null, 0];
     }
 
@@ -447,13 +447,13 @@ export async function deleteUserBudgets(
 
     await batch.commit();
 
-    logger.info({ userId, count: snapshot.size }, "User budgets deleted");
+    log.info("User budgets deleted", { userId, count: snapshot.size });
     return [null, snapshot.size];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error(
-      { userId, errorCode: serviceError.code },
+    log.error(
       "Batch delete failed",
+      { userId, errorCode: serviceError.code }
     );
     return [serviceError, null];
   }
@@ -504,11 +504,11 @@ export async function createBudgetsBatch(
 
     await batch.commit();
 
-    logger.info({ count: results.length }, "Batch create completed");
+    log.info("Batch create completed", { count: results.length });
     return [null, results];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error({ errorCode: serviceError.code }, "Batch create failed");
+    log.error("Batch create failed", { errorCode: serviceError.code });
     return [serviceError, null];
   }
 }
@@ -544,7 +544,7 @@ export async function getActiveBudgetsByUser(
   } catch (error) {
     // Check for index error
     if (error instanceof Error && error.message.includes("index")) {
-      logger.error({ error: error.message }, "Missing composite index");
+      log.error("Missing composite index", { error });
     }
     return [categorizeServiceError(error, RESOURCE), null];
   }
@@ -668,13 +668,13 @@ export async function transferBetweenBudgets(
       });
     });
 
-    logger.info({ fromId, toId, amount }, "Transfer completed");
+    log.info("Transfer completed", { fromId, toId, amount });
     return [null, true];
   } catch (error) {
     const serviceError = categorizeServiceError(error, RESOURCE);
-    logger.error(
-      { fromId, toId, amount, errorCode: serviceError.code },
+    log.error(
       "Transfer failed",
+      { fromId, toId, amount, errorCode: serviceError.code }
     );
     return [serviceError, null];
   }
